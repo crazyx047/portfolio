@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tuhin Karmakar — Developer &amp; Performance Marketing Specialist</title>
+    <meta
+      name="description"
+      content="Portfolio of Tuhin Karmakar — BCA graduate (2023–2026), software developer, Android builder, and performance marketing specialist based in Kolkata, India."
+    />
+    <meta
+      name="keywords"
+      content="Tuhin Karmakar, Kolkata developer, Android developer, SleepPin, performance marketing, Google Ads, React, TypeScript, PHP, Laravel, portfolio"
+    />
+    <meta name="author" content="Tuhin Karmakar" />
+    <meta name="theme-color" content="#07080B" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://crazyx047.github.io/portfolio/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tuhin Karmakar — Developer &amp; Performance Marketing Specialist" />
+    <meta
+      property="og:description"
+      content="Practical software, Android utilities like SleepPin, automation workflows, and growth-focused web experiences built in Kolkata, India."
+    />
+    <meta property="og:url" content="https://crazyx047.github.io/portfolio/" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Tuhin Karmakar" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tuhin Karmakar — Developer &amp; Performance Marketing Specialist" />
+    <meta
+      name="twitter:description"
+      content="Practical software, Android utilities, and growth-focused web experiences built in Kolkata, India."
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Tuhin Karmakar",
+        "jobTitle": "Developer & Performance Marketing Specialist",
+        "email": "mailto:tuhinkmkr10@gmail.com",
+        "url": "https://crazyx047.github.io/portfolio/",
+        "sameAs": ["https://github.com/crazyx047"],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kolkata",
+          "addressRegion": "West Bengal",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Swami Vivekananda Institute of Modern Science (SVIMS)"
+        },
+        "knowsAbout": [
+          "Web Development",
+          "React",
+          "TypeScript",
+          "PHP",
+          "Laravel",
+          "MySQL",
+          "Java",
+          "Android",
+          "ADB Scripting",
+          "Performance Marketing",
+          "Google Ads"
+        ]
+      }
+    </script>
+
+    <!-- Prevent theme FOUC before React hydrates -->
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('tk-theme')
+          const root = document.documentElement
+          if (saved === 'light') {
+            root.classList.remove('dark')
+            root.dataset.theme = 'light'
+          } else {
+            root.classList.add('dark')
+            root.dataset.theme = 'dark'
+          }
+        } catch {
+          document.documentElement.classList.add('dark')
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

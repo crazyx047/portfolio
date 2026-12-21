@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--bg-subtle);
+
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-faint: var(--text-faint);
+
+  --color-line: var(--border-default);
+  --color-line-strong: var(--border-strong);
+
+  --color-accent: var(--accent-primary);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-status-live: var(--status-live);
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f7f7f4;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efefea;
+  --bg-subtle: rgba(12, 14, 18, 0.035);
+
+  --text-primary: #0b0d12;
+  --text-muted: #4b5362;
+  --text-faint: #646d7e;
+
+  --border-default: rgba(11, 13, 18, 0.11);
+  --border-strong: rgba(11, 13, 18, 0.22);
+
+  --accent-primary: #0f766e;
+  --accent-ink: #f8fafc;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --accent-glow: rgba(15, 118, 110, 0.18);
+  --status-live: #b45309;
+
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(11, 13, 18, 0.1);
+  --spotlight-color: rgba(15, 118, 110, 0.08);
+  --shadow-card: 0 1px 2px rgba(11, 13, 18, 0.04), 0 12px 32px -18px rgba(11, 13, 18, 0.12);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #07080b;
+  --bg-surface: #0d1016;
+  --bg-elevated: #141821;
+  --bg-subtle: rgba(255, 255, 255, 0.04);
+
+  --text-primary: #f3f5f8;
+  --text-muted: #9aa4b5;
+  --text-faint: #7d8799;
+
+  --border-default: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --accent-primary: #2dd4bf;
+  --accent-ink: #041311;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --accent-glow: rgba(45, 212, 191, 0.22);
+  --status-live: #f59e0b;
+
+  --glass-bg: rgba(13, 16, 22, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --spotlight-color: rgba(45, 212, 191, 0.12);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -24px rgba(0, 0, 0, 0.65);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    overflow-x: clip;
+    transition: background-color 280ms ease, color 280ms ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth View Transitions API circular reveal for theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Glass surface helper */
+.glass-surface {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Subtle architectural grid background */
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, var(--border-default) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-default) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Subtle static grain overlay (zero layout cost) */
+.noise-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+  opacity: 0.25;
+}
+
+:root:not(.dark) .noise-overlay {
+  background-image: radial-gradient(rgba(11, 13, 18, 0.06) 0.6px, transparent 0.6px);
+  opacity: 0.35;
+}
+
+/* Pure GPU-composited marquee keyframes */
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track-left,
+.marquee-wrapper:hover .marquee-track-right,
+.marquee-wrapper:focus-within .marquee-track-left,
+.marquee-wrapper:focus-within .marquee-track-right {
+  animation-play-state: paused;
+}
+
+/* Subtle holographic sheen sweep for SleepPin feature card */
+.holo-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(45, 212, 191, 0.14) 38%,
+    rgba(56, 189, 248, 0.16) 50%,
+    rgba(245, 158, 11, 0.09) 62%,
+    transparent 82%
+  );
+  mix-blend-mode: screen;
+}
+
+:root:not(.dark) .holo-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(15, 118, 110, 0.09) 38%,
+    rgba(14, 165, 233, 0.11) 50%,
+    rgba(180, 83, 9, 0.06) 62%,
+    transparent 82%
+  );
+  mix-blend-mode: multiply;
+}
+
+/* Fluid typography helpers */
+.text-hero-display {
+  font-size: clamp(2.5rem, 6.2vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+}
+
+.text-section-display {
+  font-size: clamp(1.85rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* Lenis integration hygiene */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none !important;
+    transform: none !important;
+    width: auto;
+    flex-wrap: wrap;
+  }
+}
