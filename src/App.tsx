@@ -1,129 +1,283 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { MotionConfig } from 'motion/react'
-import type { ProjectItem, SectionId } from '@/data/portfolio'
-import { useTheme } from '@/hooks/useTheme'
-import { useActiveSection } from '@/hooks/useActiveSection'
-import { TooltipProvider } from '@/components/ui/Tooltip'
-import { ToastProvider } from '@/components/ui/Toast'
-import { SmoothScroll } from '@/components/effects/SmoothScroll'
-import { ScrollProgressBar } from '@/components/effects/ScrollProgressBar'
-import { Navbar } from '@/components/sections/Navbar'
-import { Hero } from '@/components/sections/Hero'
-import { AboutBento } from '@/components/sections/AboutBento'
-import { ExperienceTimeline } from '@/components/sections/ExperienceTimeline'
-import { ProjectsSection } from '@/components/sections/ProjectsSection'
-import { ContactSection } from '@/components/sections/ContactSection'
-import { Footer } from '@/components/sections/Footer'
-
-const LazyCommandPalette = lazy(() =>
-  import('@/components/sections/CommandPalette').then((m) => ({
-    default: m.CommandPalette,
-  })),
-)
+import { PROJECTS, type ProjectFolio, type SectionId } from '@/data/portfolio'
+import { useEditorialTheme, useSoundPreference } from '@/hooks/usePreferences'
+import { PassportProvider } from '@/context/PassportProvider'
+import { usePassport } from '@/context/contexts'
+import {
+  CursorProvider,
+  SmoothScroll,
+  VelocityRibbon,
+} from '@/components/TactilePrimitives'
+import { Navbar } from '@/components/Navbar'
+import { HeroDesk } from '@/components/sections/HeroDesk'
+import { WorkFolioGallery } from '@/components/sections/WorkFolioGallery'
+import { StoryMetroRoute } from '@/components/sections/StoryMetroRoute'
+import { ArcadeSection, type ArcadeGameId } from '@/components/sections/ArcadeSection'
+import { PostcardContact } from '@/components/sections/PostcardContact'
+import { WalnutFooter } from '@/components/sections/WalnutFooter'
 
 const LazyCaseStudyModal = lazy(() =>
-  import('@/components/sections/CaseStudyModal').then((m) => ({
-    default: m.CaseStudyModal,
+  import('@/components/CaseStudyShutterModal').then((m) => ({
+    default: m.CaseStudyShutterModal,
+  })),
+)
+const LazyIndexCatalog = lazy(() =>
+  import('@/components/IndexCatalogModal').then((m) => ({
+    default: m.IndexCatalogModal,
+  })),
+)
+const LazyTransitPassDrawer = lazy(() =>
+  import('@/components/TransitPassDrawer').then((m) => ({
+    default: m.TransitPassDrawer,
+  })),
+)
+const LazyDirectorsCutModal = lazy(() =>
+  import('@/components/DirectorsCutModal').then((m) => ({
+    default: m.DirectorsCutModal,
   })),
 )
 
-export default function App() {
-  const { theme, toggleTheme } = useTheme()
-  const activeSection = useActiveSection()
-  const [commandOpen, setCommandOpen] = useState(false)
-  const [commandMounted, setCommandMounted] = useState(false)
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
+const SECTION_IDS: SectionId[] = ['hero', 'work', 'story', 'arcade', 'contact']
 
-  const openCommand = useCallback(() => {
-    setCommandMounted(true)
-    setCommandOpen(true)
-  }, [])
+function useActiveSection(): SectionId {
+  const [active, setActive] = useState<SectionId>('hero')
 
-  // Global Cmd/Ctrl + K shortcut
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
-        setCommandMounted(true)
-        setCommandOpen((prev) => !prev)
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    const els = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null,
+    )
+    if (els.length === 0) return
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const hit = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+        if (hit[0]?.target.id) {
+          setActive(hit[0].target.id as SectionId)
+        }
+      },
+      { rootMargin: '-25% 0px -50% 0px', threshold: [0.05, 0.25, 0.5] },
+    )
+    els.forEach((el) => obs.observe(el))
+    return () => obs.disconnect()
   }, [])
+
+  return active
+}
+
+function PortfolioShell({
+  theme,
+  toggleTheme,
+  chaiMode,
+  toggleChaiMode,
+  soundEnabled,
+  toggleSound,
+  passOpen,
+  setPassOpen,
+  directorsOpen,
+  setDirectorsOpen,
+}: {
+  theme: 'paper' | 'desk'
+  toggleTheme: (origin?: { clientX: number; clientY: number }) => void
+  chaiMode: boolean
+  toggleChaiMode: () => void
+  soundEnabled: boolean
+  toggleSound: () => void
+  passOpen: boolean
+  setPassOpen: (open: boolean) => void
+  directorsOpen: boolean
+  setDirectorsOpen: (open: boolean) => void
+}) {
+  const activeSection = useActiveSection()
+  const { collectStamp } = usePassport()
+  const [catalogOpen, setCatalogOpen] = useState(false)
+  const [selectedProject, setSelectedProject] = useState<ProjectFolio | null>(null)
+  const [activeGame, setActiveGame] = useState<ArcadeGameId>('sleeppin')
 
   const navigateTo = useCallback((id: SectionId) => {
-    const target = document.getElementById(id)
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    } else if (id === 'hero') {
+    if (id === 'hero') {
       window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
     }
+    const target = document.getElementById(id)
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [])
+
+  const openProject = useCallback(
+    (project: ProjectFolio) => {
+      setSelectedProject(project)
+      collectStamp('contact')
+    },
+    [collectStamp],
+  )
+
+  const openProjectById = useCallback(
+    (id: string) => {
+      const found = PROJECTS.find((p) => p.id === id)
+      if (found) openProject(found)
+    },
+    [openProject],
+  )
+
+  const launchGame = useCallback(
+    (game: ArcadeGameId) => {
+      setActiveGame(game)
+      navigateTo('arcade')
+    },
+    [navigateTo],
+  )
+
+  // Global Cmd/Ctrl + K catalog shortcut
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setCatalogOpen((prev) => !prev)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  return (
+    <div className="relative min-h-[100dvh] w-full bg-paper text-ink">
+      {/* Static inline SVG paper grain overlay (zero runtime GPU cost) */}
+      <div aria-hidden="true" className="paper-grain" />
+
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-lg focus:border-2 focus:border-ink focus:bg-ochre focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-[#1E1D1B]"
+      >
+        Skip to content
+      </a>
+
+      <Navbar
+        activeSection={activeSection}
+        theme={theme}
+        soundEnabled={soundEnabled}
+        onToggleTheme={toggleTheme}
+        onToggleSound={toggleSound}
+        onOpenCatalog={() => setCatalogOpen(true)}
+        onNavigate={navigateTo}
+      />
+
+      <main id="main-content" className="overflow-x-clip">
+        <HeroDesk onNavigate={navigateTo} />
+
+        <VelocityRibbon
+          phrases={['BUILD', 'DEBUG', 'MEASURE', 'REPEAT', 'KOLKATA STUDIO']}
+          tone="vermilion"
+          tiltDeg={-1.1}
+        />
+
+        <WorkFolioGallery
+          onOpenProject={openProject}
+          onLaunchGame={launchGame}
+        />
+
+        <VelocityRibbon
+          phrases={['ATIVITAA', 'SVIMS BCA', 'TELEPERFORMANCE', 'TRANSIT ROUTE']}
+          tone="tram"
+          reverse
+          tiltDeg={1.0}
+        />
+
+        <StoryMetroRoute />
+
+        <VelocityRibbon
+          phrases={['SLEEPPIN SIM', 'ADB REMOTE LAB', 'SHIP OR KILL?', '5 STAMPS']}
+          tone="ochre"
+          tiltDeg={-0.9}
+        />
+
+        <ArcadeSection
+          activeGame={activeGame}
+          onChangeGame={setActiveGame}
+          onOpenProjectById={openProjectById}
+        />
+
+        <PostcardContact />
+      </main>
+
+      <WalnutFooter onBackToTop={() => navigateTo('hero')} />
+
+      {/* Lazy Modals */}
+      {selectedProject && (
+        <Suspense fallback={null}>
+          <LazyCaseStudyModal
+            key={selectedProject.id}
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+            onLaunchGame={launchGame}
+          />
+        </Suspense>
+      )}
+
+      {catalogOpen && (
+        <Suspense fallback={null}>
+          <LazyIndexCatalog
+            open={catalogOpen}
+            onOpenChange={setCatalogOpen}
+            theme={theme}
+            onToggleTheme={() => toggleTheme()}
+            onNavigate={navigateTo}
+            onOpenProject={openProject}
+            onLaunchGame={launchGame}
+          />
+        </Suspense>
+      )}
+
+      {passOpen && (
+        <Suspense fallback={null}>
+          <LazyTransitPassDrawer open={passOpen} onOpenChange={setPassOpen} />
+        </Suspense>
+      )}
+
+      {directorsOpen && (
+        <Suspense fallback={null}>
+          <LazyDirectorsCutModal
+            open={directorsOpen}
+            onOpenChange={setDirectorsOpen}
+            chaiMode={chaiMode}
+            onToggleChai={toggleChaiMode}
+          />
+        </Suspense>
+      )}
+    </div>
+  )
+}
+
+export default function App() {
+  const { theme, toggleTheme, chaiMode, setChaiMode, toggleChaiMode } = useEditorialTheme()
+  const { soundEnabled, toggleSound } = useSoundPreference()
+  const [passOpen, setPassOpen] = useState(false)
+  const [directorsOpen, setDirectorsOpen] = useState(false)
 
   return (
     <MotionConfig reducedMotion="user">
       <SmoothScroll>
-        <TooltipProvider delayDuration={180}>
-          <ToastProvider>
-            <div className="relative min-h-[100dvh] bg-canvas text-ink">
-              {/* Skip-to-content accessibility link */}
-              <a
-                href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-accent-ink"
-              >
-                Skip to content
-              </a>
-
-              <ScrollProgressBar />
-
-              <Navbar
-                activeSection={activeSection}
-                theme={theme}
-                onToggleTheme={toggleTheme}
-                onOpenCommand={openCommand}
-                onNavigate={navigateTo}
-              />
-
-              <main id="main-content">
-                <Hero
-                  theme={theme}
-                  onNavigate={navigateTo}
-                  onOpenCommand={openCommand}
-                />
-                <AboutBento />
-                <ExperienceTimeline />
-                <ProjectsSection onSelectProject={setSelectedProject} />
-                <ContactSection />
-              </main>
-
-              <Footer onBackToTop={() => navigateTo('hero')} />
-
-              {commandMounted && (
-                <Suspense fallback={null}>
-                  <LazyCommandPalette
-                    open={commandOpen}
-                    onOpenChange={setCommandOpen}
-                    theme={theme}
-                    onToggleTheme={() => toggleTheme()}
-                    onNavigate={navigateTo}
-                    onSelectProject={setSelectedProject}
-                  />
-                </Suspense>
-              )}
-
-              {selectedProject && (
-                <Suspense fallback={null}>
-                  <LazyCaseStudyModal
-                    key={selectedProject.id}
-                    project={selectedProject}
-                    onClose={() => setSelectedProject(null)}
-                  />
-                </Suspense>
-              )}
-            </div>
-          </ToastProvider>
-        </TooltipProvider>
+        <CursorProvider>
+          <PassportProvider
+            onOpenPass={() => setPassOpen(true)}
+            onOpenDirectorsCut={() => setDirectorsOpen(true)}
+            onResetChai={() => setChaiMode(false)}
+          >
+            <PortfolioShell
+              theme={theme}
+              toggleTheme={toggleTheme}
+              chaiMode={chaiMode}
+              toggleChaiMode={toggleChaiMode}
+              soundEnabled={soundEnabled}
+              toggleSound={toggleSound}
+              passOpen={passOpen}
+              setPassOpen={setPassOpen}
+              directorsOpen={directorsOpen}
+              setDirectorsOpen={setDirectorsOpen}
+            />
+          </PassportProvider>
+        </CursorProvider>
       </SmoothScroll>
     </MotionConfig>
   )

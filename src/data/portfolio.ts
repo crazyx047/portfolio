@@ -1,16 +1,32 @@
+export type StampId = 'explorer' | 'sleeppin' | 'root' | 'instincts' | 'contact'
 export type ProjectCategory = 'all' | 'mobile' | 'web' | 'automation'
 
-export interface SocialLinks {
-  github: string
-  linkedin: string
-  x: string
+export interface StampMeta {
+  id: StampId
+  label: string
+  shortLabel: string
+  code: string
+  hint: string
+  color: 'vermilion' | 'tram' | 'ochre'
 }
 
-export interface ExperienceItem {
+export interface DeskArtifact {
   id: string
-  company: string
+  kind: 'clock' | 'note' | 'idcard' | 'blueprint' | 'ticket'
+  tag: string
+  title: string
+  body: string
+  footer: string
+  rotate: number
+  accent: 'vermilion' | 'tram' | 'ochre' | 'sand'
+}
+
+export interface RouteStation {
+  id: string
+  code: string
+  org: string
   role: string
-  employmentType: string
+  badge: string
   period: string
   location: string
   current?: boolean
@@ -19,64 +35,75 @@ export interface ExperienceItem {
   tags: string[]
 }
 
-export interface SkillGroup {
-  id: 'web' | 'mobile' | 'marketing' | 'ai'
-  label: string
-  shortLabel: string
-  description: string
-  items: string[]
-}
-
-export interface ProjectArchitectureNode {
-  stage: string
-  title: string
-  detail: string
-}
-
-export interface ProjectItem {
+export interface ProjectFolio {
   id: string
+  folioNumber: string
   title: string
+  subtitle: string
   category: Exclude<ProjectCategory, 'all'>
   categoryLabel: string
   status: string
-  featured?: boolean
   year: string
+  accent: 'vermilion' | 'tram' | 'ochre'
   summary: string
   problem: string
   solution: string
-  differentiators: string[]
-  architecture: ProjectArchitectureNode[]
-  approach: string[]
+  decisions: string[]
+  architecture: { step: string; name: string; detail: string }[]
   stack: string[]
-  visualType: 'sleeppin' | 'android-tv' | 'ai-video' | 'web-bca'
-  /** Optional external links — blank strings hide cleanly in the UI. */
+  visual: 'sleeppin' | 'tv-suite' | 'ai-video' | 'web-bca'
+  playGameId?: 'sleeppin' | 'tv-lab'
+  playLabel?: string
+  /** Leave blank to hide cleanly in the UI. */
   repoUrl: string
   liveUrl: string
-  /** Optional ES-imported screenshot path when available later. */
-  coverImage?: string
+}
+
+export interface SkillShelf {
+  id: 'web' | 'mobile' | 'growth' | 'ai'
+  tabLabel: string
+  headline: string
+  note: string
+  items: string[]
+}
+
+export interface SleepPinStop {
+  id: string
+  label: string
+  origin: string
+  target: string
+  targetPct: number // 0..100 position along track
+  tolerancePct: number // golden geofence half-width
+  speedPctPerSec: number
+  flightMode: boolean
+  hint: string
+  stopsAlongLine: string[]
+}
+
+export interface ShipOrKillCard {
+  id: string
+  domain: 'Google Ads · Ativitaa-style' | 'Web · Laravel-style' | 'Mobile UX' | 'Growth · Analytics'
+  prompt: string
+  leftChoice: { label: string; action: 'kill'; isSmart: boolean; uptimeDelta: number; roiDelta: number; note: string }
+  rightChoice: { label: string; action: 'ship'; isSmart: boolean; uptimeDelta: number; roiDelta: number; note: string }
 }
 
 export const SITE_CONFIG = {
   name: 'Tuhin Karmakar',
-  shortName: 'TK',
-  roleHeadline: 'Developer & Performance Marketing Specialist',
-  degreeBadge: 'BCA 2023–2026',
+  monogram: 'TK',
+  editionLabel: 'SKETCHBOOK · NO. 02',
+  stampText: 'KOLKATA · EST. 2003',
   location: 'Kolkata, West Bengal, India',
   shortLocation: 'Kolkata, IN',
-  coordinates: '22.5726° N, 88.3639° E',
+  coordinates: '22.5726° N · 88.3639° E',
   timezone: 'Asia/Kolkata',
-  availabilityLabel: 'Building SleepPin · Based in Kolkata',
-  heroEyebrow: 'Tuhin Karmakar · Kolkata, India',
-  heroTitleLines: ['Practical software.', 'Growth-focused web.'],
-  heroDescription:
-    'BCA final-year / graduate (2023–2026) crafting focused Android utilities, reliable automation scripts, and performance-driven web experiences that solve real everyday problems.',
   email: 'tuhinkmkr10@gmail.com',
   socials: {
     github: 'https://github.com/crazyx047',
-    /** Leave blank to hide automatically in navigation, contact, and footer. */
+    /** Leave blank to hide automatically everywhere. */
     linkedin: '',
     x: '',
-  } satisfies SocialLinks,
+  },
   /** Optional Formspree / Web3Forms endpoint via .env (falls back to mailto:). */
   formEndpoint: import.meta.env.VITE_FORM_ENDPOINT?.trim() ?? '',
   githubRepoName: 'portfolio',
@@ -84,327 +111,475 @@ export const SITE_CONFIG = {
 } as const
 
 export const NAV_ITEMS = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
+  { id: 'work', label: 'Work' },
+  { id: 'story', label: 'Story' },
+  { id: 'arcade', label: 'Arcade' },
   { id: 'contact', label: 'Contact' },
 ] as const
 
 export type SectionId = (typeof NAV_ITEMS)[number]['id'] | 'hero'
 
-export const ABOUT_CONTENT = {
-  bioTitle: 'Engineering utility with marketing clarity.',
-  bioParagraphs: [
-    'I bridge hands-on software engineering with performance marketing discipline—building clean, single-purpose tools while understanding how real users discover, evaluate, and trust digital products.',
-    'From Material You Android concepts and ADB automation scripts to full-stack PHP/Laravel coursework and Google Ads campaign audits, I prefer practical builds that ship clean and work predictably.',
-  ],
-  education: {
-    degree: 'Bachelor of Computer Applications (BCA)',
-    period: '2023 – 2026',
-    institution: 'Swami Vivekananda Institute of Modern Science (SVIMS)',
-    affiliation: 'MAKAUT Curriculum',
-    focusAreas: ['PHP', 'MySQL (BCAC501)', 'Laravel', 'Java', 'OOP', 'Web Development'],
-  },
-  currentlyBuilding: {
-    name: 'SleepPin',
-    status: 'In Development',
-    platform: 'Android · Material You',
-    summary:
-      'An ad-free, single-purpose destination alarm for solo travellers resting on trains, cars, and aeroplanes—designed around earbud-first audio alerts and flight-mode resilience.',
-    milestones: [
-      'Material You arrival cards & lock-screen checklists',
-      'Earbud-only alert routing with speaker fallback',
-      'Flight-mode time fallback reliability flow',
-    ],
-  },
+export const HERO_CONTENT = {
+  kicker: 'Developer · BCA (2023–2026) · Performance Marketer',
+  intro:
+    "I build quiet, useful Android apps, tinker with ADB until sluggish TVs behave, write PHP & React that doesn't groan under load, and audit Google Ads like I'm paying for the clicks myself.",
+  ctaPrimary: 'Flip through Work',
+  ctaSecondary: 'Play the Arcade',
+  scrollCue: 'Drag the desk notes or scroll on ↓',
 } as const
 
-export const SKILL_GROUPS: SkillGroup[] = [
+export const DESK_ARTIFACTS: DeskArtifact[] = [
+  {
+    id: 'clock-polaroid',
+    kind: 'clock',
+    tag: 'DESK · LIVE IST',
+    title: 'Kolkata Local Time',
+    body: 'Same timezone as Howrah Bridge tea stalls and late-night Laravel debugging.',
+    footer: '22.57° N · 88.36° E',
+    rotate: -3.5,
+    accent: 'vermilion',
+  },
+  {
+    id: 'ativitaa-note',
+    kind: 'note',
+    tag: 'TORN NOTE · JUN–JUL 25',
+    title: 'Ativitaa Campaign Audit',
+    body: "Managed Google Ads for Adya Dairy & Harry's. Wrote a 4-chapter internship report—turns out clean search terms beat loud ad budgets.",
+    footer: 'CHECKED ✓',
+    rotate: 2.8,
+    accent: 'ochre',
+  },
+  {
+    id: 'svims-card',
+    kind: 'idcard',
+    tag: 'LIBRARY CARD · MAKAUT',
+    title: 'SVIMS · BCA (2023–2026)',
+    body: 'PHP, MySQL (BCAC501), Laravel, Java, OOP & web dev fundamentals.',
+    footer: 'ROLL: DEV-IN-PROGRESS',
+    rotate: -2.2,
+    accent: 'tram',
+  },
+  {
+    id: 'sleeppin-blueprint',
+    kind: 'blueprint',
+    tag: 'BLUEPRINT · WIP',
+    title: 'SleepPin v0.x',
+    body: 'Material You destination alarm. Earbud-only alert, lock-screen checklist, flight-mode time fallback. Zero ads.',
+    footer: 'TRAIN / CAR / FLIGHT',
+    rotate: 3.4,
+    accent: 'sand',
+  },
+  {
+    id: 'contact-ticket',
+    kind: 'ticket',
+    tag: 'TEAR-OFF STUB',
+    title: 'Say Hello Anytime',
+    body: 'Open to chats about practical builds, Android tooling, or paid-search audits.',
+    footer: 'tuhinkmkr10@gmail.com',
+    rotate: -1.4,
+    accent: 'vermilion',
+  },
+]
+
+export const ROUTE_STATIONS: RouteStation[] = [
+  {
+    id: 'ativitaa',
+    code: 'STN-01',
+    org: 'Ativitaa, Kolkata',
+    role: 'Performance Marketing Intern & Digital Marketing Executive',
+    badge: 'Paid Growth',
+    period: 'Jun 10, 2025 – Jul 31, 2025',
+    location: 'Kolkata, WB',
+    summary:
+      'Spent the summer inside live Google Ads accounts instead of slide decks—learning how keyword hygiene, landing clarity, and disciplined audits protect real spend.',
+    highlights: [
+      "Managed Google Ads campaigns for Adya Dairy and Harry's.",
+      'Reviewed search-term leakage, account structure, and analytics reporting.',
+      'Authored a structured four-chapter internship report tying strategy to practical execution.',
+    ],
+    tags: ['Google Ads', 'Adya Dairy', "Harry's", 'Analytics', '4-Chapter Report'],
+  },
+  {
+    id: 'svims',
+    code: 'STN-02',
+    org: 'SVIMS · MAKAUT Curriculum',
+    role: 'Bachelor of Computer Applications (BCA)',
+    badge: 'Education',
+    period: '2023 – 2026',
+    location: 'Kolkata, WB',
+    summary:
+      'Where theory turned into working forms, relational schemas, and object-oriented Java programs—plus the habit of keeping code readable enough to debug at 1 AM.',
+    highlights: [
+      'Built relational database modules around PHP and MySQL (BCAC501).',
+      'Explored MVC structure, validation, and routing through Laravel coursework.',
+      'Drilled core OOP concepts in Java alongside modern HTML/CSS/JS/React frontends.',
+    ],
+    tags: ['PHP', 'MySQL (BCAC501)', 'Laravel', 'Java', 'OOP'],
+  },
+  {
+    id: 'teleperformance',
+    code: 'STN-03',
+    org: 'Teleperformance',
+    /** Replace role & highlights here anytime with your exact designation. */
+    role: 'Full-Time Team Role',
+    badge: 'Current Stop',
+    period: 'July 2026 – Present',
+    location: 'Kolkata, WB',
+    current: true,
+    summary:
+      'Started full-time in July 2026 in Kolkata right after wrapping up my BCA coursework—bringing calm communication, structured process thinking, and developer-grade curiosity to daily operations.',
+    highlights: [
+      'Joined full-time in Kolkata while actively building SleepPin and web side-projects off-hours.',
+      'Keeping the focus on clarity, follow-through, and steady craft across both work and code.',
+    ],
+    tags: ['Full-Time', 'Kolkata', 'Operations'],
+  },
+]
+
+export const SKILL_SHELVES: SkillShelf[] = [
   {
     id: 'web',
-    label: 'Web Development',
-    shortLabel: 'Web Dev',
-    description: 'Accessible interfaces, relational backends, and clean component architecture.',
-    items: [
-      'HTML',
-      'CSS',
-      'Tailwind CSS',
-      'JavaScript',
-      'TypeScript',
-      'React',
-      'PHP',
-      'MySQL',
-      'Laravel',
-    ],
+    tabLabel: 'Web Stock',
+    headline: 'Frontend craft & relational backends',
+    note: 'Everything from hand-written CSS to Laravel routes and strict TypeScript.',
+    items: ['HTML', 'CSS', 'Tailwind CSS', 'JavaScript', 'TypeScript', 'React', 'PHP', 'MySQL', 'Laravel'],
   },
   {
     id: 'mobile',
-    label: 'Mobile & Systems',
-    shortLabel: 'Mobile & Systems',
-    description: 'Device automation, command-line tooling, and object-oriented fundamentals.',
+    tabLabel: 'Mobile & CLI',
+    headline: 'Tinkering right on the hardware',
+    note: 'Android concepts, ADB shell workflows, and keeping sluggish devices snappy.',
     items: ['Java', 'Android / ADB Scripting', 'Git Bash', 'Linux / Termux Basics'],
   },
   {
-    id: 'marketing',
-    label: 'Performance Marketing & Growth',
-    shortLabel: 'Growth & Ads',
-    description: 'Structured campaign execution, measurement hygiene, and channel audits.',
+    id: 'growth',
+    tabLabel: 'Growth & Ads',
+    headline: 'Respecting the person clicking the link',
+    note: 'Campaign structure, analytics hygiene, and honest performance marketing audits.',
     items: ['Google Ads', 'Analytics', 'Performance Marketing Audits'],
   },
   {
     id: 'ai',
-    label: 'AI & Automation',
-    shortLabel: 'AI & Automation',
-    description: 'Fast prototyping and repeatable script-to-media workflow experiments.',
+    tabLabel: 'AI & Workflows',
+    headline: 'Fast prototypes without hype soup',
+    note: 'Using automation to draft faster while keeping human editorial taste in charge.',
     items: ['Prompt Engineering', 'AI Video Workflows', 'Rapid Prototyping'],
   },
 ]
 
-export const EXPERIENCE_ITEMS: ExperienceItem[] = [
-  {
-    id: 'teleperformance',
-    company: 'Teleperformance',
-    /** Leave role blank or replace with your exact designation in one edit. */
-    role: 'Full-Time Team Role',
-    employmentType: 'Current',
-    period: 'July 2026 – Present',
-    location: 'Kolkata, West Bengal, India',
-    current: true,
-    summary:
-      'Joined Teleperformance in July 2026 in a full-time capacity following completion of the BCA curriculum at SVIMS (MAKAUT), applying structured communication, technical comfort, and analytical thinking in day-to-day operations.',
-    highlights: [
-      'Transitioned from academic engineering and digital marketing internship work into a full-time corporate environment in Kolkata.',
-      'Maintaining active personal software development on SleepPin and web tooling alongside professional responsibilities.',
-    ],
-    tags: ['Operations', 'Structured Workflows', 'Kolkata'],
-  },
-  {
-    id: 'ativitaa',
-    company: 'Ativitaa, Kolkata',
-    role: 'Performance Marketing Intern & Digital Marketing Executive',
-    employmentType: 'Internship',
-    period: 'June 10, 2025 – July 31, 2025',
-    location: 'Kolkata, West Bengal, India',
-    summary:
-      'Executed hands-on paid search and performance marketing work for client accounts, translating business objectives into structured Google Ads campaigns and documented audit findings.',
-    highlights: [
-      'Managed Google Ads campaigns for Adya Dairy and Harry’s with disciplined keyword, structure, and tracking reviews.',
-      'Conducted performance marketing evaluations and analytics reviews to identify clarity and conversion friction.',
-      'Authored a comprehensive four-chapter internship report documenting strategy, execution, and learnings.',
-    ],
-    tags: ['Google Ads', 'Adya Dairy', "Harry's", 'Analytics', 'Audit Report'],
-  },
-]
-
-export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
-  { id: 'all', label: 'All Work' },
-  { id: 'mobile', label: 'Mobile' },
-  { id: 'web', label: 'Web' },
-  { id: 'automation', label: 'Automation & Marketing' },
-]
-
-export const PROJECTS: ProjectItem[] = [
+export const PROJECTS: ProjectFolio[] = [
   {
     id: 'sleeppin',
+    folioNumber: 'FOLIO 01',
     title: 'SleepPin',
+    subtitle: 'Quiet destination alarm for solo travellers',
     category: 'mobile',
     categoryLabel: 'Mobile / Android',
     status: 'In Development',
-    featured: true,
     year: '2026',
+    accent: 'vermilion',
     summary:
-      'Single-purpose Material You Android destination alarm engineered for solo travellers sleeping on trains, cars, or aeroplanes—focused on quiet confidence and zero ads.',
+      'A single-purpose Material You Android alarm built for solo travellers dozing off on trains, cars, or planes. No ads, no bloated feed—just wake me up safely before my stop.',
     problem:
-      'General-purpose alarm clocks ignore transit context, while cluttered travel apps bury simple arrival reminders behind subscriptions, ads, and loud public speaker blasts.',
+      'Generic alarm clocks have no sense of transit, and mainstream travel apps bury a basic arrival ping behind ads, subscriptions, and loud public speaker rings.',
     solution:
-      'A calm, distraction-free destination alarm built around Material You clarity, private earbud-first audio alerts, lock-screen arrival checklists, and resilient flight-mode time fallback.',
-    differentiators: [
-      'Ad-free Material You UI built for quick one-handed setup before resting',
-      'Earbud-only audio alert routing with reliable speaker fallback if disconnected',
-      'Lock-screen arrival checklists so travellers don’t leave bags or chargers behind',
-      'Flight-mode time fallback when GPS or cellular signals drop mid-journey',
+      'Stripped the entire app down to calm, one-handed trip setup: private earbud-first audio routing with automatic speaker fallback, a lock-screen arrival checklist so bags stay with you, and flight-mode time fallback.',
+    decisions: [
+      'Ad-free Material You surfaces designed to stay legible inside dark night cabins.',
+      'Earbud-only alert routing first—so you never startle the entire compartment—with speaker fallback if unplugged.',
+      'Lock-screen departure checklist right at wake-up (bag, charger, jacket).',
+      'Flight-mode time fallback when GPS or mobile data drops mid-journey.',
     ],
     architecture: [
-      {
-        stage: '01',
-        title: 'Pin & Trip Context',
-        detail: 'Select destination mode (train, car, or flight) with optional time-based safety backup.',
-      },
-      {
-        stage: '02',
-        title: 'Fallback Trigger Engine',
-        detail: 'Combines arrival condition with flight-mode timer fallback when connectivity degrades.',
-      },
-      {
-        stage: '03',
-        title: 'Audio Routing Layer',
-        detail: 'Checks active Bluetooth/wired earbuds first and falls back to device speaker only when needed.',
-      },
-      {
-        stage: '04',
-        title: 'Lock-Screen Checklist',
-        detail: 'Surfaces a high-contrast departure checklist right at wake-up to prevent forgotten essentials.',
-      },
+      { step: '01', name: 'Trip Context', detail: 'Pick train, car, or flight mode with destination pin and optional time backup.' },
+      { step: '02', name: 'Offline Fallback', detail: 'Switches to elapsed-time estimation gracefully when flight mode kills GPS.' },
+      { step: '03', name: 'Audio Router', detail: 'Checks active earbuds/Bluetooth output before allowing speaker fallback.' },
+      { step: '04', name: 'Arrival Card', detail: 'High-contrast lock-screen checklist triggered right alongside the chime.' },
     ],
-    approach: [
-      'Kept scope intentionally single-purpose to eliminate onboarding fatigue and background bloat.',
-      'Designed dark-first Material You contrast states readable inside dimmed train cabins and night flights.',
-      'Prioritised predictable offline/flight-mode behaviour as a core requirement rather than an edge case.',
-    ],
-    stack: ['Android', 'Material You', 'Java / Mobile Architecture', 'Audio Routing', 'Offline-First UX'],
-    visualType: 'sleeppin',
+    stack: ['Android', 'Material You', 'Java', 'Audio Routing', 'Offline-First UX'],
+    visual: 'sleeppin',
+    playGameId: 'sleeppin',
+    playLabel: 'Play SleepPin Simulator',
     repoUrl: '',
     liveUrl: '',
   },
   {
-    id: 'android-tv-launcher',
-    title: 'Android TV Custom Launcher & Automation Suite',
+    id: 'android-tv-suite',
+    folioNumber: 'FOLIO 02',
+    title: 'Android TV Custom Launcher & ADB Suite',
+    subtitle: 'Evicting laggy bloatware from the living room',
     category: 'automation',
     categoryLabel: 'Systems / CLI',
-    status: 'Completed Setup',
+    status: 'Working Setup',
     year: '2025–2026',
+    accent: 'tram',
     summary:
-      'Automated ADB and Git Bash configuration suite to boot Android-based smart TVs straight into a custom home launcher (com.gathin.tvhome), remap hardware remote buttons, and resolve UI freeze delays.',
+      'Automated ADB and Git Bash setup that boots Android-based smart TVs straight into com.gathin.tvhome, remaps stubborn hardware remote buttons, and clears UI freeze delays.',
     problem:
-      'Stock smart TV launchers often introduce sluggish animations, cluttered promotional rows, and awkward remote navigation on modest living-room hardware.',
+      'Budget smart TVs ship with heavy promotional home screens that stutter, drop frames, and bury your actual apps behind three rows of ads.',
     solution:
-      'A repeatable ADB and shell scripting workflow that replaces the default home experience with com.gathin.tvhome, maps physical remote buttons cleanly, and removes stutter triggers.',
-    differentiators: [
-      'Direct boot flow into com.gathin.tvhome custom home launcher',
-      'Hardware remote button remapping tailored for quick daily navigation',
-      'Repeatable Git Bash + ADB commands to apply and maintain the configuration cleanly',
-      'Targeted tweaks resolving launcher UI freeze and switching delays',
+      'Built a repeatable Git Bash + ADB command suite to reassign the default home activity to com.gathin.tvhome, remap remote keys cleanly, and trim animation/cache freezes without losing safe rollback.',
+    decisions: [
+      'Everything scripted for repeatability instead of fragile manual menu-diving.',
+      'Keeps safe rollback notes so the TV can always return to stock via ADB.',
+      'Targets actual UI freeze culprits rather than placebo "booster" apps.',
     ],
     architecture: [
-      {
-        stage: '01',
-        title: 'ADB Discovery & Backup',
-        detail: 'Connects over local debugging, inspects current launcher packages, and preserves safe rollback info.',
-      },
-      {
-        stage: '02',
-        title: 'Launcher Assignment',
-        detail: 'Sets com.gathin.tvhome as the primary home target so boot cycles land straight on a clean grid.',
-      },
-      {
-        stage: '03',
-        title: 'Key Remapping Layer',
-        detail: 'Overrides unwanted shortcut keys and aligns hardware buttons with the streamlined workflow.',
-      },
-      {
-        stage: '04',
-        title: 'Responsiveness Tuning',
-        detail: 'Disables heavy background clutter and trims animation delays causing UI freeze moments.',
-      },
-    ],
-    approach: [
-      'Scripted every command for repeatability instead of relying on fragile manual menu clicks.',
-      'Verified safe fallback pathways so the TV remains recoverable through standard ADB access.',
-      'Documented package identifiers and button mappings for clean future maintenance.',
+      { step: '01', name: 'ADB Link', detail: 'Connects over LAN debugging and lists active launcher packages safely.' },
+      { step: '02', name: 'Home Swap', detail: 'Sets com.gathin.tvhome as the boot home activity for instant clean entry.' },
+      { step: '03', name: 'Key Remap', detail: 'Rebinds stray shortcut keys on the physical remote to usable actions.' },
+      { step: '04', name: 'Lag Trim', detail: 'Flushes stalled caches and disables stutter triggers on low-RAM hardware.' },
     ],
     stack: ['ADB', 'Git Bash', 'Android TV', 'Shell Scripting', 'com.gathin.tvhome'],
-    visualType: 'android-tv',
+    visual: 'tv-suite',
+    playGameId: 'tv-lab',
+    playLabel: 'Try Remote Lab',
     repoUrl: '',
     liveUrl: '',
   },
   {
     id: 'ai-video-pipeline',
+    folioNumber: 'FOLIO 03',
     title: 'Automated AI Video Storytelling Pipeline',
+    subtitle: 'Script-to-short-form drafts inspired by MoneyPrinterTurbo',
     category: 'automation',
     categoryLabel: 'AI / Automation',
     status: 'Prototype',
     year: '2025',
+    accent: 'ochre',
     summary:
-      'Workflow prototype leveraging MoneyPrinterTurbo concepts to transform narrative scripts about how AI reshapes everyday life into structured short-form videos.',
+      'A workflow prototype adapting MoneyPrinterTurbo concepts to turn narrative scripts about how AI reshapes everyday life into structured short-form videos.',
     problem:
-      'Turning thoughtful tech commentary into consistent short-form video drafts requires repetitive pacing, voiceover alignment, captioning, and scene-assembly work.',
+      'Consistent short-form storytelling gets bogged down in repetitive pacing, voiceover alignment, subtitle timing, and rough cut assembly.',
     solution:
-      'A modular script-to-video pipeline prototype exploring structured prompting, automated narrative segmentation, caption rhythm, and assembly patterns inspired by MoneyPrinterTurbo.',
-    differentiators: [
-      'Script-first workflow focused on relatable stories about AI in everyday life',
-      'Modular stage breakdown separating narration, captions, and visual sequencing',
-      'Designed for fast iteration and rapid prototyping of short-form formats',
+      'Split the drafting flow into clean modular stages—script hooks, beat segmentation, timed caption sync, and rough visual assembly—so iteration stays fast while human taste steers the story.',
+    decisions: [
+      'Grounded stories about everyday AI habits instead of loud clickbait templates.',
+      'Modular stages keep narration, captions, and visuals easy to swap individually.',
+      'Human editorial review always sits right after script generation.',
     ],
     architecture: [
-      {
-        stage: '01',
-        title: 'Narrative Scripting',
-        detail: 'Prompt-guided hooks and concise pacing tailored to short-form attention spans.',
-      },
-      {
-        stage: '02',
-        title: 'Scene Breakdown',
-        detail: 'Splits script beats into visual segments with consistent thematic cues.',
-      },
-      {
-        stage: '03',
-        title: 'Voice & Caption Sync',
-        detail: 'Pairs spoken narration blocks with timed, legible subtitle segments.',
-      },
-      {
-        stage: '04',
-        title: 'Assembly Prototype',
-        detail: 'Combines audio, clips, and captions into a cohesive draft output ready for review.',
-      },
-    ],
-    approach: [
-      'Treated AI generation as an assistive drafting layer with human editorial review at the script stage.',
-      'Explored MoneyPrinterTurbo architectural patterns to keep each stage replaceable.',
-      'Focused on clarity and story pacing rather than noisy visual gimmicks.',
+      { step: '01', name: 'Script Beat', detail: 'Short narrative hook focused on relatable daily-life AI moments.' },
+      { step: '02', name: 'Scene Split', detail: 'Breaks lines into paced visual segments with consistent rhythm.' },
+      { step: '03', name: 'Caption Sync', detail: 'Pairs spoken blocks with readable, tightly timed subtitles.' },
+      { step: '04', name: 'Draft Cut', detail: 'Assembles a reviewable 9:16 prototype ready for manual polish.' },
     ],
     stack: ['Prompt Engineering', 'MoneyPrinterTurbo Concepts', 'AI Video Workflows', 'Rapid Prototyping'],
-    visualType: 'ai-video',
+    visual: 'ai-video',
     repoUrl: '',
     liveUrl: '',
   },
   {
-    id: 'makaut-bca-builds',
-    title: 'Full-Stack Web & Academic Builds (MAKAUT BCA)',
+    id: 'bca-web-builds',
+    folioNumber: 'FOLIO 04',
+    title: 'Full-Stack Web & Academic Builds',
+    subtitle: 'MAKAUT BCA coursework turned into working software',
     category: 'web',
     categoryLabel: 'Web / Full-Stack',
-    status: 'Academic Portfolio',
+    status: 'Academic Archive',
     year: '2023–2026',
+    accent: 'tram',
     summary:
-      'Database-driven web applications and object-oriented software builds engineered across the MAKAUT BCA curriculum using PHP, MySQL (BCAC501), Laravel, and Java.',
+      'Database-driven web applications and object-oriented software built across the MAKAUT BCA syllabus using PHP, MySQL (BCAC501), Laravel, and Java.',
     problem:
-      'Academic coursework often stays theoretical unless translated into working schemas, clean CRUD flows, validation rules, and maintainable object-oriented code.',
+      'Classroom concepts evaporate quickly if they stay on paper instead of living inside real relational tables, validated forms, and clean OOP classes.',
     solution:
-      'A progression of working relational web modules, Laravel MVC exercises, and structured Java OOP programs built and tested across semesters at SVIMS.',
-    differentiators: [
-      'Relational database design and SQL querying aligned with MySQL (BCAC501)',
-      'Structured server-side rendering and form validation in PHP & Laravel',
-      'Core object-oriented design patterns practised consistently in Java',
+      'Shipped semester web modules and Java assignments emphasising readable SQL schemas, server-side validation, clean MVC separation, and practical UI basics.',
+    decisions: [
+      'Normalised MySQL schemas and explicit query hygiene aligned with BCAC501.',
+      'Laravel routing and server-side validation instead of trusting raw client input.',
+      'Core Java OOP exercises that still shape how I structure TypeScript today.',
     ],
     architecture: [
-      {
-        stage: '01',
-        title: 'Relational Schema',
-        detail: 'Normalised MySQL tables, primary/foreign key constraints, and structured query logic.',
-      },
-      {
-        stage: '02',
-        title: 'Backend Logic',
-        detail: 'PHP scripts and Laravel routes handling validation, sessions, and CRUD operations.',
-      },
-      {
-        stage: '03',
-        title: 'OOP Foundations',
-        detail: 'Encapsulated Java modules applying inheritance, polymorphism, and clear state separation.',
-      },
-      {
-        stage: '04',
-        title: 'Responsive Frontends',
-        detail: 'Semantic HTML, CSS, and JavaScript interfaces connecting cleanly to backend views.',
-      },
-    ],
-    approach: [
-      'Focused on readable SQL, explicit validation, and clean folder structure over quick hacks.',
-      'Connected classroom database theory directly to real form-to-database web workflows.',
-      'Built durable fundamentals that now inform TypeScript and React frontend architecture.',
+      { step: '01', name: 'SQL Schema', detail: 'Normalised relational tables with proper primary and foreign keys.' },
+      { step: '02', name: 'PHP / Laravel', detail: 'Validated CRUD endpoints, sessions, and clean MVC templates.' },
+      { step: '03', name: 'Java OOP', detail: 'Encapsulated modules exercising inheritance and clear state boundaries.' },
+      { step: '04', name: 'UI Layer', detail: 'Semantic HTML, CSS, and JS views tuned for clarity and speed.' },
     ],
     stack: ['PHP', 'MySQL (BCAC501)', 'Laravel', 'Java', 'OOP', 'HTML / CSS / JS'],
-    visualType: 'web-bca',
+    visual: 'web-bca',
     repoUrl: '',
     liveUrl: '',
   },
 ]
+
+export const STAMPS_META: StampMeta[] = [
+  {
+    id: 'explorer',
+    label: 'Route Explorer',
+    shortLabel: 'Explorer',
+    code: 'ST-01',
+    hint: 'Scroll down to the Experience Station on the metro route line.',
+    color: 'tram',
+  },
+  {
+    id: 'sleeppin',
+    label: 'Woke Up On Time',
+    shortLabel: 'SleepPin',
+    code: 'ST-02',
+    hint: 'Beat all 3 stops inside the SleepPin Simulator.',
+    color: 'vermilion',
+  },
+  {
+    id: 'root',
+    label: 'Root Access',
+    shortLabel: 'ADB Lab',
+    code: 'ST-03',
+    hint: 'Unfreeze & boot com.gathin.tvhome inside the TV Remote Lab.',
+    color: 'tram',
+  },
+  {
+    id: 'instincts',
+    label: 'Sharp Instincts',
+    shortLabel: 'Ship/Kill',
+    code: 'ST-04',
+    hint: 'Complete the 4-card Ship or Kill? sprint.',
+    color: 'ochre',
+  },
+  {
+    id: 'contact',
+    label: 'First Contact',
+    shortLabel: 'Contact',
+    code: 'ST-05',
+    hint: 'Open a case study, copy Tuhin’s email, or draft a postcard.',
+    color: 'vermilion',
+  },
+]
+
+export const SLEEPPIN_STOPS: SleepPinStop[] = [
+  {
+    id: 'sector-v',
+    label: 'Stop 1 / 3 · Warm-up',
+    origin: 'Sealdah',
+    target: 'Sector V',
+    targetPct: 72,
+    tolerancePct: 12,
+    speedPctPerSec: 28,
+    flightMode: false,
+    hint: 'Tap RING ALARM (or Space) inside the golden geofence ring.',
+    stopsAlongLine: ['Sealdah', 'Phoolbagan', 'Sector V', 'Salt Lake'],
+  },
+  {
+    id: 'park-street',
+    label: 'Stop 2 / 3 · Express Pace',
+    origin: 'Sector V',
+    target: 'Park Street',
+    targetPct: 68,
+    tolerancePct: 9.5,
+    speedPctPerSec: 39,
+    flightMode: false,
+    hint: 'Faster express run—earbuds connected so only you hear the chime.',
+    stopsAlongLine: ['Sector V', 'Esplanade', 'Park Street', 'Maidan'],
+  },
+  {
+    id: 'howrah',
+    label: 'Stop 3 / 3 · Flight Mode!',
+    origin: 'Park Street',
+    target: 'Howrah Jn',
+    targetPct: 78,
+    tolerancePct: 11,
+    speedPctPerSec: 34,
+    flightMode: true,
+    hint: 'GPS signal disappears mid-tunnel—trust the SleepPin timer estimate!',
+    stopsAlongLine: ['Park St', 'BBD Bagh', 'Howrah Jn', 'Liluah'],
+  },
+]
+
+export const SHIP_OR_KILL_CARDS: ShipOrKillCard[] = [
+  {
+    id: 'dairy-ads',
+    domain: 'Google Ads · Ativitaa-style',
+    prompt: "A dairy campaign's broad-match clicks are quietly burning budget at 2 AM on irrelevant searches.",
+    leftChoice: {
+      label: 'Pause & Add Negatives',
+      action: 'kill',
+      isSmart: true,
+      uptimeDelta: 4,
+      roiDelta: 18,
+      note: 'Classic audit save. Clean search-term hygiene always beats blindly spending more.',
+    },
+    rightChoice: {
+      label: 'Double Daily Bid',
+      action: 'ship',
+      isSmart: false,
+      uptimeDelta: -2,
+      roiDelta: -22,
+      note: 'Bold move if your goal is donating ad spend to insomnia browsers.',
+    },
+  },
+  {
+    id: 'sql-raw',
+    domain: 'Web · Laravel-style',
+    prompt: 'A student registration form concatenates raw user input straight into a MySQL query string.',
+    leftChoice: {
+      label: 'Kill Raw Query',
+      action: 'kill',
+      isSmart: true,
+      uptimeDelta: 18,
+      roiDelta: 8,
+      note: 'Parameterised bindings + validation. Never trust the internet to be polite.',
+    },
+    rightChoice: {
+      label: 'Hope Users Are Nice',
+      action: 'ship',
+      isSmart: false,
+      uptimeDelta: -26,
+      roiDelta: -10,
+      note: "Somewhere, Little Bobby Tables just smiled from the shadows.",
+    },
+  },
+  {
+    id: 'hero-gif',
+    domain: 'Mobile UX',
+    prompt: 'A 12 MB unoptimised hero GIF makes mid-range Android visitors stare at a blank screen for 6 seconds.',
+    leftChoice: {
+      label: 'Swap to WebP / Vector',
+      action: 'kill',
+      isSmart: true,
+      uptimeDelta: 14,
+      roiDelta: 15,
+      note: 'Fast first paint wins both Core Web Vitals and human patience.',
+    },
+    rightChoice: {
+      label: 'Add Cute Spinner',
+      action: 'ship',
+      isSmart: false,
+      uptimeDelta: -16,
+      roiDelta: -14,
+      note: 'Spinners are polite apologies for work the browser never should have downloaded.',
+    },
+  },
+  {
+    id: 'zero-leads',
+    domain: 'Growth · Analytics',
+    prompt: 'Ads are driving healthy traffic to the landing page, yet mobile lead submissions sit near zero.',
+    leftChoice: {
+      label: 'Audit CTA & Tap Area',
+      action: 'kill',
+      isSmart: true,
+      uptimeDelta: 10,
+      roiDelta: 20,
+      note: 'Fix the leaky bucket before pouring another rupee of ad spend inside.',
+    },
+    rightChoice: {
+      label: 'Yell Louder on Ads',
+      action: 'ship',
+      isSmart: false,
+      uptimeDelta: -6,
+      roiDelta: -18,
+      note: 'Sending twice as many visitors to a confusing form just multiplies bounce faster.',
+    },
+  },
+]
+
+export const DIRECTORS_CUT = {
+  title: 'You punched all five stamps.',
+  note: "Honestly, most people skim a portfolio for eight seconds and close the tab. The fact that you woke up at Howrah, rescued a smart TV with ADB, and audited a dairy ad campaign means you've officially earned the director's cut.",
+  facts: [
+    'Home base: Kolkata, where a stubborn bug and a cup of roadside chai usually share the same desk.',
+    'Soft spot for calm, single-purpose software that does one job politely and leaves you alone.',
+    'Equally happy inspecting a Google Ads search-term report or remapping a cheap TV remote over Git Bash.',
+    'Favorite reward unlocked: toggle the secret Vintage Chai Stamp theme below whenever you like.',
+  ],
+  signOff: '— Tuhin Karmakar',
+} as const
