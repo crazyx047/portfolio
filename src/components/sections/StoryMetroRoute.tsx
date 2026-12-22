@@ -56,7 +56,7 @@ export function StoryMetroRoute() {
               id="story-heading"
               className="display-section mt-2 font-extrabold text-ink"
             >
-              Three{' '}
+              Four{' '}
               <span className="relative inline-block">
                 <span className="serif-accent font-normal text-tram">stops</span>
                 <HandDrawnUnderline color="var(--accent-secondary)" className="-mt-1" />
@@ -67,7 +67,7 @@ export function StoryMetroRoute() {
 
           <span className="inline-flex w-fit items-center gap-2 rounded-full border-[1.5px] border-ink bg-sand px-3.5 py-1.5 font-mono text-[11px] font-bold text-ink">
             <TrainFront className="h-3.5 w-3.5 text-vermilion" />
-            Ativitaa → SVIMS → DigiTech → TP
+            MAKAUT → Ativitaa → DigiTech → TP
           </span>
         </div>
 

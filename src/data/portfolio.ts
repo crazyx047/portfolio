@@ -184,25 +184,8 @@ export const DESK_ARTIFACTS: DeskArtifact[] = [
 
 export const ROUTE_STATIONS: RouteStation[] = [
   {
-    id: 'ativitaa',
-    code: 'STN-01',
-    org: 'Ativitaa, Kolkata',
-    role: 'Performance Marketing Intern & Digital Marketing Executive',
-    badge: 'Paid Growth',
-    period: 'Jun 10, 2025 – Jul 31, 2025',
-    location: 'Kolkata, WB',
-    summary:
-      'Spent the summer inside live Google Ads accounts instead of slide decks—learning how keyword hygiene, landing clarity, and disciplined audits protect real spend.',
-    highlights: [
-      'Managed live Google Ads campaigns across consumer & D2C client accounts (client names kept confidential).',
-      'Reviewed search-term leakage, account structure, and analytics reporting.',
-      'Authored a structured four-chapter internship report tying strategy to practical execution.',
-    ],
-    tags: ['Google Ads', 'Analytics', '4-Chapter Report'],
-  },
-  {
     id: 'svims',
-    code: 'STN-02',
+    code: 'STN-01',
     org: 'SVIMS · MAKAUT Curriculum',
     role: 'Bachelor of Computer Applications (BCA)',
     badge: 'Currently Pursuing',
@@ -216,6 +199,23 @@ export const ROUTE_STATIONS: RouteStation[] = [
       'Strengthening core OOP concepts in Java alongside modern HTML/CSS/JS/React frontends.',
     ],
     tags: ['PHP', 'MySQL', 'Laravel', 'Java', 'OOP'],
+  },
+  {
+    id: 'ativitaa',
+    code: 'STN-02',
+    org: 'Ativitaa, Kolkata',
+    role: 'Performance Marketing Intern & Digital Marketing Executive',
+    badge: 'Paid Growth',
+    period: 'Jun 10, 2025 – Jul 31, 2025',
+    location: 'Kolkata, WB',
+    summary:
+      'Spent the summer inside live Google Ads accounts instead of slide decks—learning how keyword hygiene, landing clarity, and disciplined audits protect real spend.',
+    highlights: [
+      'Managed live Google Ads campaigns across consumer & D2C client accounts (client names kept confidential).',
+      'Reviewed search-term leakage, account structure, and analytics reporting.',
+      'Authored a structured four-chapter internship report tying strategy to practical execution.',
+    ],
+    tags: ['Google Ads', 'Analytics', '4-Chapter Report'],
   },
   {
     id: 'digitech',

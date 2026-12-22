@@ -184,7 +184,7 @@ export function IndexCatalogModal({
             />
           </div>
 
-          <div className="ruled-paper max-h-[56dvh] overflow-y-auto p-2.5">
+          <div className="max-h-[56dvh] overflow-y-auto bg-stock p-2.5">
             {filtered.length === 0 ? (
               <p className="py-10 text-center font-mono text-xs text-ink-muted">
                 No index cards matched “{query}”.

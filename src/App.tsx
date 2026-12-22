@@ -262,7 +262,7 @@ function PortfolioShell({
         />
 
         <VelocityRibbon
-          phrases={['ATIVITAA', 'SVIMS BCA', 'DIGITECH', 'TELEPERFORMANCE']}
+          phrases={['MAKAUT', 'ATIVITAA', 'DIGITECH', 'TELEPERFORMANCE']}
           tone="tram"
           reverse
           tiltDeg={1.0}

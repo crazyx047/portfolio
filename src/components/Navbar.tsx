@@ -39,7 +39,8 @@ export function Navbar({
 
   useEffect(() => subscribeAudioUnlock(setAudioUnlocked), [])
 
-  const showWakeHint = soundEnabled && !audioUnlocked
+  // Show subtle audio cue whenever audio is muted/inactive, hide once active
+  const showWakeHint = !soundEnabled || !audioUnlocked
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
