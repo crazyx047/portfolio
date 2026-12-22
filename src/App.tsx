@@ -271,7 +271,7 @@ function PortfolioShell({
         <StoryMetroRoute />
 
         <VelocityRibbon
-          phrases={['SLEEPPIN SIM', 'ADB REMOTE LAB', 'SWITCHBOARD', '5 STAMPS']}
+          phrases={['SLEEPPIN SIM', 'CATCH THE GOOD', 'ADB TV LAB', '5 STAMPS']}
           tone="ochre"
           tiltDeg={-0.9}
         />

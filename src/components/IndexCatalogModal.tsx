@@ -64,8 +64,8 @@ export function IndexCatalogModal({
         action: () => onOpenProject(p),
       })),
       { id: 'game-sleeppin', drawer: 'ARCADE', label: "Don't Miss Your Stop! (SleepPin Sim)", meta: 'GAME 01', icon: Gamepad2, action: () => onLaunchGame('sleeppin') },
-      { id: 'game-tv', drawer: 'ARCADE', label: 'Unfreeze the Living Room (ADB TV Lab)', meta: 'GAME 02', icon: Gamepad2, action: () => onLaunchGame('tv-lab') },
-      { id: 'game-switch', drawer: 'ARCADE', label: 'Bid & Bug Switchboard (25s Arcade)', meta: 'GAME 03', icon: Gamepad2, action: () => onLaunchGame('switchboard') },
+      { id: 'game-switch', drawer: 'ARCADE', label: 'Catch the Good Ones (30s Drop Arcade)', meta: 'GAME 02', icon: Gamepad2, action: () => onLaunchGame('switchboard') },
+      { id: 'game-tv', drawer: 'ARCADE', label: 'Unfreeze the Living Room (ADB TV Lab)', meta: 'GAME 03', icon: Gamepad2, action: () => onLaunchGame('tv-lab') },
       {
         id: 'act-pass',
         drawer: 'ACTIONS',

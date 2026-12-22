@@ -26,8 +26,8 @@ interface ArcadeSectionProps {
 
 const GAME_TABS: { id: ArcadeGameId; label: string; stamp: string; icon: typeof Gamepad2 }[] = [
   { id: 'sleeppin', label: 'SleepPin Sim', stamp: 'ST-02', icon: Gamepad2 },
-  { id: 'tv-lab', label: 'ADB TV Lab', stamp: 'ST-03', icon: Tv },
-  { id: 'switchboard', label: 'Switchboard', stamp: 'ST-04', icon: Zap },
+  { id: 'switchboard', label: 'Catch Good', stamp: 'ST-03', icon: Zap },
+  { id: 'tv-lab', label: 'ADB TV Lab', stamp: 'ST-04', icon: Tv },
 ]
 
 export function ArcadeSection({
@@ -62,7 +62,7 @@ export function ArcadeSection({
               , skip the hype.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-              Three quick interactive mini-games tied directly to SleepPin, my ADB smart-TV setup, and sorting real search-intent &amp; code quality tickets under the clock.
+              Three quick interactive mini-games tied to SleepPin, spotting smart ad &amp; code tickets before they drop, and unlocking a custom Android TV launcher with a working D-Pad remote.
             </p>
           </div>
 

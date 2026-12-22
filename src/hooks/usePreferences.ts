@@ -11,7 +11,7 @@ import {
 export type EditorialTheme = 'paper' | 'desk'
 
 const THEME_KEY = 'tk-editorial-theme'
-const SOUND_KEY = 'tk-sound-enabled'
+const LEGACY_SOUND_KEY = 'tk-sound-enabled'
 
 export function useReducedMotionPref(): boolean {
   const [reduced, setReduced] = useState(() => {
@@ -152,35 +152,29 @@ export function useEditorialTheme() {
   return { theme, toggleTheme, chaiMode, setChaiMode, toggleChaiMode }
 }
 
-/** Sound foley strictly MUTED by default until user explicitly turns it on. */
+/** Sound foley strictly resets to MUTED on every page reload. */
 export function useSoundPreference() {
-  const [soundEnabled, setSoundEnabled] = useState(() => {
-    if (typeof window === 'undefined') return false
+  const [soundEnabled, setSoundEnabled] = useState(false)
+
+  useEffect(() => {
+    setSoundMuted(true)
     try {
-      const saved = window.localStorage.getItem(SOUND_KEY) === 'on'
-      setSoundMuted(!saved)
-      return saved
+      window.localStorage.removeItem(LEGACY_SOUND_KEY)
     } catch {
-      setSoundMuted(true)
-      return false
+      // Ignore storage errors
     }
-  })
+    const cleanup = initSoundAutoUnlock()
+    return cleanup
+  }, [])
 
   useEffect(() => {
     setSoundMuted(!soundEnabled)
-    const cleanup = initSoundAutoUnlock()
-    return cleanup
   }, [soundEnabled])
 
   const toggleSound = useCallback(() => {
     setSoundEnabled((prev) => {
       const next = !prev
       setSoundMuted(!next)
-      try {
-        window.localStorage.setItem(SOUND_KEY, next ? 'on' : 'off')
-      } catch {
-        // Ignore storage errors
-      }
       if (next) playClick()
       return next
     })

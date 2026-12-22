@@ -440,20 +440,20 @@ export const STAMPS_META: StampMeta[] = [
     color: 'vermilion',
   },
   {
+    id: 'instincts',
+    label: 'Sharp Instincts',
+    shortLabel: 'Catch Good',
+    code: 'ST-03',
+    hint: 'Finish a 30s round of Catch the Good Ones (Game 02).',
+    color: 'ochre',
+  },
+  {
     id: 'root',
     label: 'Root Access',
     shortLabel: 'ADB Lab',
-    code: 'ST-03',
-    hint: 'Unfreeze & boot com.gathin.tvhome inside the TV Remote Lab.',
-    color: 'tram',
-  },
-  {
-    id: 'instincts',
-    label: 'Sharp Instincts',
-    shortLabel: 'Switchboard',
     code: 'ST-04',
-    hint: 'Complete a shift in the Bid & Bug Switchboard arcade.',
-    color: 'ochre',
+    hint: 'Unlock dev mode, pick com.gathin.tvhome & flush lag in ADB TV Lab.',
+    color: 'tram',
   },
   {
     id: 'contact',
@@ -589,7 +589,7 @@ export const SWITCHBOARD_TICKETS: SwitchboardTicket[] = [
 
 export const DIRECTORS_CUT = {
   title: 'You punched all five stamps.',
-  note: "Honestly, most people skim a portfolio for eight seconds and close the tab. The fact that you woke up at Howrah, rescued a smart TV with ADB, and survived the bid switchboard means you've officially earned the director's cut.",
+  note: "Honestly, most people skim a portfolio for eight seconds and close the tab. The fact that you woke up at Howrah, caught the winning tickets, and rescued a smart TV with the D-pad means you've officially earned the director's cut.",
   facts: [
     'Home base: Kolkata, where a stubborn bug and a cup of roadside chai usually share the same desk.',
     'Soft spot for calm, single-purpose software that does one job politely and leaves you alone.',
