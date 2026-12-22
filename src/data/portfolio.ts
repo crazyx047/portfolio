@@ -80,18 +80,19 @@ export interface SleepPinStop {
   stopsAlongLine: string[]
 }
 
-export interface ShipOrKillCard {
+export interface SwitchboardTicket {
   id: string
-  domain: 'Google Ads · Ativitaa-style' | 'Web · Laravel-style' | 'Mobile UX' | 'Growth · Analytics'
-  prompt: string
-  leftChoice: { label: string; action: 'kill'; isSmart: boolean; uptimeDelta: number; roiDelta: number; note: string }
-  rightChoice: { label: string; action: 'ship'; isSmart: boolean; uptimeDelta: number; roiDelta: number; note: string }
+  lane: 'Google Ads' | 'Web & SQL' | 'Mobile UX'
+  query: string
+  correct: 'block' | 'pass'
+  valueLabel: string
+  why: string
 }
 
 export const SITE_CONFIG = {
   name: 'Tuhin Karmakar',
   monogram: 'TK',
-  editionLabel: 'SKETCHBOOK · NO. 02',
+  editionLabel: 'FIELD NOTES · VOL. I',
   stampText: 'KOLKATA · EST. 2003',
   location: 'Kolkata, West Bengal, India',
   shortLocation: 'Kolkata, IN',
@@ -154,7 +155,7 @@ export const DESK_ARTIFACTS: DeskArtifact[] = [
     kind: 'idcard',
     tag: 'LIBRARY CARD · MAKAUT',
     title: 'SVIMS · BCA (2023–2027)',
-    body: 'Currently pursuing — PHP, MySQL (BCAC501), Laravel, Java, OOP & web dev fundamentals.',
+    body: 'Currently pursuing — PHP, MySQL, Laravel, Java, OOP & web dev fundamentals.',
     footer: 'PURSUING · CLASS OF 2027',
     rotate: -2.2,
     accent: 'tram',
@@ -380,13 +381,13 @@ export const PROJECTS: ProjectFolio[] = [
     year: '2023–2027',
     accent: 'tram',
     summary:
-      'Database-driven web applications and object-oriented software built across my ongoing MAKAUT BCA syllabus (2023–2027) using PHP, MySQL (BCAC501), Laravel, and Java.',
+      'Database-driven web applications and object-oriented software built across my ongoing MAKAUT BCA syllabus (2023–2027) using PHP, MySQL, Laravel, and Java.',
     problem:
       'Classroom concepts evaporate quickly if they stay on paper instead of living inside real relational tables, validated forms, and clean OOP classes.',
     solution:
       'Shipping semester web modules and Java assignments that emphasise readable SQL schemas, server-side validation, clean MVC separation, and practical UI basics.',
     decisions: [
-      'Normalised MySQL schemas and explicit query hygiene aligned with BCAC501.',
+      'Normalised MySQL schemas and explicit query hygiene across coursework projects.',
       'Laravel routing and server-side validation instead of trusting raw client input.',
       'Core Java OOP exercises that still shape how I structure TypeScript today.',
     ],
@@ -396,7 +397,7 @@ export const PROJECTS: ProjectFolio[] = [
       { step: '03', name: 'Java OOP', detail: 'Encapsulated modules exercising inheritance and clear state boundaries.' },
       { step: '04', name: 'UI Layer', detail: 'Semantic HTML, CSS, and JS views tuned for clarity and speed.' },
     ],
-    stack: ['PHP', 'MySQL (BCAC501)', 'Laravel', 'Java', 'OOP', 'HTML / CSS / JS'],
+    stack: ['PHP', 'MySQL', 'Laravel', 'Java', 'OOP', 'HTML / CSS / JS'],
     visual: 'web-bca',
     repoUrl: '',
     liveUrl: '',
@@ -431,9 +432,9 @@ export const STAMPS_META: StampMeta[] = [
   {
     id: 'instincts',
     label: 'Sharp Instincts',
-    shortLabel: 'Ship/Kill',
+    shortLabel: 'Switchboard',
     code: 'ST-04',
-    hint: 'Complete the 4-card Ship or Kill? sprint.',
+    hint: 'Complete a shift in the Bid & Bug Switchboard arcade.',
     color: 'ochre',
   },
   {
@@ -485,90 +486,86 @@ export const SLEEPPIN_STOPS: SleepPinStop[] = [
   },
 ]
 
-export const SHIP_OR_KILL_CARDS: ShipOrKillCard[] = [
+export const SWITCHBOARD_TICKETS: SwitchboardTicket[] = [
   {
-    id: 'dairy-ads',
-    domain: 'Google Ads · Ativitaa-style',
-    prompt: "A dairy campaign's broad-match clicks are quietly burning budget at 2 AM on irrelevant searches.",
-    leftChoice: {
-      label: 'Pause & Add Negatives',
-      action: 'kill',
-      isSmart: true,
-      uptimeDelta: 4,
-      roiDelta: 18,
-      note: 'Classic audit save. Clean search-term hygiene always beats blindly spending more.',
-    },
-    rightChoice: {
-      label: 'Double Daily Bid',
-      action: 'ship',
-      isSmart: false,
-      uptimeDelta: -2,
-      roiDelta: -22,
-      note: 'Bold move if your goal is donating ad spend to insomnia browsers.',
-    },
+    id: 'sw-1',
+    lane: 'Google Ads',
+    query: 'fresh paneer delivery kolkata',
+    correct: 'pass',
+    valueLabel: 'HIGH INTENT',
+    why: 'Local buyer ready to order — pass it through!',
   },
   {
-    id: 'sql-raw',
-    domain: 'Web · Laravel-style',
-    prompt: 'A student registration form concatenates raw user input straight into a MySQL query string.',
-    leftChoice: {
-      label: 'Kill Raw Query',
-      action: 'kill',
-      isSmart: true,
-      uptimeDelta: 18,
-      roiDelta: 8,
-      note: 'Parameterised bindings + validation. Never trust the internet to be polite.',
-    },
-    rightChoice: {
-      label: 'Hope Users Are Nice',
-      action: 'ship',
-      isSmart: false,
-      uptimeDelta: -26,
-      roiDelta: -10,
-      note: "Somewhere, Little Bobby Tables just smiled from the shadows.",
-    },
+    id: 'sw-2',
+    lane: 'Google Ads',
+    query: 'free dairy farm wallpaper hd',
+    correct: 'block',
+    valueLabel: 'WASTED CLICK',
+    why: 'Zero buying intent — add as a negative keyword.',
   },
   {
-    id: 'hero-gif',
-    domain: 'Mobile UX',
-    prompt: 'A 12 MB unoptimised hero GIF makes mid-range Android visitors stare at a blank screen for 6 seconds.',
-    leftChoice: {
-      label: 'Swap to WebP / Vector',
-      action: 'kill',
-      isSmart: true,
-      uptimeDelta: 14,
-      roiDelta: 15,
-      note: 'Fast first paint wins both Core Web Vitals and human patience.',
-    },
-    rightChoice: {
-      label: 'Add Cute Spinner',
-      action: 'ship',
-      isSmart: false,
-      uptimeDelta: -16,
-      roiDelta: -14,
-      note: 'Spinners are polite apologies for work the browser never should have downloaded.',
-    },
+    id: 'sw-3',
+    lane: 'Web & SQL',
+    query: 'SELECT * FROM users WHERE id = ?',
+    correct: 'pass',
+    valueLabel: 'SAFE QUERY',
+    why: 'Parameterised binding keeps SQL injection out.',
   },
   {
-    id: 'zero-leads',
-    domain: 'Growth · Analytics',
-    prompt: 'Ads are driving healthy traffic to the landing page, yet mobile lead submissions sit near zero.',
-    leftChoice: {
-      label: 'Audit CTA & Tap Area',
-      action: 'kill',
-      isSmart: true,
-      uptimeDelta: 10,
-      roiDelta: 20,
-      note: 'Fix the leaky bucket before pouring another rupee of ad spend inside.',
-    },
-    rightChoice: {
-      label: 'Yell Louder on Ads',
-      action: 'ship',
-      isSmart: false,
-      uptimeDelta: -6,
-      roiDelta: -18,
-      note: 'Sending twice as many visitors to a confusing form just multiplies bounce faster.',
-    },
+    id: 'sw-4',
+    lane: 'Web & SQL',
+    query: "SELECT * FROM users WHERE name='\" + input",
+    correct: 'block',
+    valueLabel: 'SQL RISK',
+    why: 'Raw string concatenation — block immediately!',
+  },
+  {
+    id: 'sw-5',
+    lane: 'Mobile UX',
+    query: 'hero-banner.webp (42 KB · lazy)',
+    correct: 'pass',
+    valueLabel: 'FAST PAINT',
+    why: 'Tiny compressed asset keeps mobile LCP snappy.',
+  },
+  {
+    id: 'sw-6',
+    lane: 'Mobile UX',
+    query: 'intro-loop.gif (14 MB autoplay)',
+    correct: 'block',
+    valueLabel: 'SLOW LCP',
+    why: '14 MB GIF stalls mobile data — block & convert!',
+  },
+  {
+    id: 'sw-7',
+    lane: 'Google Ads',
+    query: 'buy cheap bot clicks overnight',
+    correct: 'block',
+    valueLabel: 'SPAM TRAFFIC',
+    why: 'Kills ROI and poisons conversion tracking.',
+  },
+  {
+    id: 'sw-8',
+    lane: 'Google Ads',
+    query: 'a2 milk subscription near me',
+    correct: 'pass',
+    valueLabel: 'LOCAL LEAD',
+    why: 'High-value recurring search — bid confidently!',
+  },
+  {
+    id: 'sw-9',
+    lane: 'Web & SQL',
+    query: 'CSRF token + server validation',
+    correct: 'pass',
+    valueLabel: 'SECURE FORM',
+    why: 'Proper Laravel-style form hygiene — pass!',
+  },
+  {
+    id: 'sw-10',
+    lane: 'Mobile UX',
+    query: 'tiny 18×18px mobile close button',
+    correct: 'block',
+    valueLabel: 'POOR TAP UX',
+    why: 'Too small for thumbs — aim for at least 44×44px.',
   },
 ]
 

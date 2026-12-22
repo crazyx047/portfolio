@@ -24,7 +24,7 @@ interface IndexCatalogModalProps {
   onToggleTheme: () => void
   onNavigate: (id: SectionId) => void
   onOpenProject: (project: ProjectFolio) => void
-  onLaunchGame: (game: 'sleeppin' | 'tv-lab' | 'ship-kill') => void
+  onLaunchGame: (game: 'sleeppin' | 'tv-lab' | 'switchboard') => void
 }
 
 interface CatalogEntry {
@@ -65,7 +65,7 @@ export function IndexCatalogModal({
       })),
       { id: 'game-sleeppin', drawer: 'ARCADE', label: "Don't Miss Your Stop! (SleepPin Sim)", meta: 'GAME 01', icon: Gamepad2, action: () => onLaunchGame('sleeppin') },
       { id: 'game-tv', drawer: 'ARCADE', label: 'Unfreeze the Living Room (ADB TV Lab)', meta: 'GAME 02', icon: Gamepad2, action: () => onLaunchGame('tv-lab') },
-      { id: 'game-ship', drawer: 'ARCADE', label: 'Ship or Kill? (Code + Ads Sprint)', meta: 'GAME 03', icon: Gamepad2, action: () => onLaunchGame('ship-kill') },
+      { id: 'game-switch', drawer: 'ARCADE', label: 'Bid & Bug Switchboard (25s Arcade)', meta: 'GAME 03', icon: Gamepad2, action: () => onLaunchGame('switchboard') },
       {
         id: 'act-pass',
         drawer: 'ACTIONS',

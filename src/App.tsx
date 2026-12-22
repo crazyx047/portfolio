@@ -204,7 +204,7 @@ function PortfolioShell({
         <HeroDesk onNavigate={navigateTo} />
 
         <VelocityRibbon
-          phrases={['BUILD', 'DEBUG', 'MEASURE', 'REPEAT', 'KOLKATA STUDIO']}
+          phrases={['BUILD', 'DEBUG', 'MEASURE', 'REPEAT']}
           tone="vermilion"
           tiltDeg={-1.1}
         />
@@ -224,7 +224,7 @@ function PortfolioShell({
         <StoryMetroRoute />
 
         <VelocityRibbon
-          phrases={['SLEEPPIN SIM', 'ADB REMOTE LAB', 'SHIP OR KILL?', '5 STAMPS']}
+          phrases={['SLEEPPIN SIM', 'ADB REMOTE LAB', 'SWITCHBOARD', '5 STAMPS']}
           tone="ochre"
           tiltDeg={-0.9}
         />

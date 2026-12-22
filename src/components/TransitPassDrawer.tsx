@@ -32,7 +32,7 @@ export function TransitPassDrawer({ open, onOpenChange }: TransitPassDrawerProps
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-vermilion">
-                  Kolkata Sketchbook · Transit Pass
+                  Field Notes · Transit Pass
                 </p>
                 <Dialog.Title className="mt-1 font-display text-2xl font-bold tracking-tight text-ink">
                   {stamps.length} / {STAMPS_META.length} Stamps Punched

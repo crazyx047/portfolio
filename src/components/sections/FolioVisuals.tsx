@@ -149,7 +149,7 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
       <div className="flex items-center justify-between font-mono text-[10px] font-bold text-[#2B5B4C]">
         <span className="inline-flex items-center gap-1.5">
           <Database className="h-3.5 w-3.5" />
-          BCAC501 · LAB FOLIO
+          MYSQL · LAB FOLIO
         </span>
         <span className="rounded border border-[#1E1D1B] bg-[#FFFCF5] px-2 py-0.5 text-[9px] text-[#1E1D1B]">
           2023–2027

@@ -236,7 +236,7 @@ export function StoryMetroRoute() {
                   <Tabs.Trigger
                     key={shelf.id}
                     value={shelf.id}
-                    className={`relative min-h-[44px] rounded-t-xl border-[1.5px] border-b-0 border-ink px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                    className={`relative min-h-[44px] overflow-hidden rounded-t-xl border-[1.5px] border-b-0 border-ink px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
                       active ? 'bg-stock text-ink' : 'bg-sand text-ink-muted hover:text-ink'
                     }`}
                   >
@@ -244,10 +244,10 @@ export function StoryMetroRoute() {
                       <motion.span
                         layoutId="drawer-tab-bar"
                         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="absolute inset-x-0 top-0 h-1 rounded-t-md bg-vermilion"
+                        className="absolute inset-x-0 top-0 h-[4.5px] bg-vermilion"
                       />
                     )}
-                    {shelf.tabLabel}
+                    <span className="relative z-10">{shelf.tabLabel}</span>
                   </Tabs.Trigger>
                 )
               })}

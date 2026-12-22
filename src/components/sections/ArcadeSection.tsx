@@ -12,11 +12,11 @@ const LazySleepPinGame = lazy(() =>
 const LazyTvRemoteLabGame = lazy(() =>
   import('@/components/games/TvRemoteLabGame').then((m) => ({ default: m.TvRemoteLabGame })),
 )
-const LazyShipOrKillGame = lazy(() =>
-  import('@/components/games/ShipOrKillGame').then((m) => ({ default: m.ShipOrKillGame })),
+const LazySwitchboardGame = lazy(() =>
+  import('@/components/games/SwitchboardGame').then((m) => ({ default: m.SwitchboardGame })),
 )
 
-export type ArcadeGameId = 'sleeppin' | 'tv-lab' | 'ship-kill'
+export type ArcadeGameId = 'sleeppin' | 'tv-lab' | 'switchboard'
 
 interface ArcadeSectionProps {
   activeGame: ArcadeGameId
@@ -27,7 +27,7 @@ interface ArcadeSectionProps {
 const GAME_TABS: { id: ArcadeGameId; label: string; stamp: string; icon: typeof Gamepad2 }[] = [
   { id: 'sleeppin', label: 'SleepPin Sim', stamp: 'ST-02', icon: Gamepad2 },
   { id: 'tv-lab', label: 'ADB TV Lab', stamp: 'ST-03', icon: Tv },
-  { id: 'ship-kill', label: 'Ship or Kill?', stamp: 'ST-04', icon: Zap },
+  { id: 'switchboard', label: 'Switchboard', stamp: 'ST-04', icon: Zap },
 ]
 
 export function ArcadeSection({
@@ -62,7 +62,7 @@ export function ArcadeSection({
               , skip the hype.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-              Three 30-second interactive mini-games tied directly to SleepPin, my ADB smart-TV setup, and how I weigh engineering vs. ad-spend decisions.
+              Three quick interactive mini-games tied directly to SleepPin, my ADB smart-TV setup, and sorting real search-intent &amp; code quality tickets under the clock.
             </p>
           </div>
 
@@ -149,7 +149,7 @@ export function ArcadeSection({
                 onOpenCaseStudy={() => onOpenProjectById('android-tv-suite')}
               />
             )}
-            {activeGame === 'ship-kill' && <LazyShipOrKillGame />}
+            {activeGame === 'switchboard' && <LazySwitchboardGame />}
           </Suspense>
         </motion.div>
       </div>
