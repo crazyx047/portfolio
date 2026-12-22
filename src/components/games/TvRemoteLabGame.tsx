@@ -15,7 +15,7 @@ import {
 import { PROJECTS } from '@/data/portfolio'
 import { usePassport } from '@/context/contexts'
 import { firePaperConfetti } from '@/lib/confetti'
-import { playBeep, playClick, playKnock, playSuccess } from '@/lib/sound'
+import { playBeep, playCardPluck, playCtaSound, playKnock, playSuccess } from '@/lib/sound'
 
 interface TvRemoteLabGameProps {
   onOpenCaseStudy: () => void
@@ -114,7 +114,7 @@ export function TvRemoteLabGame({ onOpenCaseStudy }: TvRemoteLabGameProps) {
   }
 
   const reset = () => {
-    playClick()
+    playCtaSound('reset')
     setPhase(0)
     setDevTaps(0)
     setCursorIdx(0)
@@ -141,7 +141,7 @@ export function TvRemoteLabGame({ onOpenCaseStudy }: TvRemoteLabGameProps) {
             {hasStamp('root') && (
               <span className="inline-flex items-center gap-1 rounded-full border border-tram bg-tram/12 px-2 py-0.5 font-mono text-[10px] font-bold text-tram">
                 <Stamp className="h-3 w-3" />
-                ST-04 EARNED
+                ST-03 EARNED
               </span>
             )}
           </div>
@@ -292,12 +292,12 @@ export function TvRemoteLabGame({ onOpenCaseStudy }: TvRemoteLabGameProps) {
                   </span>
                 </div>
                 <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
-                  {PROJECTS.map((proj) => (
+                  {PROJECTS.map((proj, idx) => (
                     <button
                       key={proj.id}
                       type="button"
                       onClick={() => {
-                        playClick()
+                        playCardPluck(idx)
                         onOpenCaseStudy()
                       }}
                       className="flex min-h-[60px] flex-col items-start justify-between rounded-lg border border-[#F5F1E8]/25 bg-[#23201C] p-2.5 text-left transition-colors hover:border-[#E8B44C] cursor-pointer"
@@ -397,7 +397,7 @@ export function TvRemoteLabGame({ onOpenCaseStudy }: TvRemoteLabGameProps) {
               <button
                 type="button"
                 onClick={() => {
-                  playClick()
+                  playCtaSound('work')
                   onOpenCaseStudy()
                 }}
                 className="ink-btn-sm inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-ink px-4 text-xs font-bold text-ink-inverse cursor-pointer"

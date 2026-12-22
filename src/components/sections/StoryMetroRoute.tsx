@@ -6,7 +6,7 @@ import { ROUTE_STATIONS, SKILL_SHELVES } from '@/data/portfolio'
 import { useReducedMotionPref } from '@/hooks/usePreferences'
 import { usePassport } from '@/context/contexts'
 import { HandDrawnUnderline } from '@/components/TactilePrimitives'
-import { playTabSlide } from '@/lib/sound'
+import { playDrawerSlide } from '@/lib/sound'
 
 export function StoryMetroRoute() {
   const routeRef = useRef<HTMLDivElement | null>(null)
@@ -196,7 +196,7 @@ export function StoryMetroRoute() {
                     {station.id === 'teleperformance' && hasStamp('explorer') && (
                       <span className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-tram bg-tram/12 px-2.5 py-1 font-mono text-[10px] font-bold text-tram">
                         <Stamp className="h-3 w-3" />
-                        ST-01 STAMPED
+                        ST-04 STAMPED
                       </span>
                     )}
                   </div>
@@ -222,7 +222,8 @@ export function StoryMetroRoute() {
           <Tabs.Root
             value={activeShelf}
             onValueChange={(v) => {
-              playTabSlide()
+              const idx = SKILL_SHELVES.findIndex((s) => s.id === v)
+              playDrawerSlide(idx)
               setActiveShelf(v as typeof activeShelf)
             }}
           >

@@ -424,26 +424,18 @@ export const PROJECTS: ProjectFolio[] = [
 
 export const STAMPS_META: StampMeta[] = [
   {
-    id: 'explorer',
-    label: 'Route Explorer',
-    shortLabel: 'Explorer',
-    code: 'ST-01',
-    hint: 'Scroll down to the Experience Station on the metro route line.',
-    color: 'tram',
-  },
-  {
     id: 'sleeppin',
     label: 'Woke Up On Time',
     shortLabel: 'SleepPin',
-    code: 'ST-02',
-    hint: 'Beat all 3 stops inside the SleepPin Simulator.',
+    code: 'ST-01',
+    hint: 'Beat all 3 stops inside the SleepPin Simulator (Game 01).',
     color: 'vermilion',
   },
   {
     id: 'instincts',
     label: 'Sharp Instincts',
     shortLabel: 'Catch Good',
-    code: 'ST-03',
+    code: 'ST-02',
     hint: 'Finish a 30s round of Catch the Good Ones (Game 02).',
     color: 'ochre',
   },
@@ -451,8 +443,16 @@ export const STAMPS_META: StampMeta[] = [
     id: 'root',
     label: 'Root Access',
     shortLabel: 'ADB Lab',
+    code: 'ST-03',
+    hint: 'Unlock dev mode, pick com.gathin.tvhome & flush lag in ADB TV Lab (Game 03).',
+    color: 'tram',
+  },
+  {
+    id: 'explorer',
+    label: 'Route Explorer',
+    shortLabel: 'Explorer',
     code: 'ST-04',
-    hint: 'Unlock dev mode, pick com.gathin.tvhome & flush lag in ADB TV Lab.',
+    hint: 'Scroll down to the Experience Station on the metro route line.',
     color: 'tram',
   },
   {

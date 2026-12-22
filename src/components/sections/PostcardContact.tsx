@@ -2,10 +2,11 @@ import { useState, type FormEvent } from 'react'
 import { ArrowUpRight, Check, Copy, Mail, Send, Stamp } from 'lucide-react'
 import { SITE_CONFIG } from '@/data/portfolio'
 import { usePassport } from '@/context/contexts'
-import { playAirplaneTakeoff, playCopyChime, playSuccess } from '@/lib/sound'
+import { playAirplaneTakeoff, playCopyChime, playSocialChime, playStamp, playSuccess } from '@/lib/sound'
 
 export function PostcardContact() {
-  const { collectStamp } = usePassport()
+  const { collectStamp, showToastNote } = usePassport()
+  const [stampAngle, setStampAngle] = useState(3)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
@@ -255,8 +256,21 @@ export function PostcardContact() {
                     </p>
                   </div>
 
-                  {/* Decorative Postage Stamp */}
-                  <div className="flex h-24 w-20 shrink-0 rotate-3 flex-col items-center justify-center rounded-md border-2 border-dashed border-[#C84B31] bg-[#EAE3D2] p-2 text-center shadow-[3px_3px_0_#1E1D1B]">
+                  {/* Clickable Postage Stamp Easter Egg */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playStamp()
+                      setStampAngle((a) => (a === 3 ? -8 : 3))
+                      showToastNote(
+                        'EXPRESS POST STAMPED',
+                        'Delivery ETA: noticeably faster than a stock smart-TV launcher.',
+                      )
+                    }}
+                    title="Stamp for express air mail"
+                    style={{ transform: `rotate(${stampAngle}deg)` }}
+                    className="flex h-24 w-20 shrink-0 flex-col items-center justify-center rounded-md border-2 border-dashed border-[#C84B31] bg-[#EAE3D2] p-2 text-center shadow-[3px_3px_0_#1E1D1B] transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                  >
                     <Stamp className="h-6 w-6 text-[#C84B31]" />
                     <span className="mt-1 font-mono text-[9px] font-bold text-[#1E1D1B]">
                       KOLKATA
@@ -264,7 +278,7 @@ export function PostcardContact() {
                     <span className="font-mono text-[8px] text-[#C84B31]">
                       AIR MAIL
                     </span>
-                  </div>
+                  </button>
                 </div>
 
                 {/* One-click Copy Email Ticket */}
@@ -312,6 +326,7 @@ export function PostcardContact() {
                     href={SITE_CONFIG.socials.github}
                     target="_blank"
                     rel="noreferrer noopener"
+                    onClick={() => playSocialChime(0)}
                     className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border-[1.5px] border-[#1E1D1B] bg-[#1E1D1B] px-3.5 font-mono text-xs font-bold text-[#F5F1E8]"
                   >
                     GitHub (@crazyx047)
@@ -323,6 +338,7 @@ export function PostcardContact() {
                     href={SITE_CONFIG.socials.linkedin}
                     target="_blank"
                     rel="noreferrer noopener"
+                    onClick={() => playSocialChime(1)}
                     className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border-[1.5px] border-[#1E1D1B] bg-[#FFFCF5] px-3.5 font-mono text-xs font-bold text-[#1E1D1B]"
                   >
                     LinkedIn
@@ -334,6 +350,7 @@ export function PostcardContact() {
                     href={SITE_CONFIG.socials.x}
                     target="_blank"
                     rel="noreferrer noopener"
+                    onClick={() => playSocialChime(2)}
                     className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border-[1.5px] border-[#1E1D1B] bg-[#FFFCF5] px-3.5 font-mono text-xs font-bold text-[#1E1D1B]"
                   >
                     X

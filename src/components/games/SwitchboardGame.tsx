@@ -4,7 +4,7 @@ import { Flame, Play, RotateCcw, Stamp, Timer } from 'lucide-react'
 import { SWITCHBOARD_TICKETS, type SwitchboardTicket } from '@/data/portfolio'
 import { usePassport } from '@/context/contexts'
 import { firePaperConfetti } from '@/lib/confetti'
-import { playClick, playCopyChime, playKnock, playStamp, playSuccess } from '@/lib/sound'
+import { playCardPluck, playCopyChime, playCtaSound, playKnock, playStamp, playSuccess } from '@/lib/sound'
 
 const ROUND_SECONDS = 30
 const BOARD_HEIGHT = 360
@@ -190,7 +190,7 @@ export function SwitchboardGame() {
   }
 
   const startRound = () => {
-    playClick()
+    playCtaSound('arcade')
     itemsRef.current = []
     setItems([])
     setPops([])
@@ -231,7 +231,7 @@ export function SwitchboardGame() {
             {hasStamp('instincts') && (
               <span className="inline-flex items-center gap-1 rounded-full border border-tram bg-tram/12 px-2 py-0.5 font-mono text-[10px] font-bold text-tram">
                 <Stamp className="h-3 w-3" />
-                ST-03 EARNED
+                ST-02 EARNED
               </span>
             )}
           </div>
@@ -385,7 +385,7 @@ export function SwitchboardGame() {
             className="ink-card rounded-2xl bg-sand p-6 text-center sm:p-8"
           >
             <span className="inline-block rounded-full border-[1.5px] border-ink bg-ochre px-3 py-1 font-mono text-[11px] font-bold text-[#1E1D1B]">
-              ROUND COMPLETE · ST-03 PUNCHED
+              ROUND COMPLETE · ST-02 PUNCHED
             </span>
             <h4 className="mt-3 font-display text-3xl font-extrabold text-ink">
               {score.toLocaleString('en-IN')} pts
@@ -406,7 +406,10 @@ export function SwitchboardGame() {
               </button>
               <button
                 type="button"
-                onClick={startRound}
+                onClick={() => {
+                  playCardPluck(2)
+                  startRound()
+                }}
                 className="ink-btn inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-stock px-5 text-xs font-bold text-ink cursor-pointer"
               >
                 <RotateCcw className="h-4 w-4" />

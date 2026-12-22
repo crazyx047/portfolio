@@ -258,7 +258,7 @@ export function KolkataRubberStamp({
   const handleClick = () => {
     const next = clicks + 1
     setSpinBump((s) => s + 1)
-    if (next >= 3) {
+    if (next >= 2) {
       setClicks(0)
       onTripleClick?.()
     } else {

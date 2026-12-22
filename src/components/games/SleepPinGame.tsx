@@ -13,7 +13,7 @@ import {
 import { SLEEPPIN_STOPS } from '@/data/portfolio'
 import { usePassport } from '@/context/contexts'
 import { firePaperConfetti } from '@/lib/confetti'
-import { playBell, playClick, playKnock, playSuccess } from '@/lib/sound'
+import { playBell, playClick, playCtaSound, playKnock, playSuccess } from '@/lib/sound'
 
 interface SleepPinGameProps {
   onOpenCaseStudy: () => void
@@ -145,7 +145,7 @@ export function SleepPinGame({ onOpenCaseStudy }: SleepPinGameProps) {
   }
 
   const resetAll = () => {
-    playClick()
+    playCtaSound('reset')
     stopLoop()
     setStopIdx(0)
     setResults([])
@@ -173,7 +173,7 @@ export function SleepPinGame({ onOpenCaseStudy }: SleepPinGameProps) {
             {hasStamp('sleeppin') && (
               <span className="inline-flex items-center gap-1 rounded-full border border-tram bg-tram/12 px-2 py-0.5 font-mono text-[10px] font-bold text-tram">
                 <Stamp className="h-3 w-3" />
-                ST-02 EARNED
+                ST-01 EARNED
               </span>
             )}
           </div>

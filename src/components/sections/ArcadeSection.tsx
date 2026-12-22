@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { Gamepad2, Stamp, Tv, Zap } from 'lucide-react'
 import { STAMPS_META } from '@/data/portfolio'
 import { usePassport } from '@/context/contexts'
-import { playCartridgeInsert, playModalOpen } from '@/lib/sound'
+import { playGameCartridge, playModalOpen } from '@/lib/sound'
 import { cn } from '@/lib/utils'
 
 const LazySleepPinGame = lazy(() =>
@@ -25,9 +25,9 @@ interface ArcadeSectionProps {
 }
 
 const GAME_TABS: { id: ArcadeGameId; label: string; stamp: string; icon: typeof Gamepad2 }[] = [
-  { id: 'sleeppin', label: 'SleepPin Sim', stamp: 'ST-02', icon: Gamepad2 },
-  { id: 'switchboard', label: 'Catch Good', stamp: 'ST-03', icon: Zap },
-  { id: 'tv-lab', label: 'ADB TV Lab', stamp: 'ST-04', icon: Tv },
+  { id: 'sleeppin', label: 'SleepPin Sim', stamp: 'ST-01', icon: Gamepad2 },
+  { id: 'switchboard', label: 'Catch Good', stamp: 'ST-02', icon: Zap },
+  { id: 'tv-lab', label: 'ADB TV Lab', stamp: 'ST-03', icon: Tv },
 ]
 
 export function ArcadeSection({
@@ -85,7 +85,7 @@ export function ArcadeSection({
           aria-label="Interactive mini-games"
           className="mb-6 flex flex-wrap gap-2.5"
         >
-          {GAME_TABS.map((tab) => {
+          {GAME_TABS.map((tab, idx) => {
             const active = activeGame === tab.id
             const Icon = tab.icon
             const stampId =
@@ -98,7 +98,7 @@ export function ArcadeSection({
                 type="button"
                 aria-selected={active}
                 onClick={() => {
-                  playCartridgeInsert()
+                  playGameCartridge(idx)
                   onChangeGame(tab.id)
                 }}
                 className={cn(

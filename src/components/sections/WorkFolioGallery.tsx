@@ -16,7 +16,7 @@ import {
 import { useReducedMotionPref } from '@/hooks/usePreferences'
 import { useCursorLabel } from '@/context/contexts'
 import { FolioVisual } from '@/components/sections/FolioVisuals'
-import { playClick, playModalOpen, playTabSlide } from '@/lib/sound'
+import { playCardPluck, playCtaSound, playFilterPop, playModalOpen } from '@/lib/sound'
 import { cn } from '@/lib/utils'
 
 interface WorkFolioGalleryProps {
@@ -33,10 +33,12 @@ const FILTER_TABS: { id: ProjectCategory; label: string }[] = [
 
 function FolioCard({
   project,
+  index,
   onOpen,
   onLaunchGame,
 }: {
   project: ProjectFolio
+  index: number
   onOpen: () => void
   onLaunchGame: (game: 'sleeppin' | 'tv-lab') => void
 }) {
@@ -74,7 +76,7 @@ function FolioCard({
         <button
           type="button"
           onClick={() => {
-            playModalOpen()
+            playCardPluck(index)
             onOpen()
           }}
           className="block w-full text-left cursor-pointer"
@@ -122,7 +124,7 @@ function FolioCard({
             <button
               type="button"
               onClick={() => {
-                playClick()
+                playCtaSound('arcade')
                 onLaunchGame(project.playGameId!)
               }}
               {...bindCursor('PLAY')}
@@ -207,7 +209,7 @@ export function WorkFolioGallery({
             aria-label="Filter projects by category"
             className="ink-card inline-flex flex-wrap gap-1 rounded-xl bg-stock p-1.5"
           >
-            {FILTER_TABS.map((tab) => {
+            {FILTER_TABS.map((tab, idx) => {
               const active = filter === tab.id
               return (
                 <button
@@ -216,7 +218,7 @@ export function WorkFolioGallery({
                   type="button"
                   aria-selected={active}
                   onClick={() => {
-                    playTabSlide()
+                    playFilterPop(idx)
                     setFilter(tab.id)
                     setMobileIndex(0)
                     mobileRailRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
@@ -265,7 +267,7 @@ export function WorkFolioGallery({
               style={{ x: xShift }}
               className="flex w-max items-stretch gap-7 pl-6 pr-[20vw] will-change-transform lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]"
             >
-              {PROJECTS.map((project) => (
+              {PROJECTS.map((project, idx) => (
                 <motion.div
                   key={project.id}
                   style={{ skewX: cardSkew }}
@@ -273,6 +275,7 @@ export function WorkFolioGallery({
                 >
                   <FolioCard
                     project={project}
+                    index={idx}
                     onOpen={() => onOpenProject(project)}
                     onLaunchGame={onLaunchGame}
                   />
@@ -286,7 +289,7 @@ export function WorkFolioGallery({
         <div className="mx-auto mt-10 hidden max-w-7xl px-6 md:block lg:px-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <AnimatePresence mode="popLayout">
-              {filtered.map((project) => (
+              {filtered.map((project, idx) => (
                 <motion.div
                   key={project.id}
                   layout
@@ -297,6 +300,7 @@ export function WorkFolioGallery({
                 >
                   <FolioCard
                     project={project}
+                    index={idx}
                     onOpen={() => onOpenProject(project)}
                     onLaunchGame={onLaunchGame}
                   />
@@ -314,10 +318,11 @@ export function WorkFolioGallery({
           onScroll={handleMobileScroll}
           className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-5"
         >
-          {filtered.map((project) => (
+          {filtered.map((project, idx) => (
             <div key={project.id} className="w-[88vw] shrink-0 snap-center">
               <FolioCard
                 project={project}
+                index={idx}
                 onOpen={() => onOpenProject(project)}
                 onLaunchGame={onLaunchGame}
               />
@@ -333,7 +338,7 @@ export function WorkFolioGallery({
               type="button"
               aria-label={`Scroll to ${project.title}`}
               onClick={() => {
-                playClick()
+                playCardPluck(idx)
                 const el = mobileRailRef.current
                 if (el) {
                   el.scrollTo({

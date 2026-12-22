@@ -6,7 +6,8 @@ import type { EditorialTheme } from '@/hooks/usePreferences'
 import { useCursorLabel, usePassport } from '@/context/contexts'
 import {
   isAudioUnlocked,
-  playClick,
+  playCardPluck,
+  playEasterEggFanfare,
   playModalOpen,
   playNavTick,
   subscribeAudioUnlock,
@@ -32,10 +33,11 @@ export function Navbar({
   onOpenCatalog,
   onNavigate,
 }: NavbarProps) {
-  const { stamps, openPass, allCollected } = usePassport()
+  const { stamps, openPass, allCollected, showToastNote } = usePassport()
   const { bindCursor } = useCursorLabel()
   const [scrolled, setScrolled] = useState(false)
   const [audioUnlocked, setAudioUnlocked] = useState(isAudioUnlocked)
+  const [brandTaps, setBrandTaps] = useState(0)
 
   useEffect(() => subscribeAudioUnlock(setAudioUnlocked), [])
 
@@ -67,8 +69,24 @@ export function Navbar({
             href="#hero"
             onClick={(e) => {
               e.preventDefault()
-              playClick()
-              onNavigate('hero')
+              const next = brandTaps + 1
+              if (next >= 2) {
+                setBrandTaps(0)
+                const titles = [
+                  'Chief Bug Negotiator',
+                  'Full-Stack Chai Drinker',
+                  'Anti-Bloatware TV Specialist',
+                ]
+                playEasterEggFanfare()
+                showToastNote(
+                  'SECRET TITLE UNLOCKED',
+                  titles[Math.floor(Math.random() * titles.length)] ?? titles[0]!,
+                )
+              } else {
+                setBrandTaps(next)
+                playCardPluck(0)
+                onNavigate('hero')
+              }
             }}
             {...bindCursor('CLICK')}
             className="inline-flex min-h-[44px] items-center gap-2.5 whitespace-nowrap text-ink"

@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { ArrowUp, Stamp } from 'lucide-react'
 import { SITE_CONFIG, STAMPS_META } from '@/data/portfolio'
 import { usePassport } from '@/context/contexts'
-import { playClick, playEasterEggFanfare } from '@/lib/sound'
+import { playCardPluck, playClick, playCtaSound, playEasterEggFanfare } from '@/lib/sound'
 
 interface WalnutFooterProps {
   onBackToTop: () => void
@@ -23,7 +23,7 @@ export function WalnutFooter({ onBackToTop }: WalnutFooterProps) {
 
   const handleCopyrightTap = () => {
     const next = tapCount + 1
-    if (next >= 5) {
+    if (next >= 3) {
       setTapCount(0)
       const quip = SECRET_QUIPS[quipIdx % SECRET_QUIPS.length]!
       setQuipIdx((i) => i + 1)
@@ -49,9 +49,19 @@ export function WalnutFooter({ onBackToTop }: WalnutFooterProps) {
           >
             © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}
           </button>
-          <p className="font-mono text-[11px] text-[#B8B0A2]">
+          <button
+            type="button"
+            onClick={() => {
+              playCardPluck(3)
+              showToastNote(
+                'HIDDEN NOTE',
+                'Pssst — try double-clicking the TK logo, the Kolkata stamp, or the Air Mail stamp.',
+              )
+            }}
+            className="block font-mono text-[11px] text-[#B8B0A2] transition-colors hover:text-[#E8B44C] cursor-pointer text-left"
+          >
             Printed digitally in Kolkata · Paper, ink &amp; Vite + Motion.
-          </p>
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -73,7 +83,7 @@ export function WalnutFooter({ onBackToTop }: WalnutFooterProps) {
             whileTap={{ scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
             onClick={() => {
-              playClick()
+              playCtaSound('top')
               onBackToTop()
             }}
             aria-label="Scroll back to top"

@@ -607,3 +607,192 @@ export function playKnock(): void {
   osc.start(now)
   osc.stop(now + 0.11)
 }
+
+/** Distinct kalimba/woodblock pluck per card index (folios, TV tiles, stamp cards) */
+export function playCardPluck(index = 0): void {
+  const ctx = getContext()
+  if (!ctx) return
+  const notes = [329.63, 392.0, 493.88, 587.33, 659.25, 783.99]
+  const freq = notes[Math.abs(index) % notes.length] ?? 440
+  const now = ctx.currentTime
+  const osc = ctx.createOscillator()
+  const osc2 = ctx.createOscillator()
+  const gain = ctx.createGain()
+  osc.type = 'triangle'
+  osc2.type = 'sine'
+  osc.frequency.setValueAtTime(freq, now)
+  osc2.frequency.setValueAtTime(freq * 2, now)
+  gain.gain.setValueAtTime(0.085, now)
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19)
+  osc.connect(gain)
+  osc2.connect(gain)
+  gain.connect(ctx.destination)
+  osc.start(now)
+  osc2.start(now)
+  osc.stop(now + 0.2)
+  osc2.stop(now + 0.2)
+}
+
+/** Distinct pitched cardstock flick per draggable desk artifact */
+export function playDeskPickup(index = 0): void {
+  const ctx = getContext()
+  if (!ctx) return
+  const centerFreqs = [950, 1250, 1550, 1850, 2200]
+  const freq = centerFreqs[Math.abs(index) % centerFreqs.length] ?? 1300
+  const now = ctx.currentTime
+  const src = ctx.createBufferSource()
+  src.buffer = createNoiseBuffer(ctx, 0.065)
+  const bp = ctx.createBiquadFilter()
+  bp.type = 'bandpass'
+  bp.frequency.setValueAtTime(freq, now)
+  bp.frequency.exponentialRampToValueAtTime(freq * 1.45, now + 0.055)
+  bp.Q.value = 1.8
+  const g = ctx.createGain()
+  g.gain.setValueAtTime(0.075, now)
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.065)
+  src.connect(bp).connect(g).connect(ctx.destination)
+  src.start(now)
+}
+
+/** Distinct mechanical pop per filter pill (ascending ceramic clicks) */
+export function playFilterPop(index = 0): void {
+  const ctx = getContext()
+  if (!ctx) return
+  const pitches = [420, 520, 640, 760]
+  const p = pitches[Math.abs(index) % pitches.length] ?? 520
+  const now = ctx.currentTime
+  const osc = ctx.createOscillator()
+  const g = ctx.createGain()
+  osc.type = 'sine'
+  osc.frequency.setValueAtTime(p * 0.85, now)
+  osc.frequency.exponentialRampToValueAtTime(p * 1.25, now + 0.045)
+  g.gain.setValueAtTime(0.07, now)
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.07)
+  osc.connect(g).connect(ctx.destination)
+  osc.start(now)
+  osc.stop(now + 0.075)
+}
+
+/** Distinct wooden drawer slide pitched per skill shelf */
+export function playDrawerSlide(index = 0): void {
+  const ctx = getContext()
+  if (!ctx) return
+  const freqs = [620, 780, 960, 1180]
+  const f = freqs[Math.abs(index) % freqs.length] ?? 800
+  const now = ctx.currentTime
+  const noise = ctx.createBufferSource()
+  noise.buffer = createNoiseBuffer(ctx, 0.09)
+  const bp = ctx.createBiquadFilter()
+  bp.type = 'bandpass'
+  bp.frequency.setValueAtTime(f * 0.7, now)
+  bp.frequency.exponentialRampToValueAtTime(f * 1.3, now + 0.08)
+  const g = ctx.createGain()
+  g.gain.setValueAtTime(0.06, now)
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.09)
+  noise.connect(bp).connect(g).connect(ctx.destination)
+  noise.start(now)
+}
+
+/** Distinct cartridge sound for each of the 3 mini-games */
+export function playGameCartridge(index = 0): void {
+  const ctx = getContext()
+  if (!ctx) return
+  const now = ctx.currentTime
+  if (index === 0) {
+    // SleepPin Sim: soft tram bell blip
+    playBell()
+    return
+  }
+  if (index === 1) {
+    // Catch Good: snappy 8-bit coin/start chirp
+    const osc = ctx.createOscillator()
+    const g = ctx.createGain()
+    osc.type = 'square'
+    osc.frequency.setValueAtTime(587.33, now)
+    osc.frequency.setValueAtTime(880, now + 0.055)
+    g.gain.setValueAtTime(0.045, now)
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.14)
+    osc.connect(g).connect(ctx.destination)
+    osc.start(now)
+    osc.stop(now + 0.15)
+    return
+  }
+  // ADB TV Lab: chunky CRT relay click + low hum
+  const osc = ctx.createOscillator()
+  const g = ctx.createGain()
+  osc.type = 'sawtooth'
+  osc.frequency.setValueAtTime(160, now)
+  osc.frequency.exponentialRampToValueAtTime(280, now + 0.08)
+  g.gain.setValueAtTime(0.05, now)
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.14)
+  const lp = ctx.createBiquadFilter()
+  lp.type = 'lowpass'
+  lp.frequency.value = 650
+  osc.connect(lp).connect(g).connect(ctx.destination)
+  osc.start(now)
+  osc.stop(now + 0.15)
+}
+
+/** Distinct character sounds for primary CTAs */
+export function playCtaSound(kind: 'work' | 'arcade' | 'top' | 'reset'): void {
+  const ctx = getContext()
+  if (!ctx) return
+  const now = ctx.currentTime
+  if (kind === 'work') {
+    playCardPluck(1)
+    window.setTimeout(() => playCardPluck(3), 55)
+    return
+  }
+  if (kind === 'arcade') {
+    playGameCartridge(1)
+    return
+  }
+  if (kind === 'top') {
+    const osc = ctx.createOscillator()
+    const g = ctx.createGain()
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(260, now)
+    osc.frequency.exponentialRampToValueAtTime(780, now + 0.18)
+    g.gain.setValueAtTime(0.065, now)
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.2)
+    osc.connect(g).connect(ctx.destination)
+    osc.start(now)
+    osc.stop(now + 0.21)
+    return
+  }
+  // Tape rewind downward blip for reset
+  const osc = ctx.createOscillator()
+  const g = ctx.createGain()
+  osc.type = 'triangle'
+  osc.frequency.setValueAtTime(620, now)
+  osc.frequency.exponentialRampToValueAtTime(180, now + 0.14)
+  g.gain.setValueAtTime(0.075, now)
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.15)
+  osc.connect(g).connect(ctx.destination)
+  osc.start(now)
+  osc.stop(now + 0.16)
+}
+
+/** Distinct soft chime per social profile link */
+export function playSocialChime(index = 0): void {
+  const ctx = getContext()
+  if (!ctx) return
+  const chords = [
+    [523.25, 659.25],
+    [587.33, 783.99],
+    [659.25, 987.77],
+  ]
+  const pair = chords[Math.abs(index) % chords.length] ?? [523.25, 659.25]
+  const now = ctx.currentTime
+  pair.forEach((f, i) => {
+    const osc = ctx.createOscillator()
+    const g = ctx.createGain()
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(f, now + i * 0.045)
+    g.gain.setValueAtTime(0.055, now + i * 0.045)
+    g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.2)
+    osc.connect(g).connect(ctx.destination)
+    osc.start(now + i * 0.045)
+    osc.stop(now + i * 0.045 + 0.22)
+  })
+}

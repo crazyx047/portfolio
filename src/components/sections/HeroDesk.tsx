@@ -14,7 +14,8 @@ import {
   HandDrawnUnderline,
   KolkataRubberStamp,
 } from '@/components/TactilePrimitives'
-import { playClick, playFlip, playStamp } from '@/lib/sound'
+import { playCardPluck, playClick, playCtaSound, playDeskPickup, playFlip, playStamp } from '@/lib/sound'
+import { firePaperConfetti } from '@/lib/confetti'
 
 interface HeroDeskProps {
   onNavigate: (id: SectionId) => void
@@ -179,7 +180,7 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
             <button
               type="button"
               onClick={() => {
-                playClick()
+                playCtaSound('work')
                 onNavigate('work')
               }}
               {...bindCursor('CLICK')}
@@ -192,7 +193,7 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
             <button
               type="button"
               onClick={() => {
-                playClick()
+                playCtaSound('arcade')
                 onNavigate('arcade')
               }}
               {...bindCursor('PLAY')}
@@ -209,6 +210,7 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
               label={SITE_CONFIG.stampText}
               onTripleClick={() => {
                 playStamp()
+                firePaperConfetti('game')
                 showToastNote(
                   'INK CHECK PASSED',
                   'Certified fresh off the Hooghly press — 0% bloatware, 100% hand-tuned.',
@@ -265,7 +267,21 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
                     whileDrag={{ scale: 1.05, rotate: 0, cursor: 'grabbing' }}
                     onPointerDown={() => {
                       bringToFront(artifact.id)
-                      playFlip()
+                      playDeskPickup(idx)
+                    }}
+                    onDoubleClick={() => {
+                      if (artifact.kind === 'clock') {
+                        const hr = new Date().getHours()
+                        playCardPluck(4)
+                        showToastNote(
+                          'KOLKATA DESK CHECK',
+                          hr < 12
+                            ? 'Morning chai & clean commits.'
+                            : hr < 19
+                              ? 'Peak daytime shipping hours.'
+                              : 'Late-night Desk mode hours — debug gently.',
+                        )
+                      }
                     }}
                     initial={
                       reduced
