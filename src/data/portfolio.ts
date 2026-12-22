@@ -101,8 +101,8 @@ export const SITE_CONFIG = {
   socials: {
     github: 'https://github.com/crazyx047',
     /** Leave blank to hide automatically everywhere. */
-    linkedin: '',
-    x: '',
+    linkedin: 'https://www.linkedin.com/in/tuhin-karmakar-dev/',
+    x: 'https://x.com/CrAzYx047',
   },
   /** Optional Formspree / Web3Forms endpoint via .env (falls back to mailto:). */
   formEndpoint: import.meta.env.VITE_FORM_ENDPOINT?.trim() ?? '',
@@ -120,7 +120,7 @@ export const NAV_ITEMS = [
 export type SectionId = (typeof NAV_ITEMS)[number]['id'] | 'hero'
 
 export const HERO_CONTENT = {
-  kicker: 'Developer · BCA (2023–2026) · Performance Marketer',
+  kicker: 'Developer · BCA (2023–2027) · Performance Marketer',
   intro:
     "I build quiet, useful Android apps, tinker with ADB until sluggish TVs behave, write PHP & React that doesn't groan under load, and audit Google Ads like I'm paying for the clicks myself.",
   ctaPrimary: 'Flip through Work',
@@ -153,7 +153,7 @@ export const DESK_ARTIFACTS: DeskArtifact[] = [
     id: 'svims-card',
     kind: 'idcard',
     tag: 'LIBRARY CARD · MAKAUT',
-    title: 'SVIMS · BCA (2023–2026)',
+    title: 'SVIMS · BCA (2023–2027)',
     body: 'PHP, MySQL (BCAC501), Laravel, Java, OOP & web dev fundamentals.',
     footer: 'ROLL: DEV-IN-PROGRESS',
     rotate: -2.2,
@@ -197,7 +197,7 @@ export const ROUTE_STATIONS: RouteStation[] = [
       'Reviewed search-term leakage, account structure, and analytics reporting.',
       'Authored a structured four-chapter internship report tying strategy to practical execution.',
     ],
-    tags: ['Google Ads', 'Adya Dairy', "Harry's", 'Analytics', '4-Chapter Report'],
+    tags: ['Google Ads', 'Analytics', '4-Chapter Report'],
   },
   {
     id: 'svims',
@@ -205,29 +205,29 @@ export const ROUTE_STATIONS: RouteStation[] = [
     org: 'SVIMS · MAKAUT Curriculum',
     role: 'Bachelor of Computer Applications (BCA)',
     badge: 'Education',
-    period: '2023 – 2026',
+    period: '2023 – 2027',
     location: 'Kolkata, WB',
     summary:
       'Where theory turned into working forms, relational schemas, and object-oriented Java programs—plus the habit of keeping code readable enough to debug at 1 AM.',
     highlights: [
-      'Built relational database modules around PHP and MySQL (BCAC501).',
+      'Built relational database modules around PHP and MySQL.',
       'Explored MVC structure, validation, and routing through Laravel coursework.',
       'Drilled core OOP concepts in Java alongside modern HTML/CSS/JS/React frontends.',
     ],
-    tags: ['PHP', 'MySQL (BCAC501)', 'Laravel', 'Java', 'OOP'],
+    tags: ['PHP', 'MySQL', 'Laravel', 'Java', 'OOP'],
   },
   {
     id: 'teleperformance',
     code: 'STN-03',
     org: 'Teleperformance',
     /** Replace role & highlights here anytime with your exact designation. */
-    role: 'Full-Time Team Role',
+    role: 'Customer Service Associate/Representative',
     badge: 'Current Stop',
     period: 'July 2026 – Present',
     location: 'Kolkata, WB',
     current: true,
     summary:
-      'Started full-time in July 2026 in Kolkata right after wrapping up my BCA coursework—bringing calm communication, structured process thinking, and developer-grade curiosity to daily operations.',
+      'Started full-time in July 2026 in Kolkata right alongside my BCA coursework—bringing calm communication, structured process thinking, and developer-grade curiosity to daily operations.',
     highlights: [
       'Joined full-time in Kolkata while actively building SleepPin and web side-projects off-hours.',
       'Keeping the focus on clarity, follow-through, and steady craft across both work and code.',
@@ -311,7 +311,7 @@ export const PROJECTS: ProjectFolio[] = [
     category: 'automation',
     categoryLabel: 'Systems / CLI',
     status: 'Working Setup',
-    year: '2025–2026',
+    year: '2026',
     accent: 'tram',
     summary:
       'Automated ADB and Git Bash setup that boots Android-based smart TVs straight into com.gathin.tvhome, remaps stubborn hardware remote buttons, and clears UI freeze delays.',
@@ -377,7 +377,7 @@ export const PROJECTS: ProjectFolio[] = [
     category: 'web',
     categoryLabel: 'Web / Full-Stack',
     status: 'Academic Archive',
-    year: '2023–2026',
+    year: '2023–2027',
     accent: 'tram',
     summary:
       'Database-driven web applications and object-oriented software built across the MAKAUT BCA syllabus using PHP, MySQL (BCAC501), Laravel, and Java.',
