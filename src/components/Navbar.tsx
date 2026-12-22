@@ -1,10 +1,16 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Moon, Search, Stamp, Sun, Volume2, VolumeX } from 'lucide-react'
 import { NAV_ITEMS, SITE_CONFIG, STAMPS_META, type SectionId } from '@/data/portfolio'
 import type { EditorialTheme } from '@/hooks/usePreferences'
 import { useCursorLabel, usePassport } from '@/context/contexts'
-import { playClick, playNavTick, playModalOpen } from '@/lib/sound'
+import {
+  isAudioUnlocked,
+  playClick,
+  playModalOpen,
+  playNavTick,
+  subscribeAudioUnlock,
+} from '@/lib/sound'
 import { cn } from '@/lib/utils'
 
 interface NavbarProps {
@@ -29,6 +35,11 @@ export function Navbar({
   const { stamps, openPass, allCollected } = usePassport()
   const { bindCursor } = useCursorLabel()
   const [scrolled, setScrolled] = useState(false)
+  const [audioUnlocked, setAudioUnlocked] = useState(isAudioUnlocked)
+
+  useEffect(() => subscribeAudioUnlock(setAudioUnlocked), [])
+
+  const showWakeHint = soundEnabled && !audioUnlocked
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -148,24 +159,63 @@ export function Navbar({
               <span className="hidden lg:inline">⌘K</span>
             </button>
 
-            {/* Sound Foley Toggle (MUTED by default) */}
-            <button
-              type="button"
-              onClick={onToggleSound}
-              aria-label={soundEnabled ? 'Mute tactile sound effects' : 'Enable tactile sound effects'}
-              aria-pressed={soundEnabled}
-              title={soundEnabled ? 'Foley audio: ON' : 'Foley audio: MUTED'}
-              className={cn(
-                'ink-btn-sm inline-flex h-10 w-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-lg cursor-pointer',
-                soundEnabled ? 'bg-tram text-[#FFFCF5]' : 'bg-stock text-ink-muted',
-              )}
-            >
-              {soundEnabled ? (
-                <Volume2 className="h-4 w-4" />
-              ) : (
-                <VolumeX className="h-4 w-4" />
-              )}
-            </button>
+            {/* Sound Foley Toggle (MUTED by default, subtle wake hint if saved ON after refresh) */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={onToggleSound}
+                aria-label={
+                  showWakeHint
+                    ? 'Click anywhere to wake audio, or click to mute'
+                    : soundEnabled
+                      ? 'Mute tactile sound effects'
+                      : 'Enable tactile sound effects'
+                }
+                aria-pressed={soundEnabled}
+                title={
+                  showWakeHint
+                    ? 'Click anywhere to wake audio'
+                    : soundEnabled
+                      ? 'Foley audio: ON'
+                      : 'Foley audio: MUTED'
+                }
+                className={cn(
+                  'ink-btn-sm relative inline-flex h-10 w-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-lg cursor-pointer',
+                  soundEnabled ? 'bg-tram text-[#FFFCF5]' : 'bg-stock text-ink-muted',
+                )}
+              >
+                {soundEnabled ? (
+                  <Volume2 className="h-4 w-4" />
+                ) : (
+                  <VolumeX className="h-4 w-4" />
+                )}
+
+                {showWakeHint && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-1 -top-1 flex h-2.5 w-2.5"
+                  >
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ochre opacity-80" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-ink bg-ochre" />
+                  </span>
+                )}
+              </button>
+
+              <AnimatePresence>
+                {showWakeHint && (
+                  <motion.span
+                    initial={{ opacity: 0, y: -4, scale: 0.94 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -4, scale: 0.94 }}
+                    transition={{ duration: 0.2 }}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-0 top-[calc(100%+8px)] whitespace-nowrap rounded-md border-[1.5px] border-ink bg-stock px-2 py-1 font-mono text-[9.5px] font-bold tracking-wide text-ink shadow-[2px_2px_0_var(--shadow-ink)]"
+                  >
+                    Tap for audio
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </div>
 
             {/* Theme Toggle (Paper / Desk) */}
             <button

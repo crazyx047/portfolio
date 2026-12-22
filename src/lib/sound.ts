@@ -7,6 +7,24 @@ let audioCtx: AudioContext | null = null
 let muted = true
 let lastScrollTickMs = 0
 let unlockBound = false
+const unlockListeners = new Set<(unlocked: boolean) => void>()
+
+function notifyUnlockListeners(): void {
+  const unlocked = isAudioUnlocked()
+  unlockListeners.forEach((fn) => fn(unlocked))
+}
+
+export function isAudioUnlocked(): boolean {
+  return audioCtx !== null && audioCtx.state === 'running'
+}
+
+export function subscribeAudioUnlock(listener: (unlocked: boolean) => void): () => void {
+  unlockListeners.add(listener)
+  listener(isAudioUnlocked())
+  return () => {
+    unlockListeners.delete(listener)
+  }
+}
 
 function ensureContextUnlocked(): void {
   if (muted || typeof window === 'undefined') return
@@ -16,9 +34,12 @@ function ensureContextUnlocked(): void {
   if (!Ctor) return
   if (!audioCtx) {
     audioCtx = new Ctor()
+    audioCtx.addEventListener?.('statechange', notifyUnlockListeners)
   }
   if (audioCtx.state === 'suspended') {
-    void audioCtx.resume()
+    void audioCtx.resume().then(notifyUnlockListeners).catch(() => {})
+  } else {
+    notifyUnlockListeners()
   }
 }
 
