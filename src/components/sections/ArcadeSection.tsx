@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { Gamepad2, Stamp, Tv, Zap } from 'lucide-react'
 import { STAMPS_META } from '@/data/portfolio'
 import { usePassport } from '@/context/contexts'
-import { playClick } from '@/lib/sound'
+import { playCartridgeInsert, playModalOpen } from '@/lib/sound'
 import { cn } from '@/lib/utils'
 
 const LazySleepPinGame = lazy(() =>
@@ -69,7 +69,7 @@ export function ArcadeSection({
           <button
             type="button"
             onClick={() => {
-              playClick()
+              playModalOpen()
               openPass()
             }}
             className="ink-btn inline-flex min-h-[46px] w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-ochre px-4 font-mono text-xs font-bold text-[#1E1D1B] cursor-pointer"
@@ -98,7 +98,7 @@ export function ArcadeSection({
                 type="button"
                 aria-selected={active}
                 onClick={() => {
-                  playClick()
+                  playCartridgeInsert()
                   onChangeGame(tab.id)
                 }}
                 className={cn(

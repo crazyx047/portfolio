@@ -4,7 +4,7 @@ import { Check, Copy, RotateCcw, Stamp, ThumbsDown, ThumbsUp } from 'lucide-reac
 import { SHIP_OR_KILL_CARDS } from '@/data/portfolio'
 import { usePassport } from '@/context/contexts'
 import { firePaperConfetti } from '@/lib/confetti'
-import { playClick, playKnock, playSuccess } from '@/lib/sound'
+import { playCopyChime, playClick, playKnock, playSuccess } from '@/lib/sound'
 
 function VuMeter({ label, value, color }: { label: string; value: number; color: string }) {
   const clamped = Math.min(Math.max(value, 5), 100)
@@ -107,7 +107,7 @@ export function ShipOrKillGame() {
   }
 
   const copyScore = () => {
-    playClick()
+    playCopyChime()
     void navigator.clipboard?.writeText(
       `I scored ${getPersona(score)} (UPTIME ${uptime}%, ROI ${roi}%) on Tuhin Karmakar's portfolio arcade!`,
     )

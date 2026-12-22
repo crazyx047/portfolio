@@ -4,7 +4,7 @@ import { Moon, Search, Stamp, Sun, Volume2, VolumeX } from 'lucide-react'
 import { NAV_ITEMS, SITE_CONFIG, STAMPS_META, type SectionId } from '@/data/portfolio'
 import type { EditorialTheme } from '@/hooks/usePreferences'
 import { useCursorLabel, usePassport } from '@/context/contexts'
-import { playClick } from '@/lib/sound'
+import { playClick, playNavTick, playModalOpen } from '@/lib/sound'
 import { cn } from '@/lib/utils'
 
 interface NavbarProps {
@@ -79,7 +79,7 @@ export function Navbar({
             aria-label="Primary navigation"
             className="ink-card hidden items-center gap-0.5 rounded-full px-1.5 py-1 md:flex"
           >
-            {NAV_ITEMS.map((item) => {
+            {NAV_ITEMS.map((item, idx) => {
               const active = activeSection === item.id
               return (
                 <a
@@ -87,7 +87,7 @@ export function Navbar({
                   href={`#${item.id}`}
                   onClick={(e) => {
                     e.preventDefault()
-                    playClick()
+                    playNavTick(idx)
                     onNavigate(item.id)
                   }}
                   aria-current={active ? 'location' : undefined}
@@ -115,7 +115,7 @@ export function Navbar({
             <button
               type="button"
               onClick={() => {
-                playClick()
+                playModalOpen()
                 openPass()
               }}
               aria-label={`Open Transit Pass (${stamps.length} of ${STAMPS_META.length} stamps collected)`}
@@ -138,7 +138,7 @@ export function Navbar({
             <button
               type="button"
               onClick={() => {
-                playClick()
+                playModalOpen()
                 onOpenCatalog()
               }}
               aria-label="Open index catalog (Cmd/Ctrl + K)"
@@ -198,7 +198,7 @@ export function Navbar({
         className="fixed inset-x-3 bottom-3 z-40 md:hidden"
       >
         <div className="ink-card mx-auto flex max-w-sm items-center justify-around gap-1 rounded-2xl bg-stock/95 p-1.5 backdrop-blur-md">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.map((item, idx) => {
             const active = activeSection === item.id
             return (
               <a
@@ -206,7 +206,7 @@ export function Navbar({
                 href={`#${item.id}`}
                 onClick={(e) => {
                   e.preventDefault()
-                  playClick()
+                  playNavTick(idx)
                   onNavigate(item.id)
                 }}
                 className={cn(

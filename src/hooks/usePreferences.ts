@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
-import { playClick, setSoundMuted } from '@/lib/sound'
+import {
+  playChaiPour,
+  playClick,
+  playThemeToDark,
+  playThemeToLight,
+  setSoundMuted,
+} from '@/lib/sound'
 
 export type EditorialTheme = 'paper' | 'desk'
 
@@ -94,7 +100,8 @@ export function useEditorialTheme() {
   const toggleTheme = useCallback(
     (origin?: { clientX: number; clientY: number }) => {
       const next: EditorialTheme = theme === 'paper' ? 'desk' : 'paper'
-      playClick()
+      if (next === 'desk') playThemeToDark()
+      else playThemeToLight()
 
       const prefersReduced =
         typeof window !== 'undefined' &&
@@ -143,7 +150,7 @@ export function useEditorialTheme() {
   )
 
   const toggleChaiMode = useCallback(() => {
-    playClick()
+    playChaiPour()
     setChaiMode((prev) => !prev)
   }, [])
 

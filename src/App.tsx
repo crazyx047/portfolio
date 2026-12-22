@@ -1,9 +1,10 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { MotionConfig } from 'motion/react'
 import { PROJECTS, type ProjectFolio, type SectionId } from '@/data/portfolio'
 import { useEditorialTheme, useSoundPreference } from '@/hooks/usePreferences'
 import { PassportProvider } from '@/context/PassportProvider'
 import { usePassport } from '@/context/contexts'
+import { playModalOpen, playScrollTick, playSectionChime } from '@/lib/sound'
 import {
   CursorProvider,
   SmoothScroll,
@@ -95,6 +96,39 @@ function PortfolioShell({
   const [catalogOpen, setCatalogOpen] = useState(false)
   const [selectedProject, setSelectedProject] = useState<ProjectFolio | null>(null)
   const [activeGame, setActiveGame] = useState<ArcadeGameId>('sleeppin')
+  const prevSectionRef = useRef<SectionId>('hero')
+
+  // Subtle chapter-entry harmonic chime when scrolling across sections (only if sound is ON)
+  useEffect(() => {
+    if (!soundEnabled) {
+      prevSectionRef.current = activeSection
+      return
+    }
+    if (prevSectionRef.current !== activeSection) {
+      prevSectionRef.current = activeSection
+      const idx = SECTION_IDS.indexOf(activeSection)
+      playSectionChime(idx)
+    }
+  }, [activeSection, soundEnabled])
+
+  // Ultra-subtle brass detent wheel tick on deliberate scroll strides (only if sound is ON)
+  useEffect(() => {
+    if (!soundEnabled) return
+    let lastBucket = Math.floor(window.scrollY / 260)
+    let lastY = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      const delta = Math.abs(y - lastY)
+      lastY = y
+      const bucket = Math.floor(y / 260)
+      if (bucket !== lastBucket && delta > 8) {
+        lastBucket = bucket
+        playScrollTick(Math.min(delta / 80, 1))
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [soundEnabled])
 
   const navigateTo = useCallback((id: SectionId) => {
     if (id === 'hero') {
@@ -134,7 +168,10 @@ function PortfolioShell({
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        setCatalogOpen((prev) => !prev)
+        setCatalogOpen((prev) => {
+          if (!prev) playModalOpen()
+          return !prev
+        })
       }
     }
     window.addEventListener('keydown', onKey)

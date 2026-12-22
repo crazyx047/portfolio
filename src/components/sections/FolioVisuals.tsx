@@ -152,7 +152,7 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
           BCAC501 · LAB FOLIO
         </span>
         <span className="rounded border border-[#1E1D1B] bg-[#FFFCF5] px-2 py-0.5 text-[9px] text-[#1E1D1B]">
-          2023–2026
+          2023–2027
         </span>
       </div>
 
@@ -173,7 +173,7 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
 
       <div className="flex items-center justify-between border-t border-dashed border-[#1E1D1B]/35 pt-2 font-mono text-[10px] font-bold text-[#1E1D1B]">
         <span>SVIMS · MAKAUT</span>
-        <span className="text-[#2B5B4C]">BCA Archive</span>
+        <span className="text-[#2B5B4C]">BCA · Ongoing</span>
       </div>
     </div>
   )

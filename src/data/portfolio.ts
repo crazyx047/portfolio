@@ -120,7 +120,7 @@ export const NAV_ITEMS = [
 export type SectionId = (typeof NAV_ITEMS)[number]['id'] | 'hero'
 
 export const HERO_CONTENT = {
-  kicker: 'Developer · BCA (2023–2027) · Performance Marketer',
+  kicker: 'Developer · BCA (2023–2027, Pursuing) · Performance Marketer',
   intro:
     "I build quiet, useful Android apps, tinker with ADB until sluggish TVs behave, write PHP & React that doesn't groan under load, and audit Google Ads like I'm paying for the clicks myself.",
   ctaPrimary: 'Flip through Work',
@@ -154,8 +154,8 @@ export const DESK_ARTIFACTS: DeskArtifact[] = [
     kind: 'idcard',
     tag: 'LIBRARY CARD · MAKAUT',
     title: 'SVIMS · BCA (2023–2027)',
-    body: 'PHP, MySQL (BCAC501), Laravel, Java, OOP & web dev fundamentals.',
-    footer: 'ROLL: DEV-IN-PROGRESS',
+    body: 'Currently pursuing — PHP, MySQL (BCAC501), Laravel, Java, OOP & web dev fundamentals.',
+    footer: 'PURSUING · CLASS OF 2027',
     rotate: -2.2,
     accent: 'tram',
   },
@@ -204,15 +204,15 @@ export const ROUTE_STATIONS: RouteStation[] = [
     code: 'STN-02',
     org: 'SVIMS · MAKAUT Curriculum',
     role: 'Bachelor of Computer Applications (BCA)',
-    badge: 'Education',
-    period: '2023 – 2027',
+    badge: 'Currently Pursuing',
+    period: '2023 – 2027 (Ongoing)',
     location: 'Kolkata, WB',
     summary:
-      'Where theory turned into working forms, relational schemas, and object-oriented Java programs—plus the habit of keeping code readable enough to debug at 1 AM.',
+      'Currently pursuing my BCA at SVIMS under the MAKAUT curriculum—turning semester coursework into working forms, relational schemas, and object-oriented Java programs, plus the habit of keeping code readable enough to debug at 1 AM.',
     highlights: [
-      'Built relational database modules around PHP and MySQL.',
-      'Explored MVC structure, validation, and routing through Laravel coursework.',
-      'Drilled core OOP concepts in Java alongside modern HTML/CSS/JS/React frontends.',
+      'Building relational database modules around PHP and MySQL.',
+      'Exploring MVC structure, validation, and routing through Laravel coursework.',
+      'Strengthening core OOP concepts in Java alongside modern HTML/CSS/JS/React frontends.',
     ],
     tags: ['PHP', 'MySQL', 'Laravel', 'Java', 'OOP'],
   },
@@ -227,10 +227,10 @@ export const ROUTE_STATIONS: RouteStation[] = [
     location: 'Kolkata, WB',
     current: true,
     summary:
-      'Started full-time in July 2026 in Kolkata right alongside my BCA coursework—bringing calm communication, structured process thinking, and developer-grade curiosity to daily operations.',
+      'Started full-time in July 2026 in Kolkata alongside my ongoing BCA degree (2023–2027)—bringing calm communication, structured process thinking, and developer-grade curiosity to daily operations.',
     highlights: [
-      'Joined full-time in Kolkata while actively building SleepPin and web side-projects off-hours.',
-      'Keeping the focus on clarity, follow-through, and steady craft across both work and code.',
+      'Balancing full-time responsibilities in Kolkata alongside ongoing BCA coursework and personal builds like SleepPin.',
+      'Keeping the focus on clarity, follow-through, and steady craft across work, college, and code.',
     ],
     tags: ['Full-Time', 'Kolkata', 'Operations'],
   },
@@ -376,15 +376,15 @@ export const PROJECTS: ProjectFolio[] = [
     subtitle: 'MAKAUT BCA coursework turned into working software',
     category: 'web',
     categoryLabel: 'Web / Full-Stack',
-    status: 'Academic Archive',
+    status: 'Ongoing Coursework',
     year: '2023–2027',
     accent: 'tram',
     summary:
-      'Database-driven web applications and object-oriented software built across the MAKAUT BCA syllabus using PHP, MySQL (BCAC501), Laravel, and Java.',
+      'Database-driven web applications and object-oriented software built across my ongoing MAKAUT BCA syllabus (2023–2027) using PHP, MySQL (BCAC501), Laravel, and Java.',
     problem:
       'Classroom concepts evaporate quickly if they stay on paper instead of living inside real relational tables, validated forms, and clean OOP classes.',
     solution:
-      'Shipped semester web modules and Java assignments emphasising readable SQL schemas, server-side validation, clean MVC separation, and practical UI basics.',
+      'Shipping semester web modules and Java assignments that emphasise readable SQL schemas, server-side validation, clean MVC separation, and practical UI basics.',
     decisions: [
       'Normalised MySQL schemas and explicit query hygiene aligned with BCAC501.',
       'Laravel routing and server-side validation instead of trusting raw client input.',

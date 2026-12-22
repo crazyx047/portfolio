@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { MailOpen, RotateCcw, Stamp, X } from 'lucide-react'
 import { SITE_CONFIG, STAMPS_META } from '@/data/portfolio'
 import { usePassport } from '@/context/contexts'
-import { playClick } from '@/lib/sound'
+import { playClick, playModalClose } from '@/lib/sound'
 
 interface TransitPassDrawerProps {
   open: boolean
@@ -14,7 +14,13 @@ export function TransitPassDrawer({ open, onOpenChange }: TransitPassDrawerProps
   const { stamps, hasStamp, resetStamps, openDirectorsCut, allCollected } = usePassport()
 
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) playModalClose()
+        onOpenChange(next)
+      }}
+    >
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-[#1E1D1B]/55 backdrop-blur-[2px]" />
         <Dialog.Content

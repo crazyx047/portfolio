@@ -4,7 +4,7 @@ import { motion } from 'motion/react'
 import { ArrowUpRight, Check, ExternalLink, Gamepad2, X } from 'lucide-react'
 import type { ProjectFolio } from '@/data/portfolio'
 import { FolioVisual } from '@/components/sections/FolioVisuals'
-import { playClick } from '@/lib/sound'
+import { playClick, playModalClose, playTabSlide } from '@/lib/sound'
 import { cn } from '@/lib/utils'
 
 interface CaseStudyShutterModalProps {
@@ -30,7 +30,15 @@ export function CaseStudyShutterModal({
   const [tab, setTab] = useState<TabKey>('overview')
 
   return (
-    <Dialog.Root open={project !== null} onOpenChange={(open) => !open && onClose()}>
+    <Dialog.Root
+      open={project !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          playModalClose()
+          onClose()
+        }
+      }}
+    >
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-[#1E1D1B]/60 backdrop-blur-[2px]" />
         <Dialog.Content
@@ -84,7 +92,7 @@ export function CaseStudyShutterModal({
                         type="button"
                         aria-selected={active}
                         onClick={() => {
-                          playClick()
+                          playTabSlide()
                           setTab(t.id)
                         }}
                         className={cn(

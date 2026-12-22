@@ -2,7 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { motion } from 'motion/react'
 import { Coffee, Stamp, X } from 'lucide-react'
 import { DIRECTORS_CUT } from '@/data/portfolio'
-import { playClick } from '@/lib/sound'
+import { playClick, playModalClose } from '@/lib/sound'
 
 interface DirectorsCutModalProps {
   open: boolean
@@ -18,7 +18,13 @@ export function DirectorsCutModal({
   onToggleChai,
 }: DirectorsCutModalProps) {
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) playModalClose()
+        onOpenChange(next)
+      }}
+    >
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[60] bg-[#1E1D1B]/65 backdrop-blur-[2px]" />
         <Dialog.Content

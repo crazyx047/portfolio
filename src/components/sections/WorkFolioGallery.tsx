@@ -16,7 +16,7 @@ import {
 import { useReducedMotionPref } from '@/hooks/usePreferences'
 import { useCursorLabel } from '@/context/contexts'
 import { FolioVisual } from '@/components/sections/FolioVisuals'
-import { playClick } from '@/lib/sound'
+import { playClick, playModalOpen, playTabSlide } from '@/lib/sound'
 import { cn } from '@/lib/utils'
 
 interface WorkFolioGalleryProps {
@@ -74,7 +74,7 @@ function FolioCard({
         <button
           type="button"
           onClick={() => {
-            playClick()
+            playModalOpen()
             onOpen()
           }}
           className="block w-full text-left cursor-pointer"
@@ -109,7 +109,7 @@ function FolioCard({
           <button
             type="button"
             onClick={() => {
-              playClick()
+              playModalOpen()
               onOpen()
             }}
             className="ink-btn-sm inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-ink px-4 text-xs font-bold text-ink-inverse cursor-pointer"
@@ -216,7 +216,7 @@ export function WorkFolioGallery({
                   type="button"
                   aria-selected={active}
                   onClick={() => {
-                    playClick()
+                    playTabSlide()
                     setFilter(tab.id)
                     setMobileIndex(0)
                     mobileRailRef.current?.scrollTo({ left: 0, behavior: 'smooth' })

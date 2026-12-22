@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { ArrowUpRight, Check, Copy, Mail, Send, Stamp } from 'lucide-react'
 import { SITE_CONFIG } from '@/data/portfolio'
 import { usePassport } from '@/context/contexts'
-import { playClick, playSuccess } from '@/lib/sound'
+import { playAirplaneTakeoff, playCopyChime, playSuccess } from '@/lib/sound'
 
 export function PostcardContact() {
   const { collectStamp } = usePassport()
@@ -14,7 +14,7 @@ export function PostcardContact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mailto'>('idle')
 
   const handleCopyEmail = async () => {
-    playClick()
+    playCopyChime()
     try {
       await navigator.clipboard.writeText(SITE_CONFIG.email)
     } catch {
@@ -31,11 +31,15 @@ export function PostcardContact() {
   }
 
   const launchMailto = () => {
+    playAirplaneTakeoff()
     const sub = encodeURIComponent(`Postcard from ${name.trim()}`)
     const body = encodeURIComponent(
       `Hi Tuhin,\n\n${message.trim()}\n\n— ${name.trim()} (${email.trim()})`,
     )
-    window.location.href = `mailto:${SITE_CONFIG.email}?subject=${sub}&body=${body}`
+    // Brief lead time so the takeoff sweep plays audibly before opening the mail client
+    window.setTimeout(() => {
+      window.location.href = `mailto:${SITE_CONFIG.email}?subject=${sub}&body=${body}`
+    }, 260)
   }
 
   const handleSubmit = async (e: FormEvent) => {
@@ -68,6 +72,7 @@ export function PostcardContact() {
         setName('')
         setEmail('')
         setMessage('')
+        playAirplaneTakeoff()
         playSuccess()
         collectStamp('contact')
         return
@@ -283,7 +288,14 @@ export function PostcardContact() {
 
                     <a
                       href={`mailto:${SITE_CONFIG.email}`}
-                      onClick={() => collectStamp('contact')}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        playAirplaneTakeoff()
+                        collectStamp('contact')
+                        window.setTimeout(() => {
+                          window.location.href = `mailto:${SITE_CONFIG.email}`
+                        }, 260)
+                      }}
                       className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border-[1.5px] border-[#1E1D1B] bg-[#EAE3D2] px-4 text-xs font-bold text-[#1E1D1B] shadow-[3px_3px_0_#1E1D1B] transition-transform hover:-translate-y-0.5"
                     >
                       <Mail className="h-3.5 w-3.5" />

@@ -6,7 +6,7 @@ import { ROUTE_STATIONS, SKILL_SHELVES } from '@/data/portfolio'
 import { useReducedMotionPref } from '@/hooks/usePreferences'
 import { usePassport } from '@/context/contexts'
 import { HandDrawnUnderline } from '@/components/TactilePrimitives'
-import { playClick } from '@/lib/sound'
+import { playTabSlide } from '@/lib/sound'
 
 export function StoryMetroRoute() {
   const routeRef = useRef<HTMLDivElement | null>(null)
@@ -222,7 +222,7 @@ export function StoryMetroRoute() {
           <Tabs.Root
             value={activeShelf}
             onValueChange={(v) => {
-              playClick()
+              playTabSlide()
               setActiveShelf(v as typeof activeShelf)
             }}
           >

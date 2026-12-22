@@ -15,7 +15,7 @@ import {
 import { PROJECTS, SITE_CONFIG, type ProjectFolio, type SectionId } from '@/data/portfolio'
 import type { EditorialTheme } from '@/hooks/usePreferences'
 import { usePassport } from '@/context/contexts'
-import { playClick } from '@/lib/sound'
+import { playClick, playModalClose } from '@/lib/sound'
 
 interface IndexCatalogModalProps {
   open: boolean
@@ -112,6 +112,7 @@ export function IndexCatalogModal({
     <Dialog.Root
       open={open}
       onOpenChange={(next) => {
+        if (!next) playModalClose()
         onOpenChange(next)
         if (!next) setQuery('')
       }}
