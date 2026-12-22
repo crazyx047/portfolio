@@ -15,7 +15,7 @@ import {
 import { PROJECTS, SITE_CONFIG, type ProjectFolio, type SectionId } from '@/data/portfolio'
 import type { EditorialTheme } from '@/hooks/usePreferences'
 import { usePassport } from '@/context/contexts'
-import { playClick, playModalClose } from '@/lib/sound'
+import { playClick, playEasterEggFanfare, playModalClose } from '@/lib/sound'
 
 interface IndexCatalogModalProps {
   open: boolean
@@ -46,7 +46,7 @@ export function IndexCatalogModal({
   onLaunchGame,
 }: IndexCatalogModalProps) {
   const [query, setQuery] = useState('')
-  const { openPass, collectStamp } = usePassport()
+  const { openPass, collectStamp, showToastNote } = usePassport()
 
   const entries = useMemo<CatalogEntry[]>(
     () => [
@@ -100,13 +100,47 @@ export function IndexCatalogModal({
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return entries
-    return entries.filter(
+    const base = entries.filter(
       (e) =>
         e.label.toLowerCase().includes(q) ||
         e.drawer.toLowerCase().includes(q) ||
         e.meta.toLowerCase().includes(q),
     )
-  }, [entries, query])
+    // Subtle secret catalog cards
+    if (q.includes('order 66') || q.includes('star wars') || q.includes('jedi')) {
+      return [
+        {
+          id: 'egg-order66',
+          drawer: 'ARCHIVE',
+          label: 'Order 66: Execute clean CSS reset',
+          meta: 'SECRET',
+          icon: Stamp,
+          action: () => {
+            playEasterEggFanfare()
+            showToastNote('TRANSMISSION', 'It will be done… right after npm run build passes.')
+          },
+        },
+        ...base,
+      ]
+    }
+    if (q.includes('one piece') || q.includes('luffy') || q.includes('chai')) {
+      return [
+        {
+          id: 'egg-grandline',
+          drawer: 'ARCHIVE',
+          label: 'The real One Piece is a bug-free Friday deploy',
+          meta: 'SECRET',
+          icon: Stamp,
+          action: () => {
+            playEasterEggFanfare()
+            showToastNote('LOG POSE SET', 'Grab a kulhad chai and ship cleanly!')
+          },
+        },
+        ...base,
+      ]
+    }
+    return base
+  }, [entries, query, showToastNote])
 
   return (
     <Dialog.Root

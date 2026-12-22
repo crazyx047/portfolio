@@ -14,7 +14,7 @@ import {
   HandDrawnUnderline,
   KolkataRubberStamp,
 } from '@/components/TactilePrimitives'
-import { playClick, playFlip } from '@/lib/sound'
+import { playClick, playFlip, playStamp } from '@/lib/sound'
 
 interface HeroDeskProps {
   onNavigate: (id: SectionId) => void
@@ -72,7 +72,7 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
   const reduced = useReducedMotionPref()
   const isFine = useIsFinePointer()
   const { bindCursor } = useCursorLabel()
-  const { collectStamp } = usePassport()
+  const { collectStamp, showToastNote } = usePassport()
   const ist = useLiveIst()
 
   const deskBoundsRef = useRef<HTMLDivElement | null>(null)
@@ -204,8 +204,17 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
           </motion.div>
 
           {/* Stamp + scroll cue */}
-          <div className="mt-10 flex flex-wrap items-center gap-6">
-            <KolkataRubberStamp label={SITE_CONFIG.stampText} />
+          <div className="mt-12 flex flex-wrap items-center gap-6">
+            <KolkataRubberStamp
+              label={SITE_CONFIG.stampText}
+              onTripleClick={() => {
+                playStamp()
+                showToastNote(
+                  'INK CHECK PASSED',
+                  'Certified fresh off the Hooghly press — 0% bloatware, 100% hand-tuned.',
+                )
+              }}
+            />
             <div className="space-y-1.5">
               <p className="font-mono text-xs font-semibold text-ink">
                 {SITE_CONFIG.location}

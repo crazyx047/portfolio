@@ -56,7 +56,11 @@ export function CursorProvider({ children }: { children: ReactNode }) {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    if (!enabled) return
+    if (!enabled) {
+      document.body.classList.remove('has-custom-cursor')
+      return
+    }
+    document.body.classList.add('has-custom-cursor')
     const onMove = (e: PointerEvent) => {
       x.set(e.clientX)
       y.set(e.clientY)
@@ -66,6 +70,7 @@ export function CursorProvider({ children }: { children: ReactNode }) {
     window.addEventListener('pointermove', onMove, { passive: true })
     document.addEventListener('pointerleave', onLeave)
     return () => {
+      document.body.classList.remove('has-custom-cursor')
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerleave', onLeave)
     }
@@ -238,63 +243,97 @@ export function HandDrawnUnderline({
   )
 }
 
-/* ---------------- Slammed Kolkata Rubber Stamp ---------------- */
-export function KolkataRubberStamp({ label = 'KOLKATA · EST. 2003' }: { label?: string }) {
+/* ---------------- Slammed Kolkata Rubber Stamp (with click Easter Egg) ---------------- */
+export function KolkataRubberStamp({
+  label = 'KOLKATA · EST. 2003',
+  onTripleClick,
+}: {
+  label?: string
+  onTripleClick?: () => void
+}) {
   const reduced = useReducedMotionPref()
+  const [clicks, setClicks] = useState(0)
+  const [spinBump, setSpinBump] = useState(0)
+
+  const handleClick = () => {
+    const next = clicks + 1
+    setSpinBump((s) => s + 1)
+    if (next >= 3) {
+      setClicks(0)
+      onTripleClick?.()
+    } else {
+      setClicks(next)
+    }
+  }
+
   return (
-    <motion.div
-      aria-hidden="true"
-      initial={reduced ? { opacity: 1, scale: 1, rotate: -10 } : { opacity: 0, scale: 2.1, rotate: -24 }}
-      animate={{ opacity: 0.94, scale: 1, rotate: -10 }}
+    <motion.button
+      type="button"
+      onClick={handleClick}
+      aria-label={`${label} stamp`}
+      initial={reduced ? { opacity: 1, scale: 1, rotate: -9 } : { opacity: 0, scale: 2.0, rotate: -22 }}
+      animate={{
+        opacity: 0.96,
+        scale: 1,
+        rotate: -9 + (spinBump % 2 === 1 ? 6 : 0),
+      }}
+      whileTap={{ scale: 0.92 }}
       transition={{
         type: 'spring',
         stiffness: 340,
         damping: 18,
         mass: 0.85,
-        delay: 0.36,
+        delay: spinBump > 0 ? 0 : 0.36,
       }}
-      className="pointer-events-none inline-flex select-none items-center justify-center"
+      className="inline-flex shrink-0 select-none items-center justify-center rounded-full p-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-vermilion"
     >
-      <svg viewBox="0 0 132 132" className="h-24 w-24 sm:h-28 sm:w-28">
+      <svg viewBox="0 0 140 140" className="h-[108px] w-[108px] sm:h-[120px] sm:w-[120px]">
         <defs>
+          {/* Mathematically centered at r=44.5 between inner r=34 and dashed outer r=55 */}
           <path
             id="stampCirclePath"
-            d="M 66,66 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0"
+            d="M 70,70 m -44.5,0 a 44.5,44.5 0 1,1 89,0 a 44.5,44.5 0 1,1 -89,0"
           />
         </defs>
         <circle
-          cx="66"
-          cy="66"
-          r="59"
+          cx="70"
+          cy="70"
+          r="62"
           fill="var(--bg-surface)"
-          fillOpacity="0.65"
+          fillOpacity="0.82"
           stroke="var(--accent-primary)"
-          strokeWidth="3"
+          strokeWidth="2.8"
         />
         <circle
-          cx="66"
-          cy="66"
-          r="52"
+          cx="70"
+          cy="70"
+          r="55"
           fill="none"
           stroke="var(--accent-primary)"
-          strokeWidth="1.5"
-          strokeDasharray="4 3"
+          strokeWidth="1.4"
+          strokeDasharray="3.8 3.2"
         />
-        <circle cx="66" cy="66" r="32" fill="none" stroke="var(--accent-primary)" strokeWidth="1.5" />
+        <circle cx="70" cy="70" r="34" fill="none" stroke="var(--accent-primary)" strokeWidth="1.4" />
         <text
           fill="var(--accent-primary)"
-          fontSize="10.2"
+          fontSize="8.2"
           fontWeight="700"
           fontFamily="var(--font-mono)"
-          letterSpacing="2.2"
+          letterSpacing="1.15"
+          dominantBaseline="central"
         >
-          <textPath href="#stampCirclePath" startOffset="4%">
+          <textPath
+            href="#stampCirclePath"
+            startOffset="0%"
+            textLength="274"
+            lengthAdjust="spacing"
+          >
             {label} • {label} •
           </textPath>
         </text>
         <text
-          x="66"
-          y="63"
+          x="70"
+          y="67"
           textAnchor="middle"
           fill="var(--accent-primary)"
           fontSize="17"
@@ -304,18 +343,18 @@ export function KolkataRubberStamp({ label = 'KOLKATA · EST. 2003' }: { label?:
           WB·IN
         </text>
         <text
-          x="66"
-          y="78"
+          x="70"
+          y="82"
           textAnchor="middle"
           fill="var(--accent-primary)"
-          fontSize="8.5"
+          fontSize="8.2"
           fontWeight="700"
           fontFamily="var(--font-mono)"
-          letterSpacing="1.2"
+          letterSpacing="1.4"
         >
           APPROVED
         </text>
       </svg>
-    </motion.div>
+    </motion.button>
   )
 }

@@ -145,7 +145,7 @@ export const DESK_ARTIFACTS: DeskArtifact[] = [
     kind: 'note',
     tag: 'TORN NOTE · JUN–JUL 25',
     title: 'Ativitaa Campaign Audit',
-    body: "Managed Google Ads for Adya Dairy & Harry's. Wrote a 4-chapter internship report—turns out clean search terms beat loud ad budgets.",
+    body: 'Managed live Google Ads campaigns across consumer client accounts. Wrote a 4-chapter internship report—turns out clean search terms beat loud ad budgets.',
     footer: 'CHECKED ✓',
     rotate: 2.8,
     accent: 'ochre',
@@ -194,7 +194,7 @@ export const ROUTE_STATIONS: RouteStation[] = [
     summary:
       'Spent the summer inside live Google Ads accounts instead of slide decks—learning how keyword hygiene, landing clarity, and disciplined audits protect real spend.',
     highlights: [
-      "Managed Google Ads campaigns for Adya Dairy and Harry's.",
+      'Managed live Google Ads campaigns across consumer & D2C client accounts (client names kept confidential).',
       'Reviewed search-term leakage, account structure, and analytics reporting.',
       'Authored a structured four-chapter internship report tying strategy to practical execution.',
     ],
@@ -218,22 +218,40 @@ export const ROUTE_STATIONS: RouteStation[] = [
     tags: ['PHP', 'MySQL', 'Laravel', 'Java', 'OOP'],
   },
   {
-    id: 'teleperformance',
+    id: 'digitech',
     code: 'STN-03',
-    org: 'Teleperformance',
-    /** Replace role & highlights here anytime with your exact designation. */
-    role: 'Customer Service Associate/Representative',
+    org: 'DigiTech Call System Pvt. Ltd.',
+    role: 'Guest Experience Manager',
+    badge: 'Full-Time',
+    period: 'Jan 2026 – Jul 2026 · 7 mos',
+    location: 'Kolkata, WB · On-site',
+    summary:
+      'Ran end-to-end guest communication and daily hotel-operations workflows—owning escalations calmly from first ping to clean closure while keeping on-site teams aligned.',
+    highlights: [
+      'Handled guest inquiries and service requests across hotel management operations while upholding consistent hospitality standards.',
+      'Owned issue escalation and complaint resolution end-to-end with structured problem-solving and clear communication.',
+      'Coordinated across internal teams and external stakeholders to clear operational bottlenecks and smooth out guest touchpoints.',
+      'Monitored service quality and kept sharp interaction logs to flag recurring friction and drive process improvements.',
+    ],
+    tags: ['Hospitality Ops', 'Escalations', 'Stakeholder Alignment', 'Quality Logs'],
+  },
+  {
+    id: 'teleperformance',
+    code: 'STN-04',
+    org: 'Teleperformance (TP)',
+    role: 'Customer Care Executive',
     badge: 'Current Stop',
-    period: 'July 2026 – Present',
-    location: 'Kolkata, WB',
+    period: 'Jul 2026 – Present',
+    location: 'Kolkata, WB · On-site',
     current: true,
     summary:
-      'Started full-time in July 2026 in Kolkata alongside my ongoing BCA degree (2023–2027)—bringing calm communication, structured process thinking, and developer-grade curiosity to daily operations.',
+      'Full-time customer care and operations for one of the largest e-commerce brands—balancing sharp turnaround times, structured troubleshooting, and ongoing BCA studies (2023–2027).',
     highlights: [
-      'Balancing full-time responsibilities in Kolkata alongside ongoing BCA coursework and personal builds like SleepPin.',
-      'Keeping the focus on clarity, follow-through, and steady craft across work, college, and code.',
+      'Manage day-to-day operations and customer interactions for a major e-commerce brand, resolving issues accurately within defined turnaround times.',
+      'Troubleshoot recurring queries through structured problem-solving and clear documentation to keep quality consistent across shifts.',
+      'Collaborate closely with supervisors and team leaders to hit process targets and uphold service standards.',
     ],
-    tags: ['Full-Time', 'Kolkata', 'Operations'],
+    tags: ['E-Commerce Ops', 'Troubleshooting', 'Documentation', 'On-site'],
   },
 ]
 
@@ -490,7 +508,7 @@ export const SWITCHBOARD_TICKETS: SwitchboardTicket[] = [
   {
     id: 'sw-1',
     lane: 'Google Ads',
-    query: 'fresh paneer delivery kolkata',
+    query: 'organic coffee delivery kolkata',
     correct: 'pass',
     valueLabel: 'HIGH INTENT',
     why: 'Local buyer ready to order — pass it through!',
@@ -498,7 +516,7 @@ export const SWITCHBOARD_TICKETS: SwitchboardTicket[] = [
   {
     id: 'sw-2',
     lane: 'Google Ads',
-    query: 'free dairy farm wallpaper hd',
+    query: 'free aesthetic cafe wallpaper hd',
     correct: 'block',
     valueLabel: 'WASTED CLICK',
     why: 'Zero buying intent — add as a negative keyword.',
@@ -546,10 +564,10 @@ export const SWITCHBOARD_TICKETS: SwitchboardTicket[] = [
   {
     id: 'sw-8',
     lane: 'Google Ads',
-    query: 'a2 milk subscription near me',
+    query: 'running shoes under 2000 near me',
     correct: 'pass',
     valueLabel: 'LOCAL LEAD',
-    why: 'High-value recurring search — bid confidently!',
+    why: 'High-value purchase intent — bid confidently!',
   },
   {
     id: 'sw-9',
@@ -571,7 +589,7 @@ export const SWITCHBOARD_TICKETS: SwitchboardTicket[] = [
 
 export const DIRECTORS_CUT = {
   title: 'You punched all five stamps.',
-  note: "Honestly, most people skim a portfolio for eight seconds and close the tab. The fact that you woke up at Howrah, rescued a smart TV with ADB, and audited a dairy ad campaign means you've officially earned the director's cut.",
+  note: "Honestly, most people skim a portfolio for eight seconds and close the tab. The fact that you woke up at Howrah, rescued a smart TV with ADB, and survived the bid switchboard means you've officially earned the director's cut.",
   facts: [
     'Home base: Kolkata, where a stubborn bug and a cup of roadside chai usually share the same desk.',
     'Soft spot for calm, single-purpose software that does one job politely and leaves you alone.',

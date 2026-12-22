@@ -4,7 +4,13 @@ import { PROJECTS, type ProjectFolio, type SectionId } from '@/data/portfolio'
 import { useEditorialTheme, useSoundPreference } from '@/hooks/usePreferences'
 import { PassportProvider } from '@/context/PassportProvider'
 import { usePassport } from '@/context/contexts'
-import { playModalOpen, playScrollTick, playSectionChime } from '@/lib/sound'
+import {
+  playEasterEggFanfare,
+  playModalOpen,
+  playScrollTick,
+  playSectionChime,
+} from '@/lib/sound'
+import { firePaperConfetti } from '@/lib/confetti'
 import {
   CursorProvider,
   SmoothScroll,
@@ -92,7 +98,7 @@ function PortfolioShell({
   setDirectorsOpen: (open: boolean) => void
 }) {
   const activeSection = useActiveSection()
-  const { collectStamp } = usePassport()
+  const { collectStamp, showToastNote } = usePassport()
   const [catalogOpen, setCatalogOpen] = useState(false)
   const [selectedProject, setSelectedProject] = useState<ProjectFolio | null>(null)
   const [activeGame, setActiveGame] = useState<ArcadeGameId>('sleeppin')
@@ -163,6 +169,47 @@ function PortfolioShell({
     [navigateTo],
   )
 
+  // Subtle Easter egg #1: DevTools console greeting for curious builders
+  useEffect(() => {
+    console.info(
+      '%cTK · FIELD NOTES VOL. I',
+      'background:#C84B31;color:#FFFCF5;padding:4px 10px;border-radius:4px;font-weight:700;font-family:monospace;',
+    )
+    console.info(
+      '%cTry the Konami code (↑↑↓↓←→←→BA), triple-click the Kolkata stamp, or search "order 66" in Ctrl+K.',
+      'color:#2B5B4C;font-family:monospace;',
+    )
+  }, [])
+
+  // Subtle Easter egg #2: Konami code (↑↑↓↓←→←→BA)
+  useEffect(() => {
+    const seq = [
+      'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
+      'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
+      'b', 'a',
+    ]
+    let pos = 0
+    const onKey = (e: KeyboardEvent) => {
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key
+      if (k === seq[pos]) {
+        pos += 1
+        if (pos === seq.length) {
+          pos = 0
+          playEasterEggFanfare()
+          firePaperConfetti('passport')
+          showToastNote(
+            'CHEAT CODE ACCEPTED',
+            '+30 chai energy & unlimited clean builds unlocked.',
+          )
+        }
+      } else {
+        pos = k === seq[0] ? 1 : 0
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [showToastNote])
+
   // Global Cmd/Ctrl + K catalog shortcut
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -215,7 +262,7 @@ function PortfolioShell({
         />
 
         <VelocityRibbon
-          phrases={['ATIVITAA', 'SVIMS BCA', 'TELEPERFORMANCE', 'TRANSIT ROUTE']}
+          phrases={['ATIVITAA', 'SVIMS BCA', 'DIGITECH', 'TELEPERFORMANCE']}
           tone="tram"
           reverse
           tiltDeg={1.0}

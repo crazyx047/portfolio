@@ -6,19 +6,52 @@
 let audioCtx: AudioContext | null = null
 let muted = true
 let lastScrollTickMs = 0
+let unlockBound = false
 
-function getContext(): AudioContext | null {
-  if (muted || typeof window === 'undefined') return null
+function ensureContextUnlocked(): void {
+  if (muted || typeof window === 'undefined') return
   const Ctor =
     window.AudioContext ||
     (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-  if (!Ctor) return null
+  if (!Ctor) return
   if (!audioCtx) {
     audioCtx = new Ctor()
   }
   if (audioCtx.state === 'suspended') {
     void audioCtx.resume()
   }
+}
+
+function handleFirstGesture(): void {
+  if (!muted) {
+    ensureContextUnlocked()
+  }
+}
+
+/**
+ * Registers gesture unlock listeners so audio kept ON across refreshes
+ * resumes immediately on the visitor's very first click, tap, or keypress.
+ */
+export function initSoundAutoUnlock(): () => void {
+  if (typeof window === 'undefined' || unlockBound) {
+    return () => {}
+  }
+  unlockBound = true
+  const events: (keyof WindowEventMap)[] = ['pointerdown', 'keydown', 'touchstart']
+  events.forEach((evt) => {
+    window.addEventListener(evt, handleFirstGesture, { capture: true, passive: true })
+  })
+  return () => {
+    events.forEach((evt) => {
+      window.removeEventListener(evt, handleFirstGesture, { capture: true })
+    })
+    unlockBound = false
+  }
+}
+
+function getContext(): AudioContext | null {
+  if (muted || typeof window === 'undefined') return null
+  ensureContextUnlocked()
   return audioCtx
 }
 
@@ -515,6 +548,25 @@ export function playSuccess(): void {
     osc.connect(gain).connect(ctx.destination)
     osc.start(t)
     osc.stop(t + 0.3)
+  })
+}
+
+/** Retro 5-note celebratory fanfare for hidden Easter eggs */
+export function playEasterEggFanfare(): void {
+  const ctx = getContext()
+  if (!ctx) return
+  const now = ctx.currentTime
+  ;[523.25, 659.25, 783.99, 987.77, 1046.5].forEach((freq, i) => {
+    const start = now + i * 0.06
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.type = i % 2 === 0 ? 'triangle' : 'square'
+    osc.frequency.setValueAtTime(freq, start)
+    gain.gain.setValueAtTime(i % 2 === 0 ? 0.08 : 0.032, start)
+    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28)
+    osc.connect(gain).connect(ctx.destination)
+    osc.start(start)
+    osc.stop(start + 0.3)
   })
 }
 

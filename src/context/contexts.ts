@@ -6,6 +6,7 @@ export interface PassportContextValue {
   hasStamp: (id: StampId) => boolean
   collectStamp: (id: StampId) => void
   resetStamps: () => void
+  showToastNote: (title: string, subtitle: string) => void
   openPass: () => void
   openDirectorsCut: () => void
   allCollected: boolean

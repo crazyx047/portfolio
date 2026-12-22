@@ -67,7 +67,7 @@ export function StoryMetroRoute() {
 
           <span className="inline-flex w-fit items-center gap-2 rounded-full border-[1.5px] border-ink bg-sand px-3.5 py-1.5 font-mono text-[11px] font-bold text-ink">
             <TrainFront className="h-3.5 w-3.5 text-vermilion" />
-            Ativitaa → SVIMS → Teleperformance
+            Ativitaa → SVIMS → DigiTech → TP
           </span>
         </div>
 

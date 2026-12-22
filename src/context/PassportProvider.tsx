@@ -6,21 +6,8 @@ import { firePaperConfetti } from '@/lib/confetti'
 import { playStamp, playSuccess } from '@/lib/sound'
 import { PassportContext } from '@/context/contexts'
 
-const STORAGE_KEY = 'tk-transit-pass-v2'
-
-function readSavedStamps(): StampId[] {
-  if (typeof window === 'undefined') return []
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (!raw) return []
-    const parsed = JSON.parse(raw)
-    if (!Array.isArray(parsed)) return []
-    const valid = new Set<StampId>(STAMPS_META.map((s) => s.id))
-    return parsed.filter((id): id is StampId => typeof id === 'string' && valid.has(id as StampId))
-  } catch {
-    return []
-  }
-}
+const LEGACY_STORAGE_KEY = 'tk-transit-pass-v2'
+const LEGACY_CHAI_KEY = 'tk-chai-stamp'
 
 interface ToastBanner {
   id: number
@@ -35,22 +22,36 @@ interface PassportProviderProps {
   onResetChai: () => void
 }
 
+/**
+ * Transit Pass intentionally resets to 0 / 5 on every page reload
+ * so each visitor gets a fresh run from scratch.
+ */
 export function PassportProvider({
   children,
   onOpenPass,
   onOpenDirectorsCut,
   onResetChai,
 }: PassportProviderProps) {
-  const [stamps, setStamps] = useState<StampId[]>(readSavedStamps)
+  const [stamps, setStamps] = useState<StampId[]>([])
   const [toast, setToast] = useState<ToastBanner | null>(null)
 
+  // Clear any legacy saved stamps from earlier versions on load
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stamps))
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY)
+      window.localStorage.removeItem(LEGACY_CHAI_KEY)
     } catch {
       // Ignore storage errors
     }
-  }, [stamps])
+  }, [])
+
+  const showToastNote = useCallback((title: string, subtitle: string) => {
+    const toastId = Date.now() + Math.floor(Math.random() * 1000)
+    setToast({ id: toastId, title, subtitle })
+    window.setTimeout(() => {
+      setToast((current) => (current?.id === toastId ? null : current))
+    }, 3400)
+  }, [])
 
   const collectStamp = useCallback(
     (id: StampId) => {
@@ -95,11 +96,6 @@ export function PassportProvider({
   const resetStamps = useCallback(() => {
     setStamps([])
     onResetChai()
-    try {
-      window.localStorage.removeItem(STORAGE_KEY)
-    } catch {
-      // Ignore
-    }
   }, [onResetChai])
 
   return (
@@ -109,6 +105,7 @@ export function PassportProvider({
         hasStamp,
         collectStamp,
         resetStamps,
+        showToastNote,
         openPass: onOpenPass,
         openDirectorsCut: onOpenDirectorsCut,
         allCollected: stamps.length === STAMPS_META.length,
@@ -135,11 +132,11 @@ export function PassportProvider({
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-vermilion bg-vermilion/15 text-vermilion">
                 <Stamp className="h-4 w-4" />
               </span>
-              <div className="min-w-[180px]">
+              <div className="min-w-[180px] max-w-[280px]">
                 <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-vermilion">
                   {toast.title}
                 </p>
-                <p className="text-xs text-ink-muted">{toast.subtitle}</p>
+                <p className="text-xs leading-snug text-ink-muted">{toast.subtitle}</p>
               </div>
             </motion.div>
           )}

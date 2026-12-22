@@ -273,10 +273,13 @@ html[data-chai="on"][data-theme="desk"] {
   font-variation-settings: "SOFT" 100, "WONK" 1;
 }
 
-/* Custom desktop context cursor */
+/* Custom desktop context cursor — hide native OS pointer on fine-pointer desktops */
 @media (hover: hover) and (pointer: fine) {
-  body.has-custom-cursor .cursor-none-desktop {
-    cursor: none;
+  body.has-custom-cursor,
+  body.has-custom-cursor *,
+  body.has-custom-cursor *::before,
+  body.has-custom-cursor *::after {
+    cursor: none !important;
   }
 }
 

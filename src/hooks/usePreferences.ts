@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import {
+  initSoundAutoUnlock,
   playChaiPour,
   playClick,
   playThemeToDark,
@@ -10,7 +11,6 @@ import {
 export type EditorialTheme = 'paper' | 'desk'
 
 const THEME_KEY = 'tk-editorial-theme'
-const CHAI_KEY = 'tk-chai-stamp'
 const SOUND_KEY = 'tk-sound-enabled'
 
 export function useReducedMotionPref(): boolean {
@@ -57,12 +57,8 @@ function getInitialTheme(): EditorialTheme {
 }
 
 function getInitialChai(): boolean {
-  if (typeof window === 'undefined') return false
-  try {
-    return window.localStorage.getItem(CHAI_KEY) === 'on'
-  } catch {
-    return false
-  }
+  // Starts fresh on every page reload along with the Transit Pass
+  return false
 }
 
 function applyTheme(theme: EditorialTheme, chai: boolean) {
@@ -91,7 +87,6 @@ export function useEditorialTheme() {
     applyTheme(theme, chaiMode)
     try {
       window.localStorage.setItem(THEME_KEY, theme)
-      window.localStorage.setItem(CHAI_KEY, chaiMode ? 'on' : 'off')
     } catch {
       // Ignore storage errors
     }
@@ -170,6 +165,12 @@ export function useSoundPreference() {
       return false
     }
   })
+
+  useEffect(() => {
+    setSoundMuted(!soundEnabled)
+    const cleanup = initSoundAutoUnlock()
+    return cleanup
+  }, [soundEnabled])
 
   const toggleSound = useCallback(() => {
     setSoundEnabled((prev) => {

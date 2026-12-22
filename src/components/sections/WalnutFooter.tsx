@@ -1,15 +1,38 @@
+import { useState } from 'react'
 import { motion } from 'motion/react'
 import { ArrowUp, Stamp } from 'lucide-react'
 import { SITE_CONFIG, STAMPS_META } from '@/data/portfolio'
 import { usePassport } from '@/context/contexts'
-import { playClick } from '@/lib/sound'
+import { playClick, playEasterEggFanfare } from '@/lib/sound'
 
 interface WalnutFooterProps {
   onBackToTop: () => void
 }
 
+const SECRET_QUIPS = [
+  { title: 'GRAND LINE LOG', body: '"I am going to be King of the Clean Builds."' },
+  { title: 'TRANSMISSION RECEIVED', body: '"Hello there. — General Debugobi."' },
+  { title: 'MANDATE', body: '"This is the way… to write parameterised SQL."' },
+  { title: 'FIELD REPORT', body: 'No bugs were harmed. Several were politely relocated.' },
+]
+
 export function WalnutFooter({ onBackToTop }: WalnutFooterProps) {
-  const { stamps, openPass } = usePassport()
+  const { stamps, openPass, showToastNote } = usePassport()
+  const [tapCount, setTapCount] = useState(0)
+  const [quipIdx, setQuipIdx] = useState(0)
+
+  const handleCopyrightTap = () => {
+    const next = tapCount + 1
+    if (next >= 5) {
+      setTapCount(0)
+      const quip = SECRET_QUIPS[quipIdx % SECRET_QUIPS.length]!
+      setQuipIdx((i) => i + 1)
+      playEasterEggFanfare()
+      showToastNote(quip.title, quip.body)
+    } else {
+      setTapCount(next)
+    }
+  }
 
   return (
     <footer
@@ -18,9 +41,14 @@ export function WalnutFooter({ onBackToTop }: WalnutFooterProps) {
     >
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
         <div>
-          <p className="font-display text-base font-bold text-[#F2ECE1]">
+          <button
+            type="button"
+            onClick={handleCopyrightTap}
+            title="© Tuhin Karmakar"
+            className="font-display text-base font-bold text-[#F2ECE1] text-left cursor-pointer"
+          >
             © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}
-          </p>
+          </button>
           <p className="font-mono text-[11px] text-[#B8B0A2]">
             Printed digitally in Kolkata · Paper, ink &amp; Vite + Motion.
           </p>
