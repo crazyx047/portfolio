@@ -40,7 +40,7 @@ export function CaseStudyShutterModal({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#1E1D1B]/60 backdrop-blur-[2px]" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0E141F]/65 backdrop-blur-[2px]" />
         <Dialog.Content
           data-lenis-prevent
           className="shutter-dialog ink-card-lg fixed left-1/2 top-1/2 z-50 w-[min(94vw,46rem)] max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-stock p-0 focus:outline-none"
@@ -166,7 +166,7 @@ export function CaseStudyShutterModal({
                           key={decision}
                           className="flex items-start gap-2.5 text-sm leading-relaxed text-ink"
                         >
-                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink bg-ochre text-[#1E1D1B]">
+                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink bg-ochre text-[#141A24]">
                             <Check className="h-3 w-3" />
                           </span>
                           <span>{decision}</span>
@@ -201,7 +201,7 @@ export function CaseStudyShutterModal({
                           onClose()
                           onLaunchGame(game)
                         }}
-                        className="ink-btn-sm inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-ochre px-4 text-xs font-bold text-[#1E1D1B] cursor-pointer"
+                        className="ink-btn-sm inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-ochre px-4 text-xs font-bold text-[#141A24] cursor-pointer"
                       >
                         <Gamepad2 className="h-4 w-4" />
                         {project.playLabel}

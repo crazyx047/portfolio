@@ -338,107 +338,107 @@ export function playAirplaneTakeoff(): void {
 }
 
 /**
- * Paper → Late-Night Desk (light → dark):
- * Original copyright-safe sci-fi dusk power-down hum + detent snap.
+ * Paper → Late-Night Cyanotype (light → dark):
+ * Lower-register 8-bit accordion minor drop signifying the tone shift into dark mode.
  */
 export function playThemeToDark(): void {
   const ctx = getContext()
   if (!ctx) return
   const now = ctx.currentTime
 
-  // Warm analog toggle snap
-  const snap = ctx.createOscillator()
-  const sGain = ctx.createGain()
-  snap.type = 'triangle'
-  snap.frequency.setValueAtTime(360, now)
-  snap.frequency.exponentialRampToValueAtTime(110, now + 0.045)
-  sGain.gain.setValueAtTime(0.07, now)
-  sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05)
-  snap.connect(sGain).connect(ctx.destination)
-  snap.start(now)
-  snap.stop(now + 0.055)
+  // Soft bellows exhale puff
+  const air = ctx.createBufferSource()
+  air.buffer = createNoiseBuffer(ctx, 0.36)
+  const af = ctx.createBiquadFilter()
+  af.type = 'bandpass'
+  af.frequency.setValueAtTime(640, now)
+  af.frequency.exponentialRampToValueAtTime(210, now + 0.34)
+  af.Q.value = 1.8
+  const ag = ctx.createGain()
+  ag.gain.setValueAtTime(0.001, now)
+  ag.gain.linearRampToValueAtTime(0.022, now + 0.04)
+  ag.gain.exponentialRampToValueAtTime(0.001, now + 0.36)
+  air.connect(af).connect(ag).connect(ctx.destination)
+  air.start(now)
 
-  // Resonant warm plasma-style retract sweep (original harmonic pair)
+  // Warm lo-fi 8-bit master filter
   const lp = ctx.createBiquadFilter()
   lp.type = 'lowpass'
-  lp.Q.value = 3.2
-  lp.frequency.setValueAtTime(1180, now)
-  lp.frequency.exponentialRampToValueAtTime(120, now + 0.44)
+  lp.frequency.setValueAtTime(980, now)
+  lp.frequency.exponentialRampToValueAtTime(420, now + 0.42)
+  lp.Q.value = 1.4
+  lp.connect(ctx.destination)
 
-  const master = ctx.createGain()
-  master.gain.setValueAtTime(0.001, now)
-  master.gain.linearRampToValueAtTime(0.065, now + 0.04)
-  master.gain.exponentialRampToValueAtTime(0.001, now + 0.48)
-  lp.connect(master).connect(ctx.destination)
-
-  ;[146.83, 148.2].forEach((freq) => {
-    const osc = ctx.createOscillator()
-    osc.type = 'sawtooth'
-    osc.frequency.setValueAtTime(freq * 1.45, now)
-    osc.frequency.exponentialRampToValueAtTime(freq * 0.58, now + 0.45)
-    osc.connect(lp)
-    osc.start(now)
-    osc.stop(now + 0.48)
+  // Descending low-register 8-bit accordion notes (A3 -> F3 -> D3 -> A2)
+  const notes = [220.0, 174.61, 146.83, 110.0]
+  notes.forEach((freq, i) => {
+    const start = now + i * 0.072
+    const dur = i === notes.length - 1 ? 0.34 : 0.14
+    ;[-5, 5].forEach((det) => {
+      const osc = ctx.createOscillator()
+      const g = ctx.createGain()
+      osc.type = i === notes.length - 1 ? 'square' : 'sawtooth'
+      osc.frequency.setValueAtTime(freq, start)
+      osc.detune.setValueAtTime(det, start)
+      g.gain.setValueAtTime(0.001, start)
+      g.gain.linearRampToValueAtTime(i === notes.length - 1 ? 0.026 : 0.02, start + 0.012)
+      g.gain.exponentialRampToValueAtTime(0.001, start + dur)
+      osc.connect(g).connect(lp)
+      osc.start(start)
+      osc.stop(start + dur + 0.02)
+    })
   })
-
-  // Quiet evening air tail
-  const noise = ctx.createBufferSource()
-  noise.buffer = createNoiseBuffer(ctx, 0.28)
-  const nf = ctx.createBiquadFilter()
-  nf.type = 'lowpass'
-  nf.frequency.setValueAtTime(920, now)
-  nf.frequency.exponentialRampToValueAtTime(180, now + 0.26)
-  const ng = ctx.createGain()
-  ng.gain.setValueAtTime(0.032, now)
-  ng.gain.exponentialRampToValueAtTime(0.001, now + 0.28)
-  noise.connect(nf).connect(ng).connect(ctx.destination)
-  noise.start(now)
 }
 
 /**
- * Late-Night Desk → Paper (dark → light):
- * Original copyright-safe dawn ignite shimmer + bright open-fifth chord.
+ * Late-Night Cyanotype → Cotton Paper (dark → light):
+ * Brighter upper-register 8-bit accordion major lift back into daylight.
  */
 export function playThemeToLight(): void {
   const ctx = getContext()
   if (!ctx) return
   const now = ctx.currentTime
 
-  // Rising sunrise filter sweep (original warm synth ignite)
+  // Crisp bellows inhale puff
+  const air = ctx.createBufferSource()
+  air.buffer = createNoiseBuffer(ctx, 0.28)
+  const af = ctx.createBiquadFilter()
+  af.type = 'bandpass'
+  af.frequency.setValueAtTime(460, now)
+  af.frequency.exponentialRampToValueAtTime(1420, now + 0.24)
+  af.Q.value = 1.6
+  const ag = ctx.createGain()
+  ag.gain.setValueAtTime(0.001, now)
+  ag.gain.linearRampToValueAtTime(0.02, now + 0.03)
+  ag.gain.exponentialRampToValueAtTime(0.001, now + 0.28)
+  air.connect(af).connect(ag).connect(ctx.destination)
+  air.start(now)
+
   const lp = ctx.createBiquadFilter()
   lp.type = 'lowpass'
-  lp.Q.value = 2.4
-  lp.frequency.setValueAtTime(220, now)
-  lp.frequency.exponentialRampToValueAtTime(2200, now + 0.28)
+  lp.frequency.setValueAtTime(1350, now)
+  lp.frequency.exponentialRampToValueAtTime(2400, now + 0.34)
+  lp.Q.value = 1.1
+  lp.connect(ctx.destination)
 
-  const sweepGain = ctx.createGain()
-  sweepGain.gain.setValueAtTime(0.001, now)
-  sweepGain.gain.linearRampToValueAtTime(0.052, now + 0.06)
-  sweepGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42)
-  lp.connect(sweepGain).connect(ctx.destination)
-
-  ;[196.0, 293.66].forEach((freq) => {
-    const osc = ctx.createOscillator()
-    osc.type = 'sawtooth'
-    osc.frequency.setValueAtTime(freq * 0.72, now)
-    osc.frequency.exponentialRampToValueAtTime(freq, now + 0.19)
-    osc.connect(lp)
-    osc.start(now)
-    osc.stop(now + 0.42)
-  })
-
-  // Crisp adventure-dawn open harmonic chord (original triad)
-  ;[523.25, 659.25, 783.99, 1174.66].forEach((freq, i) => {
-    const start = now + 0.06 + i * 0.042
-    const osc = ctx.createOscillator()
-    const g = ctx.createGain()
-    osc.type = 'sine'
-    osc.frequency.setValueAtTime(freq, start)
-    g.gain.setValueAtTime(0.042, start)
-    g.gain.exponentialRampToValueAtTime(0.001, start + 0.34)
-    osc.connect(g).connect(ctx.destination)
-    osc.start(start)
-    osc.stop(start + 0.36)
+  // Ascending bright 8-bit accordion triad (C4 -> E4 -> G4 -> C5)
+  const notes = [261.63, 329.63, 392.0, 523.25]
+  notes.forEach((freq, i) => {
+    const start = now + i * 0.056
+    const dur = i === notes.length - 1 ? 0.3 : 0.12
+    ;[-4, 4].forEach((det) => {
+      const osc = ctx.createOscillator()
+      const g = ctx.createGain()
+      osc.type = i % 2 === 0 ? 'square' : 'triangle'
+      osc.frequency.setValueAtTime(freq, start)
+      osc.detune.setValueAtTime(det, start)
+      g.gain.setValueAtTime(0.001, start)
+      g.gain.linearRampToValueAtTime(i === notes.length - 1 ? 0.022 : 0.019, start + 0.01)
+      g.gain.exponentialRampToValueAtTime(0.001, start + dur)
+      osc.connect(g).connect(lp)
+      osc.start(start)
+      osc.stop(start + dur + 0.02)
+    })
   })
 }
 
@@ -794,5 +794,108 @@ export function playSocialChime(index = 0): void {
     osc.connect(g).connect(ctx.destination)
     osc.start(now + i * 0.045)
     osc.stop(now + i * 0.045 + 0.22)
+  })
+}
+
+/**
+ * Retro 8-bit chiptune reed-accordion chord when unfurling any Image Accordion spine.
+ * Automatically shifts DOWN into lower minor registers when Dark/Cyanotype mode is active!
+ */
+export function playAccordionSlide(index = 0, variant: 'desk' | 'folio' | 'toolbox' = 'folio'): void {
+  const ctx = getContext()
+  if (!ctx) return
+  const now = ctx.currentTime
+  const isDark =
+    typeof document !== 'undefined' && document.documentElement.dataset.theme === 'desk'
+
+  // Bright major/open voicings in Light mode; deeper lower-octave minor/fifth voicings in Dark mode
+  const lightBanks: Record<typeof variant, number[][]> = {
+    desk: [
+      [261.63, 329.63, 392.0], // C4 maj
+      [293.66, 369.99, 440.0], // D4 maj
+      [329.63, 392.0, 493.88], // E4 min
+      [349.23, 440.0, 523.25], // F4 maj
+      [392.0, 493.88, 587.33], // G4 maj
+    ],
+    folio: [
+      [261.63, 329.63, 392.0], // C4
+      [293.66, 349.23, 440.0], // D4m
+      [329.63, 415.3, 493.88], // E4
+      [392.0, 493.88, 587.33], // G4
+    ],
+    toolbox: [
+      [293.66, 369.99, 440.0],
+      [329.63, 415.3, 493.88],
+      [349.23, 440.0, 523.25],
+      [440.0, 523.25, 659.25],
+    ],
+  }
+
+  const darkBanks: Record<typeof variant, number[][]> = {
+    desk: [
+      [130.81, 155.56, 196.0], // C3 min
+      [146.83, 174.61, 220.0], // D3 min
+      [164.81, 196.0, 246.94], // E3 min
+      [174.61, 207.65, 261.63], // F3 min
+      [110.0, 130.81, 164.81], // A2 min
+    ],
+    folio: [
+      [110.0, 130.81, 164.81], // A2 min
+      [123.47, 146.83, 185.0], // B2 min
+      [130.81, 155.56, 196.0], // C3 min
+      [146.83, 174.61, 220.0], // D3 min
+    ],
+    toolbox: [
+      [110.0, 164.81, 196.0], // A2m7 open fifth
+      [123.47, 185.0, 220.0],
+      [130.81, 196.0, 233.08],
+      [146.83, 220.0, 261.63],
+    ],
+  }
+
+  const bank = isDark ? darkBanks[variant] : lightBanks[variant]
+  const chord = bank[Math.abs(index) % bank.length] ?? (isDark ? [110, 130.81, 164.81] : [261.63, 329.63, 392.0])
+
+  // Compact 8-bit bellows air puff
+  const air = ctx.createBufferSource()
+  air.buffer = createNoiseBuffer(ctx, 0.16)
+  const airFilter = ctx.createBiquadFilter()
+  airFilter.type = 'bandpass'
+  airFilter.frequency.setValueAtTime(isDark ? 360 : 720, now)
+  airFilter.frequency.exponentialRampToValueAtTime(isDark ? 680 : 1480, now + 0.12)
+  airFilter.Q.value = 2.4
+  const airGain = ctx.createGain()
+  airGain.gain.setValueAtTime(0.001, now)
+  airGain.gain.linearRampToValueAtTime(0.016, now + 0.028)
+  airGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15)
+  air.connect(airFilter).connect(airGain).connect(ctx.destination)
+  air.start(now)
+
+  // Warm-crisp chiptune lowpass filter (gives square waves that unmistakable 8-bit accordion reed bite)
+  const masterFilter = ctx.createBiquadFilter()
+  masterFilter.type = 'lowpass'
+  masterFilter.frequency.setValueAtTime(isDark ? 880 : 1950, now)
+  masterFilter.frequency.exponentialRampToValueAtTime(isDark ? 480 : 1120, now + 0.28)
+  masterFilter.Q.value = 1.6
+  masterFilter.connect(ctx.destination)
+
+  // Slight staggered 8-bit arpeggio entry with musette detune for classic pocket-accordion flavor
+  chord.forEach((freq, i) => {
+    const start = now + i * 0.028
+    const detunes = [-6, 6]
+    detunes.forEach((det, dIdx) => {
+      const osc = ctx.createOscillator()
+      const g = ctx.createGain()
+      osc.type = dIdx === 0 ? 'square' : 'triangle'
+      osc.frequency.setValueAtTime(freq, start)
+      osc.detune.setValueAtTime(det, start)
+      g.gain.setValueAtTime(0.001, start)
+      g.gain.linearRampToValueAtTime(isDark ? 0.018 : 0.015, start + 0.012)
+      g.gain.setValueAtTime(isDark ? 0.015 : 0.012, start + 0.12)
+      g.gain.exponentialRampToValueAtTime(0.001, start + 0.27)
+      osc.connect(g).connect(masterFilter)
+      osc.start(start)
+      osc.stop(start + 0.29)
+    })
   })
 }

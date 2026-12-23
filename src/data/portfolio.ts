@@ -96,7 +96,6 @@ export const SITE_CONFIG = {
   stampText: 'KOLKATA · EST. 2003',
   location: 'Kolkata, West Bengal, India',
   shortLocation: 'Kolkata, IN',
-  coordinates: '22.5726° N · 88.3639° E',
   timezone: 'Asia/Kolkata',
   email: 'tuhinkmkr10@gmail.com',
   socials: {
@@ -136,7 +135,7 @@ export const DESK_ARTIFACTS: DeskArtifact[] = [
     tag: 'DESK · LIVE IST',
     title: 'Kolkata Local Time',
     body: 'Same timezone as Howrah Bridge tea stalls and late-night Laravel debugging.',
-    footer: '22.57° N · 88.36° E',
+    footer: 'Kolkata · IST',
     rotate: -3.5,
     accent: 'vermilion',
   },

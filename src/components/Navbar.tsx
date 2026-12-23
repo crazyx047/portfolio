@@ -91,14 +91,14 @@ export function Navbar({
             {...bindCursor('CLICK')}
             className="inline-flex min-h-[44px] items-center gap-2.5 whitespace-nowrap text-ink"
           >
-            <span className="ink-btn-sm inline-flex h-10 w-10 items-center justify-center rounded-lg bg-vermilion font-display text-sm font-extrabold text-[#FFFCF5]">
+            <span className="ink-btn-sm inline-flex h-11 w-11 items-center justify-center rounded-lg bg-vermilion font-display text-base font-black text-white">
               {SITE_CONFIG.monogram}
             </span>
             <span className="hidden flex-col leading-none lg:flex">
-              <span className="font-display text-sm font-bold tracking-tight">
+              <span className="font-display text-base font-black tracking-tight">
                 {SITE_CONFIG.name}
               </span>
-              <span className="font-mono text-[10px] tracking-wider text-ink-muted">
+              <span className="font-mono text-[10px] font-bold tracking-wider text-ink-muted">
                 {SITE_CONFIG.shortLocation}
               </span>
             </span>
@@ -153,7 +153,7 @@ export function Navbar({
               className={cn(
                 'ink-btn-sm inline-flex h-10 min-h-[40px] items-center gap-1.5 rounded-lg px-2.5 font-mono text-xs font-bold cursor-pointer sm:px-3',
                 allCollected
-                  ? 'bg-ochre text-[#1E1D1B]'
+                  ? 'bg-ochre text-white'
                   : 'bg-stock text-ink',
               )}
             >

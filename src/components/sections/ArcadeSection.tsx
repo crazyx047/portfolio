@@ -25,9 +25,9 @@ interface ArcadeSectionProps {
 }
 
 const GAME_TABS: { id: ArcadeGameId; label: string; stamp: string; icon: typeof Gamepad2 }[] = [
-  { id: 'sleeppin', label: 'SleepPin Sim', stamp: 'ST-01', icon: Gamepad2 },
-  { id: 'switchboard', label: 'Catch Good', stamp: 'ST-02', icon: Zap },
-  { id: 'tv-lab', label: 'ADB TV Lab', stamp: 'ST-03', icon: Tv },
+  { id: 'sleeppin', label: 'SleepPin Drop', stamp: 'ST-01', icon: Gamepad2 },
+  { id: 'switchboard', label: 'Riso Stamp Dash', stamp: 'ST-02', icon: Zap },
+  { id: 'tv-lab', label: 'ADB Quick-Boot', stamp: 'ST-03', icon: Tv },
 ]
 
 export function ArcadeSection({
@@ -42,18 +42,18 @@ export function ArcadeSection({
       id="arcade"
       aria-labelledby="arcade-heading"
       className="relative w-full px-4 py-20 sm:px-6 md:py-28 lg:px-8"
-      style={{ backgroundColor: 'var(--bg-sage)' }}
+      style={{ backgroundColor: 'color-mix(in srgb, var(--bg-sage) 68%, transparent)' }}
     >
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
         <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-tram">
-              Chapter 03 · Soft Sage Stamp Lab
+            <p className="font-mono text-xs font-black uppercase tracking-[0.24em] text-tram">
+              03 / Interactive Lab
             </p>
             <h2
               id="arcade-heading"
-              className="display-section mt-2 font-extrabold text-ink"
+              className="display-section riso-offset mt-2 text-ink"
             >
               Play the{' '}
               <span className="serif-accent font-normal text-vermilion">
@@ -62,7 +62,7 @@ export function ArcadeSection({
               , skip the hype.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-              Three quick interactive mini-games tied to SleepPin, spotting smart ad &amp; code tickets before they drop, and unlocking a custom Android TV launcher with a working D-Pad remote.
+              Three crisp micro-experiments tied to SleepPin, sorting clean builds &amp; ad hygiene, and unlocking a custom Android TV launcher.
             </p>
           </div>
 
@@ -72,10 +72,10 @@ export function ArcadeSection({
               playModalOpen()
               openPass()
             }}
-            className="ink-btn inline-flex min-h-[46px] w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-ochre px-4 font-mono text-xs font-bold text-[#1E1D1B] cursor-pointer"
+            className="ink-btn inline-flex min-h-[46px] w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-ochre px-4 font-mono text-xs font-black text-white cursor-pointer"
           >
             <Stamp className="h-4 w-4" />
-            Transit Pass: {stamps.length}/{STAMPS_META.length}
+            Lab Badges: {stamps.length}/{STAMPS_META.length}
           </button>
         </div>
 

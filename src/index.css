@@ -19,78 +19,87 @@
   --color-vermilion: var(--accent-primary);
   --color-tram: var(--accent-secondary);
   --color-ochre: var(--accent-highlight);
+  --color-riso: var(--accent-rose);
 }
 
 :root,
 html[data-theme="paper"] {
   color-scheme: light;
-  --bg-canvas: #f5f1e8;
-  --bg-surface: #fffcf5;
-  --bg-sand: #eae3d2;
-  --bg-sage: #e4ebe5;
-  --bg-footer: #1f1c18;
+  /* Unified Infrared Thermal Editorial Palette (Gallery Film Bone + Thermal Magenta/Violet/Ember) */
+  --bg-canvas: #f7f3f6;
+  --bg-surface: #ffffff;
+  --bg-sand: #f0e4ec;
+  --bg-sage: #ebe4f6;
+  --bg-footer: #110716;
 
-  --text-primary: #1e1d1b;
-  --text-muted: #555047;
-  --text-inverse: #f5f1e8;
+  --text-primary: #140918;
+  --text-muted: #523b59;
+  --text-inverse: #f7f3f6;
 
-  --accent-primary: #c84b31;
-  --accent-secondary: #2b5b4c;
-  --accent-highlight: #d99b26;
-  --accent-primary-ink: #fffcf5;
-  --accent-secondary-ink: #fffcf5;
+  --accent-primary: #e11d64;   /* Infrared Crimson-Magenta */
+  --accent-secondary: #6b21d9; /* Ultraviolet Shadow Indigo */
+  --accent-highlight: #ff5e1a; /* Thermal Solar Ember */
+  --accent-rose: #ff2e88;      /* Hot IR Core */
+  --accent-emerald: #9b5cff;   /* Deep UV Violet */
+  --accent-primary-ink: #ffffff;
+  --accent-secondary-ink: #ffffff;
 
-  --border-ink: #1e1d1b;
-  --shadow-ink: #1e1d1b;
-  --grain-opacity: 0.038;
-  --header-bg: rgba(245, 241, 232, 0.88);
-  --paper-rule: rgba(30, 29, 27, 0.12);
+  --border-ink: #140918;
+  --shadow-ink: #140918;
+  --grain-opacity: 0.04;
+  --header-bg: rgba(247, 243, 246, 0.9);
+  --paper-rule: rgba(20, 9, 24, 0.14);
 }
 
 html[data-theme="desk"] {
   color-scheme: dark;
-  --bg-canvas: #191714;
-  --bg-surface: #23201c;
-  --bg-sand: #2d2823;
-  --bg-sage: #1e2622;
-  --bg-footer: #110f0d;
+  /* Deep Infrared Darkroom Palette */
+  --bg-canvas: #0b050f;
+  --bg-surface: #160a1d;
+  --bg-sand: #1f0d28;
+  --bg-sage: #150a26;
+  --bg-footer: #060208;
 
-  --text-primary: #f2ece1;
-  --text-muted: #b8b0a2;
-  --text-inverse: #f2ece1;
+  --text-primary: #fcf7fa;
+  --text-muted: #c2a9cc;
+  --text-inverse: #0b050f;
 
-  --accent-primary: #e06346;
-  --accent-secondary: #63aa92;
-  --accent-highlight: #e8b44c;
-  --accent-primary-ink: #191714;
-  --accent-secondary-ink: #141a17;
+  --accent-primary: #ff2e7e;   /* Glowing IR Magenta */
+  --accent-secondary: #9b5cff; /* Electric Ultraviolet */
+  --accent-highlight: #ff7a33; /* Thermal Flare Ember */
+  --accent-rose: #ff529a;
+  --accent-emerald: #ffb800;
+  --accent-primary-ink: #ffffff;
+  --accent-secondary-ink: #ffffff;
 
-  --border-ink: #e8e0d2;
-  --shadow-ink: #0a0908;
+  --border-ink: #f3dfea;
+  --shadow-ink: #000000;
   --grain-opacity: 0.055;
-  --header-bg: rgba(25, 23, 20, 0.88);
-  --paper-rule: rgba(242, 236, 225, 0.12);
+  --header-bg: rgba(11, 5, 15, 0.9);
+  --paper-rule: rgba(252, 247, 250, 0.13);
 }
 
-/* Secret reward theme unlocked after collecting 5/5 Transit Stamps */
+/* Secret reward theme unlocked after collecting 5/5 Stamps */
 html[data-chai="on"][data-theme="paper"] {
-  --bg-canvas: #f2e8d9;
-  --bg-surface: #fbf4e8;
-  --bg-sand: #e3d1b7;
-  --bg-sage: #e7dfd1;
-  --accent-primary: #a64b2a;
-  --accent-secondary: #6b4423;
-  --accent-highlight: #c88d2f;
+  --bg-canvas: #fff4ef;
+  --bg-surface: #ffffff;
+  --bg-sand: #ffe2d5;
+  --bg-sage: #f5dfee;
+  --accent-primary: #ff4500;
+  --accent-secondary: #b8105a;
+  --accent-highlight: #6b21d9;
+  --accent-rose: #e11d64;
 }
 
 html[data-chai="on"][data-theme="desk"] {
-  --bg-canvas: #1c1612;
-  --bg-surface: #261e18;
-  --bg-sand: #31261e;
-  --bg-sage: #251f1a;
-  --accent-primary: #df8252;
-  --accent-secondary: #c29563;
-  --accent-highlight: #e7b55a;
+  --bg-canvas: #140608;
+  --bg-surface: #210a0f;
+  --bg-sand: #2e0e14;
+  --bg-sage: #240c21;
+  --accent-primary: #ff5e1a;
+  --accent-secondary: #ff2e88;
+  --accent-highlight: #9b5cff;
+  --accent-rose: #ffb800;
 }
 
 @layer base {
@@ -110,7 +119,14 @@ html[data-chai="on"][data-theme="desk"] {
     color: var(--text-primary);
     min-height: 100dvh;
     overflow-x: clip;
-    transition: background-color 280ms ease, color 280ms ease;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  /* Pause body fade during View Transitions so snapshots capture final colors instantly */
+  html[data-vt="on"],
+  html[data-vt="on"] body,
+  html[data-vt="on"] * {
+    transition: none !important;
   }
 
   /* Custom subtle editorial focus ring */
@@ -131,17 +147,25 @@ html[data-chai="on"][data-theme="desk"] {
   inset: 0;
   z-index: 45;
   pointer-events: none;
+  contain: strict;
   opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 200px 200px;
 }
 
-/* View Transitions API ripple wipe */
+/* View Transitions API seamless full-screen ripple wipe */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+  pointer-events: none;
+  overflow: clip;
+}
+
+::view-transition-group(root) {
+  animation-name: none;
+  animation-duration: 0s;
 }
 
 ::view-transition-old(root) {
@@ -150,6 +174,7 @@ html[data-chai="on"][data-theme="desk"] {
 
 ::view-transition-new(root) {
   z-index: 9999;
+  will-change: clip-path;
 }
 
 /* Tactile physical press cards & mechanical buttons */
@@ -252,25 +277,181 @@ html[data-chai="on"][data-theme="desk"] {
   right: -10px;
 }
 
-/* Expressive fluid typography utilities (always use directly, outside tailwind-merge conflicts) */
+/* Expressive BOLD & BIGGER fluid display typography */
 .display-hero {
   font-family: var(--font-display);
-  font-size: clamp(2.65rem, 7.2vw, 5.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.036em;
+  font-size: clamp(3.15rem, 8.2vw, 6.45rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.048em;
 }
 
 .display-section {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.4vw, 3.6rem);
-  line-height: 1.03;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.4rem, 5.2vw, 4.35rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
 }
 
 .serif-accent {
   font-family: var(--font-serif);
   font-style: italic;
   font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+
+/* === 1. INFRARED RISOGRAPH OFFSET REGISTRATION === */
+.riso-offset {
+  position: relative;
+  text-shadow:
+    3px 2px 0 rgba(107, 33, 217, 0.25),
+    -3px -1px 0 rgba(225, 29, 100, 0.22);
+}
+html[data-theme="desk"] .riso-offset {
+  text-shadow:
+    3px 2px 0 rgba(155, 92, 255, 0.42),
+    -3px -1px 0 rgba(255, 46, 126, 0.36);
+}
+
+.riso-dots {
+  background-image: radial-gradient(rgba(107, 33, 217, 0.12) 1px, transparent 1.15px);
+  background-size: 7px 7px;
+}
+html[data-theme="desk"] .riso-dots {
+  background-image: radial-gradient(rgba(255, 46, 126, 0.13) 1px, transparent 1.15px);
+}
+
+/* === 2. CRT SCANLINES + RGB FRINGE + GLASS VIGNETTE === */
+.crt-screen {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 38px rgba(0, 0, 0, 0.58),
+    inset 0 0 4px rgba(0, 224, 138, 0.22),
+    6px 6px 0 #0044ff;
+}
+.crt-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.26) 2px,
+    rgba(0, 0, 0, 0.26) 4px
+  );
+}
+.crt-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  background:
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(90deg, rgba(255, 0, 80, 0.045), rgba(0, 255, 140, 0.03), rgba(0, 80, 255, 0.055));
+}
+
+/* === 3. INFRARED THERMAL PHOTOGRAPHY FILTER === */
+.ir-active {
+  filter: contrast(1.48) saturate(2.35) hue-rotate(255deg) brightness(1.06);
+  transition: filter 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ir-normal {
+  filter: none;
+  transition: filter 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* === 4. EMBOSSING / DEBOSSING LETTERPRESS RELIEF === */
+.emboss-plate {
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.85),
+    inset -2px -2px 0 rgba(13, 13, 18, 0.22),
+    4px 4px 0 var(--shadow-ink);
+}
+html[data-theme="desk"] .emboss-plate {
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.25),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.55),
+    4px 4px 0 #000000;
+}
+
+.deboss-chip {
+  box-shadow:
+    inset 2.5px 2.5px 5px rgba(13, 13, 18, 0.19),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.82);
+}
+html[data-theme="desk"] .deboss-chip {
+  box-shadow:
+    inset 2.5px 2.5px 6px rgba(0, 0, 0, 0.65),
+    inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.08);
+}
+
+/* === 4b. UNMISTAKABLE EMBOSSED TEXT + UN-EMBOSSED RECESSED ACCORDION OUTLINES === */
+.accordion-recessed {
+  background-color: #ece4ea;
+  border: 1.5px solid rgba(20, 9, 24, 0.22);
+  box-shadow:
+    inset 4px 4px 10px rgba(20, 9, 24, 0.16),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.92);
+}
+html[data-theme="desk"] .accordion-recessed {
+  background-color: #1c0f24;
+  border: 1.5px solid rgba(243, 223, 234, 0.2);
+  box-shadow:
+    inset 4px 4px 12px rgba(0, 0, 0, 0.72),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.08);
+}
+
+/* Flat un-embossed outline for collapsed accordion spines & inner badges */
+.outline-flat {
+  border: 1.5px solid rgba(20, 9, 24, 0.28);
+  box-shadow: none;
+}
+html[data-theme="desk"] .outline-flat {
+  border: 1.5px solid rgba(243, 223, 234, 0.26);
+  box-shadow: none;
+}
+
+/* Unmistakable letterpress embossed text applied to EVERY text node inside expanded accordions */
+.emboss-text,
+.emboss-all-text h1,
+.emboss-all-text h2,
+.emboss-all-text h3,
+.emboss-all-text h4,
+.emboss-all-text p,
+.emboss-all-text span,
+.emboss-all-text a,
+.emboss-all-text button,
+.emboss-all-text li {
+  text-shadow:
+    1.5px 2px 0 rgba(255, 255, 255, 0.95),
+    -1px -1px 1px rgba(20, 9, 24, 0.34);
+}
+html[data-theme="desk"] .emboss-text,
+html[data-theme="desk"] .emboss-all-text h1,
+html[data-theme="desk"] .emboss-all-text h2,
+html[data-theme="desk"] .emboss-all-text h3,
+html[data-theme="desk"] .emboss-all-text h4,
+html[data-theme="desk"] .emboss-all-text p,
+html[data-theme="desk"] .emboss-all-text span,
+html[data-theme="desk"] .emboss-all-text a,
+html[data-theme="desk"] .emboss-all-text button,
+html[data-theme="desk"] .emboss-all-text li {
+  text-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.92),
+    0 -1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Keep solid bright dark-ink/crimson buttons crisp when embossed */
+.emboss-all-text .bg-vermilion,
+.emboss-all-text .bg-tram,
+.emboss-all-text .bg-ochre,
+.emboss-all-text .bg-ink {
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.48) !important;
 }
 
 /* Custom desktop context cursor — hide native OS pointer on fine-pointer desktops */
@@ -310,18 +491,18 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Subtle diagonal airmail stripe for Postcard contact */
+/* Infrared Thermal Editorial Rule */
 .airmail-border {
   background: repeating-linear-gradient(
     -45deg,
-    #c84b31 0px,
-    #c84b31 12px,
-    #f5f1e8 12px,
-    #f5f1e8 22px,
-    #2b5b4c 22px,
-    #2b5b4c 34px,
-    #f5f1e8 34px,
-    #f5f1e8 44px
+    #e11d64 0px,
+    #e11d64 14px,
+    #f7f3f6 14px,
+    #f7f3f6 24px,
+    #6b21d9 24px,
+    #6b21d9 38px,
+    #ff5e1a 38px,
+    #ff5e1a 48px
   );
 }
 

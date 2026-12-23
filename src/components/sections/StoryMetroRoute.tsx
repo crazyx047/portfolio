@@ -1,27 +1,71 @@
 import { useEffect, useRef, useState } from 'react'
-import * as Tabs from '@radix-ui/react-tabs'
 import { motion, useScroll, useTransform } from 'motion/react'
-import { Calendar, MapPin, Stamp, TrainFront } from 'lucide-react'
+import { Calendar, MapPin } from 'lucide-react'
 import { ROUTE_STATIONS, SKILL_SHELVES } from '@/data/portfolio'
-import { useReducedMotionPref } from '@/hooks/usePreferences'
+import { useIsLowPowerDevice, useReducedMotionPref } from '@/hooks/usePreferences'
 import { usePassport } from '@/context/contexts'
-import { HandDrawnUnderline } from '@/components/TactilePrimitives'
-import { playDrawerSlide } from '@/lib/sound'
+import {
+  ParallaxStage,
+  TopographicLines,
+  WireframePolyhedron,
+} from '@/components/InteractiveUxEffects'
+import { playAccordionSlide } from '@/lib/sound'
 
+// Unified Infrared Thermal Capability Spines
+const CAPABILITY_SPINES = [
+  'linear-gradient(160deg, #E11D64 0%, #830E3C 100%)', // IR Crimson
+  'linear-gradient(160deg, #6B21D9 0%, #370E7A 100%)', // Ultraviolet
+  'linear-gradient(160deg, #FF5E1A 0%, #A32A00 100%)', // Thermal Ember
+  'linear-gradient(160deg, #9D174D 0%, #4A0724 100%)', // Deep IR Rose
+]
+
+function ScrollBlurRow({
+  children,
+  reduced,
+  lowPower,
+}: {
+  children: React.ReactNode
+  reduced: boolean
+  lowPower: boolean
+}) {
+  const ref = useRef<HTMLDivElement | null>(null)
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 98%', 'end 2%'],
+  })
+  const filter = useTransform(
+    scrollYProgress,
+    [0, 0.24, 0.72, 1],
+    lowPower
+      ? ['blur(5.5px)', 'blur(0px)', 'blur(0px)', 'blur(4.5px)']
+      : ['blur(9px)', 'blur(0px)', 'blur(0px)', 'blur(7px)'],
+  )
+  const opacity = useTransform(scrollYProgress, [0, 0.22, 0.76, 1], [0.42, 1, 1, 0.52])
+  const y = useTransform(scrollYProgress, [0, 0.26, 0.74, 1], [20, 0, 0, -14])
+
+  if (reduced) return <div ref={ref}>{children}</div>
+  return (
+    <motion.div
+      ref={ref}
+      style={{ filter, opacity, y }}
+      className="transform-gpu will-change-[filter,opacity,transform]"
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/**
+ * Rebuilt Studio Experience Ledger & Capabilities Accordion
+ * (Tuccio / Konrad / Onion editorial structure — ZERO train/station metaphors!)
+ */
 export function StoryMetroRoute() {
-  const routeRef = useRef<HTMLDivElement | null>(null)
   const triggerRef = useRef<HTMLDivElement | null>(null)
   const reduced = useReducedMotionPref()
+  const lowPower = useIsLowPowerDevice()
   const { collectStamp, hasStamp } = usePassport()
   const [activeShelf, setActiveShelf] = useState(SKILL_SHELVES[0].id)
 
-  const { scrollYProgress } = useScroll({
-    target: routeRef,
-    offset: ['start 78%', 'end 52%'],
-  })
-  const pathLength = useTransform(scrollYProgress, [0, 1], [0.06, 1])
-
-  // Auto-stamp "Route Explorer" once the visitor scrolls into Experience
   useEffect(() => {
     const el = triggerRef.current
     if (!el || hasStamp('explorer')) return
@@ -32,7 +76,7 @@ export function StoryMetroRoute() {
           observer.disconnect()
         }
       },
-      { threshold: 0.35 },
+      { threshold: 0.3 },
     )
     observer.observe(el)
     return () => observer.disconnect()
@@ -42,248 +86,233 @@ export function StoryMetroRoute() {
     <section
       id="story"
       aria-labelledby="story-heading"
-      className="relative w-full px-4 py-20 sm:px-6 md:py-28 lg:px-8"
-      style={{ backgroundColor: 'var(--bg-canvas)' }}
+      className="relative w-full overflow-x-clip border-t border-ink/25 px-4 py-20 sm:px-6 md:py-28 lg:px-8"
+      style={{ backgroundColor: 'color-mix(in srgb, var(--bg-canvas) 66%, transparent)' }}
     >
-      <div className="mx-auto max-w-7xl">
-        {/* Heading */}
-        <div className="mb-14 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-tram">
-              Chapter 02 · Transit Route &amp; Story
+      <TopographicLines />
+
+      <div className="relative z-10 mx-auto max-w-7xl">
+        {/* Clean Swiss Studio Heading */}
+        <div className="mb-14 flex flex-col justify-between gap-6 border-b border-ink/60 pb-6 md:flex-row md:items-end">
+          <div className="max-w-3xl">
+            <p className="font-mono text-xs font-black uppercase tracking-[0.24em] text-tram">
+              02 / Practice &amp; Experience
             </p>
             <h2
               id="story-heading"
-              className="display-section mt-2 font-extrabold text-ink"
+              className="display-section riso-offset mt-2 text-ink"
             >
-              Four{' '}
-              <span className="relative inline-block">
-                <span className="serif-accent font-normal text-tram">stops</span>
-                <HandDrawnUnderline color="var(--accent-secondary)" className="-mt-1" />
+              Where the{' '}
+              <span className="serif-accent font-normal text-vermilion">
+                craft
               </span>{' '}
-              that shaped how I build.
+              was built.
             </h2>
           </div>
 
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border-[1.5px] border-ink bg-sand px-3.5 py-1.5 font-mono text-[11px] font-bold text-ink">
-            <TrainFront className="h-3.5 w-3.5 text-vermilion" />
-            MAKAUT → Ativitaa → DigiTech → TP
-          </span>
+          <WireframePolyhedron className="hidden h-[82px] w-[82px] sm:block" />
         </div>
 
-        {/* Scroll-Drawn Metro Route Timeline */}
-        <div ref={routeRef} className="relative pl-10 sm:pl-14">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 100"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute left-[10px] top-4 h-[calc(100%-2rem)] w-6 overflow-visible sm:left-[18px]"
-          >
-            <line
-              x1="12"
-              y1="0"
-              x2="12"
-              y2="100"
-              stroke="var(--border-ink)"
-              strokeOpacity="0.22"
-              strokeWidth="4"
-              strokeDasharray="6 6"
-              vectorEffect="non-scaling-stroke"
-            />
-            <motion.line
-              x1="12"
-              y1="0"
-              x2="12"
-              y2="100"
-              stroke="var(--accent-primary)"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-              style={reduced ? { pathLength: 1 } : { pathLength }}
-            />
-          </svg>
-
-          <div ref={triggerRef} className="space-y-8">
-            {ROUTE_STATIONS.map((station, idx) => (
-              <motion.article
-                key={station.id}
-                initial={reduced ? false : { opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="relative"
-              >
-                {/* Station Node Stamp */}
-                <motion.span
-                  aria-hidden="true"
-                  initial={reduced ? { scale: 1 } : { scale: 0.4 }}
-                  whileInView={{ scale: 1 }}
-                  viewport={{ once: true, amount: 'some' }}
-                  transition={{ type: 'spring', stiffness: 380, damping: 18, delay: 0.1 }}
-                  className={`absolute -left-10 top-7 flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink sm:-left-14 ${
-                    station.current ? 'bg-vermilion' : 'bg-stock'
-                  }`}
-                >
-                  <span
-                    className={`h-2.5 w-2.5 rounded-full ${
-                      station.current ? 'bg-[#FFFCF5]' : 'bg-tram'
-                    }`}
-                  />
-                </motion.span>
-
-                <div className="ink-card rounded-2xl p-6 sm:p-7">
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded border border-ink bg-sand px-2 py-0.5 font-mono text-[10px] font-bold text-ink">
-                          {station.code}
-                        </span>
-                        <span
-                          className={`rounded border border-ink px-2 py-0.5 font-mono text-[10px] font-bold ${
-                            station.current
-                              ? 'bg-vermilion text-[#FFFCF5]'
-                              : 'bg-tram text-[#FFFCF5]'
-                          }`}
-                        >
-                          {station.badge}
-                        </span>
-                      </div>
-                      <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-ink">
-                        {station.org}
-                      </h3>
-                      <p className="serif-accent mt-0.5 text-base text-ink-muted">
-                        {station.role}
-                      </p>
-                    </div>
-
-                    <div className="space-y-1 font-mono text-[11px] text-ink-muted sm:text-right">
-                      <p className="inline-flex items-center gap-1.5 font-bold text-ink">
-                        <Calendar className="h-3.5 w-3.5 text-vermilion" />
-                        {station.period}
-                      </p>
-                      <p className="flex items-center gap-1.5 sm:justify-end">
-                        <MapPin className="h-3 w-3" />
-                        {station.location}
-                      </p>
-                    </div>
+        {/* Full-Width Hairline Architectural Experience Ledger (Zero Train Track!) */}
+        <div ref={triggerRef} className="divide-y divide-ink/35 border-b border-ink/35">
+          {ROUTE_STATIONS.map((entry, idx) => (
+            <ScrollBlurRow key={entry.id} reduced={reduced} lowPower={lowPower}>
+              <article className="grid grid-cols-1 gap-6 py-10 md:grid-cols-12 md:items-start md:gap-8">
+                {/* Index Number + Period */}
+                <div className="flex flex-row items-center justify-between gap-3 md:col-span-3 md:flex-col md:items-start md:justify-start">
+                  <span className="font-display text-4xl font-black tracking-tighter text-vermilion sm:text-5xl">
+                    0{idx + 1}
+                  </span>
+                  <div className="space-y-1 font-mono text-[11px] font-bold text-ink-muted">
+                    <p className="inline-flex items-center gap-1.5 text-ink">
+                      <Calendar className="h-3.5 w-3.5 text-tram" />
+                      {entry.period}
+                    </p>
+                    <p className="flex items-center gap-1.5">
+                      <MapPin className="h-3 w-3" />
+                      {entry.location}
+                    </p>
                   </div>
+                </div>
 
-                  <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-                    {station.summary}
+                {/* Organization + Role + Summary */}
+                <div className="md:col-span-5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`emboss-plate rounded-md border border-ink px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider ${
+                        entry.current
+                          ? 'bg-vermilion text-white'
+                          : 'bg-tram text-white'
+                      }`}
+                    >
+                      {entry.badge}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-display text-2xl font-black tracking-tight text-ink sm:text-3xl">
+                    {entry.org}
+                  </h3>
+                  <p className="serif-accent mt-1 text-lg text-tram">
+                    {entry.role}
                   </p>
+                  <p className="mt-3 text-sm font-medium leading-relaxed text-ink-muted sm:text-[15px]">
+                    {entry.summary}
+                  </p>
+                </div>
 
-                  <ul className="mt-5 space-y-2 border-t-[1.5px] border-dashed border-ink/30 pt-4 text-sm text-ink">
-                    {station.highlights.map((bullet) => (
+                {/* Key Highlights + Tags */}
+                <div className="space-y-4 md:col-span-4">
+                  <ul className="space-y-2.5 text-sm font-medium text-ink">
+                    {entry.highlights.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-2.5">
-                        <span className="mt-2 h-2 w-2 shrink-0 rotate-45 bg-ochre border border-ink" />
+                        <span className="mt-2 h-2 w-2 shrink-0 rotate-45 bg-ochre" />
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {station.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md border border-ink/45 bg-sand/70 px-2 py-0.5 font-mono text-[10px] font-semibold text-ink"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {station.id === 'teleperformance' && hasStamp('explorer') && (
-                      <span className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-tram bg-tram/12 px-2.5 py-1 font-mono text-[10px] font-bold text-tram">
-                        <Stamp className="h-3 w-3" />
-                        ST-04 STAMPED
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-
-        {/* Physical Folder-Tab Skill Shelf */}
-        <div className="mt-20">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-vermilion">
-                Toolbox · Filed by Drawer
-              </p>
-              <h3 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-                What’s actually on the workbench.
-              </h3>
-            </div>
-          </div>
-
-          <Tabs.Root
-            value={activeShelf}
-            onValueChange={(v) => {
-              const idx = SKILL_SHELVES.findIndex((s) => s.id === v)
-              playDrawerSlide(idx)
-              setActiveShelf(v as typeof activeShelf)
-            }}
-          >
-            <Tabs.List
-              aria-label="Skill categories"
-              className="flex flex-wrap gap-2"
-            >
-              {SKILL_SHELVES.map((shelf) => {
-                const active = activeShelf === shelf.id
-                return (
-                  <Tabs.Trigger
-                    key={shelf.id}
-                    value={shelf.id}
-                    className={`relative min-h-[44px] overflow-hidden rounded-t-xl border-[1.5px] border-b-0 border-ink px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
-                      active ? 'bg-stock text-ink' : 'bg-sand text-ink-muted hover:text-ink'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="drawer-tab-bar"
-                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="absolute inset-x-0 top-0 h-[4.5px] bg-vermilion"
-                      />
-                    )}
-                    <span className="relative z-10">{shelf.tabLabel}</span>
-                  </Tabs.Trigger>
-                )
-              })}
-            </Tabs.List>
-
-            {SKILL_SHELVES.map((shelf) => (
-              <Tabs.Content
-                key={shelf.id}
-                value={shelf.id}
-                className="ink-card rounded-b-2xl rounded-tr-2xl p-6 focus:outline-none sm:p-8"
-              >
-                <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
-                  <div className="max-w-md">
-                    <h4 className="font-display text-xl font-bold text-ink">
-                      {shelf.headline}
-                    </h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                      {shelf.note}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2.5 md:max-w-xl md:justify-end">
-                    {shelf.items.map((item) => (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {entry.tags.map((tag) => (
                       <span
-                        key={item}
-                        className="ink-btn-sm rounded-lg bg-sand px-3.5 py-2 font-mono text-xs font-bold text-ink"
+                        key={tag}
+                        className="deboss-chip rounded-md border border-ink/35 bg-sand/75 px-2.5 py-0.5 font-mono text-[10px] font-black text-ink"
                       >
-                        {item}
+                        {tag}
                       </span>
                     ))}
                   </div>
                 </div>
-              </Tabs.Content>
-            ))}
-          </Tabs.Root>
+              </article>
+            </ScrollBlurRow>
+          ))}
+        </div>
+
+        {/* Slow, Sculptural Capabilities Image Accordion */}
+        <div className="mt-24">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-vermilion">
+                Capabilities · Image Accordion
+              </p>
+              <h3 className="mt-1 font-display text-3xl font-black tracking-tight text-ink sm:text-4xl">
+                Tools on the workbench.
+              </h3>
+            </div>
+            <span className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-ink-muted">
+              Hover or tap to expand
+            </span>
+          </div>
+
+          <div
+            aria-label="Capabilities accordion"
+            className="flex flex-col gap-3 md:min-h-[285px] md:flex-row md:items-stretch"
+          >
+            {SKILL_SHELVES.map((shelf, idx) => {
+              const isOpen = activeShelf === shelf.id
+              const bg = CAPABILITY_SPINES[idx % CAPABILITY_SPINES.length]
+
+              if (isOpen) {
+                return (
+                  <motion.div
+                    key={shelf.id}
+                    layout="size"
+                    transition={{ duration: 0.92, ease: [0.22, 1, 0.36, 1] }}
+                    className="min-w-0 flex-[4.6]"
+                  >
+                    <ParallaxStage maxTilt={6}>
+                      <motion.div
+                        key={`cap-open-${shelf.id}`}
+                        initial={
+                          reduced
+                            ? false
+                            : { opacity: 0, filter: 'blur(12px)', scale: 0.985 }
+                        }
+                        animate={{
+                          opacity: 1,
+                          filter: 'blur(0px)',
+                          scale: 1,
+                        }}
+                        transition={{
+                          duration: 0.78,
+                          delay: 0.08,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        style={{ transformStyle: 'preserve-3d' }}
+                        className="accordion-recessed emboss-all-text relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-2xl p-6 sm:p-8"
+                      >
+                        <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
+                          <div className="max-w-md" style={{ transform: 'translateZ(18px)' }}>
+                            <span className="inline-block rounded-md border border-ink bg-vermilion px-2.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider text-white">
+                              0{idx + 1} · {shelf.tabLabel}
+                            </span>
+                            <h4 className="emboss-text mt-3 font-display text-2xl font-black text-ink">
+                              {shelf.headline}
+                            </h4>
+                            <p className="emboss-text mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                              {shelf.note}
+                            </p>
+                          </div>
+
+                          <div
+                            className="flex flex-wrap gap-2.5 md:max-w-md md:justify-end"
+                            style={{ transform: 'translateZ(24px)' }}
+                          >
+                            {shelf.items.map((item, sIdx) => (
+                              <motion.span
+                                key={item}
+                                initial={reduced ? false : { opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{
+                                  delay: 0.2 + sIdx * 0.055,
+                                  duration: 0.4,
+                                  ease: [0.16, 1, 0.3, 1],
+                                }}
+                                className="deboss-chip rounded-lg border border-ink/40 bg-sand px-3.5 py-2 font-mono text-xs font-black text-ink"
+                              >
+                                {item}
+                              </motion.span>
+                            ))}
+                          </div>
+                        </div>
+                      </motion.div>
+                    </ParallaxStage>
+                  </motion.div>
+                )
+              }
+
+              return (
+                <motion.button
+                  key={shelf.id}
+                  type="button"
+                  whileHover={reduced ? undefined : { y: -8, scale: 1.03 }}
+                  whileTap={reduced ? undefined : { scale: 0.96 }}
+                  transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+                  aria-label={`Open capability: ${shelf.tabLabel}`}
+                  onMouseEnter={() => {
+                    if (window.matchMedia('(hover: hover)').matches) {
+                      playAccordionSlide(idx, 'toolbox')
+                      setActiveShelf(shelf.id)
+                    }
+                  }}
+                  onClick={() => {
+                    playAccordionSlide(idx, 'toolbox')
+                    setActiveShelf(shelf.id)
+                  }}
+                  style={{ background: bg }}
+                  className="outline-flat flex min-h-[58px] flex-1 items-center justify-between gap-3 overflow-hidden rounded-2xl px-4 py-3 text-white cursor-pointer md:min-w-[74px] md:max-w-[90px] md:flex-col md:justify-between md:px-2 md:py-5"
+                >
+                  <span className="inline-flex shrink-0 items-center justify-center rounded-md border border-white/50 bg-black/25 px-2 py-0.5 font-mono text-[10px] font-black">
+                    0{idx + 1}
+                  </span>
+                  <span className="font-display text-sm font-black tracking-tight md:[writing-mode:vertical-rl] md:rotate-180 md:text-[15px]">
+                    {shelf.tabLabel}
+                  </span>
+                  <span className="font-mono text-[10px] font-bold opacity-85 md:hidden">
+                    {shelf.items.length} tools
+                  </span>
+                </motion.button>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

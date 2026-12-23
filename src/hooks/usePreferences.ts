@@ -47,6 +47,32 @@ export function useIsFinePointer(): boolean {
   return fine
 }
 
+export function useIsLowPowerDevice(): boolean {
+  const [lowPower, setLowPower] = useState(() => {
+    if (typeof window === 'undefined') return false
+    const nav = navigator as Navigator & { deviceMemory?: number }
+    const cores = nav.hardwareConcurrency ?? 8
+    const mem = nav.deviceMemory ?? 8
+    const coarse = window.matchMedia?.('(pointer: coarse)').matches ?? false
+    return coarse || window.innerWidth < 768 || cores <= 4 || mem <= 4
+  })
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const check = () => {
+      const nav = navigator as Navigator & { deviceMemory?: number }
+      const cores = nav.hardwareConcurrency ?? 8
+      const mem = nav.deviceMemory ?? 8
+      const coarse = window.matchMedia?.('(pointer: coarse)').matches ?? false
+      setLowPower(coarse || window.innerWidth < 768 || cores <= 4 || mem <= 4)
+    }
+    window.addEventListener('resize', check, { passive: true })
+    return () => window.removeEventListener('resize', check)
+  }, [])
+
+  return lowPower
+}
+
 function getInitialTheme(): EditorialTheme {
   if (typeof window === 'undefined') return 'paper'
   try {
@@ -70,11 +96,11 @@ function applyTheme(theme: EditorialTheme, chai: boolean) {
     const color =
       theme === 'desk'
         ? chai
-          ? '#1C1612'
-          : '#191714'
+          ? '#140608'
+          : '#0B050F'
         : chai
-          ? '#F2E8D9'
-          : '#F5F1E8'
+          ? '#FFF4EF'
+          : '#F7F3F6'
     meta.setAttribute('content', color)
   }
 }
@@ -103,7 +129,10 @@ export function useEditorialTheme() {
         window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
       const doc = document as Document & {
-        startViewTransition?: (cb: () => void) => { ready: Promise<void> }
+        startViewTransition?: (cb: () => void) => {
+          ready: Promise<void>
+          finished: Promise<void>
+        }
       }
 
       if (!doc.startViewTransition || prefersReduced) {
@@ -111,13 +140,16 @@ export function useEditorialTheme() {
         return
       }
 
-      const x = origin?.clientX ?? window.innerWidth - 52
-      const y = origin?.clientY ?? 36
-      const endRadius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y),
-      )
+      const vw = document.documentElement.clientWidth || window.innerWidth
+      const vh = window.innerHeight
+      const x = Math.max(0, Math.min(vw, origin?.clientX ?? vw - 52))
+      const y = Math.max(0, Math.min(vh, origin?.clientY ?? 36))
+      // Add a tight 24px corner margin so the circle clears the farthest left corner cleanly
+      // without wasting animation time in invisible off-screen space.
+      const endRadius =
+        Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) + 24
 
+      document.documentElement.dataset.vt = 'on'
       const transition = doc.startViewTransition(() => {
         applyTheme(next, chaiMode)
         setTheme(next)
@@ -128,16 +160,23 @@ export function useEditorialTheme() {
           document.documentElement.animate(
             {
               clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${endRadius}px at ${x}px ${y}px)`,
+                `circle(0px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`,
+                `circle(${endRadius.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`,
               ],
             },
             {
               duration: 540,
-              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+              fill: 'forwards',
               pseudoElement: '::view-transition-new(root)',
             },
           )
+        })
+        .catch(() => {})
+
+      transition.finished
+        .finally(() => {
+          delete document.documentElement.dataset.vt
         })
         .catch(() => {})
     },

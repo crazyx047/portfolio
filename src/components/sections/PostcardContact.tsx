@@ -1,12 +1,16 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowUpRight, Check, Copy, Mail, Send, Stamp } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react'
 import { SITE_CONFIG } from '@/data/portfolio'
 import { usePassport } from '@/context/contexts'
-import { playAirplaneTakeoff, playCopyChime, playSocialChime, playStamp, playSuccess } from '@/lib/sound'
+import { playAirplaneTakeoff, playCopyChime, playSocialChime, playSuccess } from '@/lib/sound'
+import {
+  TopographicLines,
+  VenomButton,
+  VenomLink,
+} from '@/components/InteractiveUxEffects'
 
 export function PostcardContact() {
-  const { collectStamp, showToastNote } = usePassport()
-  const [stampAngle, setStampAngle] = useState(3)
+  const { collectStamp } = usePassport()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
@@ -33,11 +37,10 @@ export function PostcardContact() {
 
   const launchMailto = () => {
     playAirplaneTakeoff()
-    const sub = encodeURIComponent(`Postcard from ${name.trim()}`)
+    const sub = encodeURIComponent(`Inquiry from ${name.trim()}`)
     const body = encodeURIComponent(
       `Hi Tuhin,\n\n${message.trim()}\n\n— ${name.trim()} (${email.trim()})`,
     )
-    // Brief lead time so the takeoff sweep plays audibly before opening the mail client
     window.setTimeout(() => {
       window.location.href = `mailto:${SITE_CONFIG.email}?subject=${sub}&body=${body}`
     }, 260)
@@ -46,12 +49,12 @@ export function PostcardContact() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     const nextErrors: typeof errors = {}
-    if (name.trim().length < 2) nextErrors.name = 'Add your name so I know who wrote!'
+    if (name.trim().length < 2) nextErrors.name = 'Add your name so I know who wrote.'
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       nextErrors.email = 'Enter a valid reply-to email address.'
     }
     if (message.trim().length < 10) {
-      nextErrors.message = 'Drop at least a short sentence (10+ characters).'
+      nextErrors.message = 'Write at least a short sentence (10+ characters).'
     }
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
@@ -91,51 +94,52 @@ export function PostcardContact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative w-full px-4 py-20 text-[#F2ECE1] sm:px-6 md:py-28 lg:px-8"
-      style={{ backgroundColor: 'var(--bg-footer)' }}
+      className="relative w-full overflow-x-clip border-t border-white/15 px-4 py-20 text-white sm:px-6 md:py-28 lg:px-8"
+      style={{ backgroundColor: 'color-mix(in srgb, var(--bg-footer) 84%, transparent)' }}
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-10 max-w-2xl">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#E8B44C]">
-            Chapter 04 · Walnut Desk Mailroom
+      <TopographicLines className="opacity-[0.18]" />
+
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <div className="mb-12 max-w-3xl border-b border-white/25 pb-6">
+          <p className="font-mono text-xs font-black uppercase tracking-[0.24em] text-[#FF7A33]">
+            04 / Inquiries &amp; Direct Line
           </p>
           <h2
             id="contact-heading"
-            className="display-section mt-2 font-extrabold text-[#F2ECE1]"
+            className="display-section riso-offset mt-2 text-white"
           >
-            Drop a{' '}
-            <span className="serif-accent font-normal text-[#E06346]">
-              postcard
+            Let’s build something{' '}
+            <span className="serif-accent font-normal text-[#FF2E7E]">
+              sharp.
             </span>
-            .
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#B8B0A2] sm:text-[15px]">
-            Want to talk Android utilities, React/Laravel builds, Google Ads audits, or just compare terrible smart-TV remote experiences? Write in.
+          <p className="mt-3 text-sm font-medium leading-relaxed text-[#C2A9CC] sm:text-[15px]">
+            Open to Android utilities, React/Laravel engineering, performance growth audits, and thoughtful collaborations from Kolkata.
           </p>
         </div>
 
-        {/* Physical Airmail Postcard */}
-        <div className="overflow-hidden rounded-2xl border-2 border-[#F2ECE1] bg-[#F5F1E8] text-[#1E1D1B] shadow-[8px_8px_0_#C84B31]">
-          <div className="airmail-border h-3.5 w-full border-b-[1.5px] border-[#1E1D1B]" />
+        {/* Sleek Studio Inquiry Spread (Infrared Thermal Accent Rule) */}
+        <div className="overflow-hidden rounded-2xl border-2 border-white/85 bg-[#F7F3F6] text-[#140918] shadow-[8px_8px_0_#E11D64]">
+          <div className="airmail-border h-3 w-full" />
 
-          <div className="grid grid-cols-1 divide-y-[1.5px] divide-dashed divide-[#1E1D1B]/45 lg:grid-cols-12 lg:divide-x-[1.5px] lg:divide-y-0">
-            {/* Left Side: Message Form */}
+          <div className="grid grid-cols-1 divide-y divide-[#140918]/25 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            {/* Message Form */}
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="ruled-paper space-y-4 p-6 sm:p-8 lg:col-span-7"
+              className="space-y-4 p-6 sm:p-8 lg:col-span-7"
             >
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#C84B31]">
-                PAR AVION · MESSAGE SIDE
+              <p className="font-mono text-[10px] font-black uppercase tracking-[0.22em] text-[#6B21D9]">
+                DIRECT BRIEF
               </p>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="pc-name"
-                    className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-[#1E1D1B]"
+                    className="mb-1 block font-mono text-[10px] font-black uppercase tracking-wider text-[#140918]"
                   >
-                    From (Name)
+                    Name
                   </label>
                   <input
                     id="pc-name"
@@ -146,10 +150,10 @@ export function PostcardContact() {
                       if (errors.name) setErrors((p) => ({ ...p, name: undefined }))
                     }}
                     placeholder="Your name"
-                    className="min-h-[46px] w-full rounded-xl border-[1.5px] border-[#1E1D1B] bg-[#FFFCF5] px-3.5 text-sm text-[#1E1D1B] placeholder:text-[#555047]/70 focus:outline-none"
+                    className="min-h-[46px] w-full rounded-xl border-2 border-[#140918] bg-white px-3.5 text-sm font-medium text-[#140918] placeholder:text-[#523B59]/70 focus:outline-none"
                   />
                   {errors.name && (
-                    <p className="mt-1 text-xs font-semibold text-[#C84B31]" role="alert">
+                    <p className="mt-1 text-xs font-bold text-[#E11D64]" role="alert">
                       {errors.name}
                     </p>
                   )}
@@ -158,7 +162,7 @@ export function PostcardContact() {
                 <div>
                   <label
                     htmlFor="pc-email"
-                    className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-[#1E1D1B]"
+                    className="mb-1 block font-mono text-[10px] font-black uppercase tracking-wider text-[#140918]"
                   >
                     Reply-to Email
                   </label>
@@ -171,10 +175,10 @@ export function PostcardContact() {
                       if (errors.email) setErrors((p) => ({ ...p, email: undefined }))
                     }}
                     placeholder="you@example.com"
-                    className="min-h-[46px] w-full rounded-xl border-[1.5px] border-[#1E1D1B] bg-[#FFFCF5] px-3.5 text-sm text-[#1E1D1B] placeholder:text-[#555047]/70 focus:outline-none"
+                    className="min-h-[46px] w-full rounded-xl border-2 border-[#140918] bg-white px-3.5 text-sm font-medium text-[#140918] placeholder:text-[#523B59]/70 focus:outline-none"
                   />
                   {errors.email && (
-                    <p className="mt-1 text-xs font-semibold text-[#C84B31]" role="alert">
+                    <p className="mt-1 text-xs font-bold text-[#E11D64]" role="alert">
                       {errors.email}
                     </p>
                   )}
@@ -184,9 +188,9 @@ export function PostcardContact() {
               <div>
                 <label
                   htmlFor="pc-message"
-                  className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-[#1E1D1B]"
+                  className="mb-1 block font-mono text-[10px] font-black uppercase tracking-wider text-[#140918]"
                 >
-                  Your Note
+                  Message
                 </label>
                 <textarea
                   id="pc-message"
@@ -196,112 +200,84 @@ export function PostcardContact() {
                     setMessage(e.target.value)
                     if (errors.message) setErrors((p) => ({ ...p, message: undefined }))
                   }}
-                  placeholder="Write something brief—project idea, role, or feedback on SleepPin…"
-                  className="w-full resize-none rounded-xl border-[1.5px] border-[#1E1D1B] bg-[#FFFCF5] px-3.5 py-3 text-sm leading-relaxed text-[#1E1D1B] placeholder:text-[#555047]/70 focus:outline-none"
+                  placeholder="Tell me about your build, role, or idea…"
+                  className="w-full resize-none rounded-xl border-2 border-[#140918] bg-white px-3.5 py-3 text-sm font-medium leading-relaxed text-[#140918] placeholder:text-[#523B59]/70 focus:outline-none"
                 />
                 {errors.message && (
-                  <p className="mt-1 text-xs font-semibold text-[#C84B31]" role="alert">
+                  <p className="mt-1 text-xs font-bold text-[#E11D64]" role="alert">
                     {errors.message}
                   </p>
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <span className="font-mono text-[10px] text-[#555047]">
+              <div className="flex flex-wrap items-center justify-between gap-6 pt-2">
+                <span className="font-mono text-[10px] font-semibold text-[#523B59]">
                   {SITE_CONFIG.formEndpoint
                     ? 'Sends directly via configured endpoint.'
-                    : 'Static-friendly: opens a pre-filled draft in your email app.'}
+                    : 'Opens a pre-filled draft in your email app.'}
                 </span>
 
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-[1.5px] border-[#1E1D1B] bg-[#C84B31] px-6 text-sm font-bold text-[#FFFCF5] shadow-[4px_4px_0_#1E1D1B] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 cursor-pointer disabled:opacity-60"
+                  className="ink-btn inline-flex min-h-[50px] items-center gap-2 rounded-xl border-2 border-[#140918] bg-[#E11D64] px-6 text-sm font-black text-white shadow-[4px_4px_0_#140918] cursor-pointer disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" />
-                  {status === 'sending'
-                    ? 'Posting…'
-                    : SITE_CONFIG.formEndpoint
-                      ? 'Post Message'
-                      : 'Stamp & Draft Email'}
+                  {status === 'sending' ? 'Sending…' : 'Send Note'}
                 </button>
               </div>
 
               {(status === 'sent' || status === 'mailto') && (
                 <p
                   role="status"
-                  className="rounded-xl border-[1.5px] border-[#1E1D1B] bg-[#2B5B4C] px-3.5 py-2.5 text-xs font-semibold text-[#FFFCF5]"
+                  className="rounded-xl border-2 border-[#140918] bg-[#6B21D9] px-3.5 py-2.5 text-xs font-bold text-white"
                 >
                   {status === 'sent'
-                    ? 'Postcard delivered! Thanks for writing—and ST-05 is stamped.'
-                    : 'Mail client launched with your draft ready! ST-05 is stamped on your pass.'}
+                    ? 'Message delivered! Thanks for writing.'
+                    : 'Email client launched with your draft ready!'}
                 </p>
               )}
             </form>
 
-            {/* Right Side: Stamp + Address + One-Click Copy */}
+            {/* Right: Direct Email + Synced Venom Buttons */}
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
               <div>
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#555047]">
-                      TO:
-                    </p>
-                    <p className="mt-1 font-display text-2xl font-extrabold text-[#1E1D1B]">
-                      {SITE_CONFIG.name}
-                    </p>
-                    <p className="text-sm text-[#555047]">{SITE_CONFIG.location}</p>
-                    <p className="mt-0.5 font-mono text-[11px] text-[#555047]">
-                      {SITE_CONFIG.coordinates}
-                    </p>
-                  </div>
+                <p className="font-mono text-[10px] font-black uppercase tracking-[0.22em] text-[#523B59]">
+                  LOCATION &amp; INBOX
+                </p>
+                <p className="mt-1 font-display text-3xl font-black text-[#140918]">
+                  {SITE_CONFIG.name}
+                </p>
+                <p className="text-sm font-medium text-[#523B59]">{SITE_CONFIG.location}</p>
 
-                  {/* Clickable Postage Stamp Easter Egg */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playStamp()
-                      setStampAngle((a) => (a === 3 ? -8 : 3))
-                      showToastNote(
-                        'EXPRESS POST STAMPED',
-                        'Delivery ETA: noticeably faster than a stock smart-TV launcher.',
-                      )
-                    }}
-                    title="Stamp for express air mail"
-                    style={{ transform: `rotate(${stampAngle}deg)` }}
-                    className="flex h-24 w-20 shrink-0 flex-col items-center justify-center rounded-md border-2 border-dashed border-[#C84B31] bg-[#EAE3D2] p-2 text-center shadow-[3px_3px_0_#1E1D1B] transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
-                  >
-                    <Stamp className="h-6 w-6 text-[#C84B31]" />
-                    <span className="mt-1 font-mono text-[9px] font-bold text-[#1E1D1B]">
-                      KOLKATA
-                    </span>
-                    <span className="font-mono text-[8px] text-[#C84B31]">
-                      AIR MAIL
-                    </span>
-                  </button>
-                </div>
-
-                {/* One-click Copy Email Ticket */}
-                <div className="mt-8 rounded-xl border-[1.5px] border-[#1E1D1B] bg-[#FFFCF5] p-4 shadow-[4px_4px_0_#1E1D1B]">
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#2B5B4C]">
-                    Direct Inbox
+                <div className="mt-7 rounded-xl border-2 border-[#140918] bg-white p-4 shadow-[4px_4px_0_#140918]">
+                  <p className="font-mono text-[10px] font-black uppercase tracking-wider text-[#E11D64]">
+                    Direct Email
                   </p>
-                  <p className="mt-1 break-all font-mono text-sm font-bold text-[#1E1D1B]">
+                  <p className="mt-1 break-all font-mono text-sm font-black text-[#140918]">
                     {SITE_CONFIG.email}
                   </p>
 
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <button
+                  <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-6">
+                    <VenomButton
                       type="button"
+                      size="sm"
+                      tone="ochre"
+                      blobColor="#FF5E1A"
+                      cursorLogo="copy"
                       onClick={handleCopyEmail}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border-[1.5px] border-[#1E1D1B] bg-[#D99B26] px-4 text-xs font-bold text-[#1E1D1B] shadow-[3px_3px_0_#1E1D1B] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 cursor-pointer"
+                      className="border-[#140918] bg-[#FF5E1A] text-white shadow-[3px_3px_0_#140918]"
                     >
                       {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                      {copied ? 'Copied!' : 'Copy Email'}
-                    </button>
+                      {copied ? 'Copied!' : 'Copy'}
+                    </VenomButton>
 
-                    <a
+                    <VenomLink
                       href={`mailto:${SITE_CONFIG.email}`}
+                      size="sm"
+                      tone="tram"
+                      blobColor="#6B21D9"
+                      cursorLogo="mail"
                       onClick={(e) => {
                         e.preventDefault()
                         playAirplaneTakeoff()
@@ -310,55 +286,71 @@ export function PostcardContact() {
                           window.location.href = `mailto:${SITE_CONFIG.email}`
                         }, 260)
                       }}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border-[1.5px] border-[#1E1D1B] bg-[#EAE3D2] px-4 text-xs font-bold text-[#1E1D1B] shadow-[3px_3px_0_#1E1D1B] transition-transform hover:-translate-y-0.5"
+                      className="border-[#140918] bg-[#6B21D9] text-white shadow-[3px_3px_0_#140918]"
                     >
                       <Mail className="h-3.5 w-3.5" />
-                      Open Mail
-                    </a>
+                      Mail App
+                    </VenomLink>
                   </div>
                 </div>
               </div>
 
-              {/* Conditional Social Links (blank hides cleanly) */}
-              <div className="mt-8 flex flex-wrap gap-2 border-t-[1.5px] border-dashed border-[#1E1D1B]/35 pt-4">
-                {SITE_CONFIG.socials.github && (
-                  <a
-                    href={SITE_CONFIG.socials.github}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    onClick={() => playSocialChime(0)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border-[1.5px] border-[#1E1D1B] bg-[#1E1D1B] px-3.5 font-mono text-xs font-bold text-[#F5F1E8]"
-                  >
-                    GitHub (@crazyx047)
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
-                {SITE_CONFIG.socials.linkedin && (
-                  <a
-                    href={SITE_CONFIG.socials.linkedin}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    onClick={() => playSocialChime(1)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border-[1.5px] border-[#1E1D1B] bg-[#FFFCF5] px-3.5 font-mono text-xs font-bold text-[#1E1D1B]"
-                  >
-                    LinkedIn
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
-                {SITE_CONFIG.socials.x && (
-                  <a
-                    href={SITE_CONFIG.socials.x}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    onClick={() => playSocialChime(2)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border-[1.5px] border-[#1E1D1B] bg-[#FFFCF5] px-3.5 font-mono text-xs font-bold text-[#1E1D1B]"
-                  >
-                    X
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
+              <div className="mt-6 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#523B59]">
+                Reach near any social button below to trigger the 3D venom grip →
               </div>
             </div>
+          </div>
+
+          {/* Full-Width Widely Spaced Venom Social Links Bar (150px–250px+ breathing room!) */}
+          <div className="flex flex-wrap items-center justify-around gap-x-16 gap-y-10 border-t border-[#140918]/25 bg-white/75 px-8 py-12 sm:px-14">
+            {SITE_CONFIG.socials.github && (
+              <VenomLink
+                href={SITE_CONFIG.socials.github}
+                target="_blank"
+                rel="noreferrer noopener"
+                size="md"
+                tone="ink"
+                blobColor="#140918"
+                cursorLogo="github"
+                onClick={() => playSocialChime(0)}
+                className="border-[#140918] font-mono shadow-[4px_4px_0_#E11D64]"
+              >
+                GitHub (@crazyx047)
+                <ArrowUpRight className="h-4 w-4" />
+              </VenomLink>
+            )}
+            {SITE_CONFIG.socials.linkedin && (
+              <VenomLink
+                href={SITE_CONFIG.socials.linkedin}
+                target="_blank"
+                rel="noreferrer noopener"
+                size="md"
+                tone="tram"
+                blobColor="#6B21D9"
+                cursorLogo="linkedin"
+                onClick={() => playSocialChime(1)}
+                className="border-[#140918] bg-[#6B21D9] font-mono text-white shadow-[4px_4px_0_#140918]"
+              >
+                LinkedIn
+                <ArrowUpRight className="h-4 w-4" />
+              </VenomLink>
+            )}
+            {SITE_CONFIG.socials.x && (
+              <VenomLink
+                href={SITE_CONFIG.socials.x}
+                target="_blank"
+                rel="noreferrer noopener"
+                size="md"
+                tone="rose"
+                blobColor="#E11D64"
+                cursorLogo="x"
+                onClick={() => playSocialChime(2)}
+                className="border-[#140918] bg-[#E11D64] font-mono text-white shadow-[4px_4px_0_#140918]"
+              >
+                X / Twitter
+                <ArrowUpRight className="h-4 w-4" />
+              </VenomLink>
+            )}
           </div>
         </div>
       </div>

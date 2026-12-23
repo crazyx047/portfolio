@@ -1,6 +1,6 @@
 import confetti from 'canvas-confetti'
 
-const PAPER_PALETTE = ['#C84B31', '#2B5B4C', '#D99B26', '#F5F1E8', '#1E1D1B']
+const PAPER_PALETTE = ['#E11D64', '#6B21D9', '#FF5E1A', '#FF2E88', '#140918']
 
 export function firePaperConfetti(intensity: 'game' | 'passport' = 'game'): void {
   if (typeof window === 'undefined') return

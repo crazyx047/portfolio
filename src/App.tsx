@@ -7,7 +7,6 @@ import { usePassport } from '@/context/contexts'
 import {
   playEasterEggFanfare,
   playModalOpen,
-  playScrollTick,
   playSectionChime,
 } from '@/lib/sound'
 import { firePaperConfetti } from '@/lib/confetti'
@@ -23,6 +22,12 @@ import { StoryMetroRoute } from '@/components/sections/StoryMetroRoute'
 import { ArcadeSection, type ArcadeGameId } from '@/components/sections/ArcadeSection'
 import { PostcardContact } from '@/components/sections/PostcardContact'
 import { WalnutFooter } from '@/components/sections/WalnutFooter'
+import {
+  AsciiBackdrop,
+  GlobalTopography,
+  SharedGooFilter,
+  type AsciiIntensity,
+} from '@/components/InteractiveUxEffects'
 
 const LazyCaseStudyModal = lazy(() =>
   import('@/components/CaseStudyShutterModal').then((m) => ({
@@ -81,6 +86,8 @@ function PortfolioShell({
   toggleChaiMode,
   soundEnabled,
   toggleSound,
+  asciiIntensity,
+  cycleAscii,
   passOpen,
   setPassOpen,
   directorsOpen,
@@ -92,6 +99,8 @@ function PortfolioShell({
   toggleChaiMode: () => void
   soundEnabled: boolean
   toggleSound: () => void
+  asciiIntensity: AsciiIntensity
+  cycleAscii: () => void
   passOpen: boolean
   setPassOpen: (open: boolean) => void
   directorsOpen: boolean
@@ -116,25 +125,6 @@ function PortfolioShell({
       playSectionChime(idx)
     }
   }, [activeSection, soundEnabled])
-
-  // Ultra-subtle brass detent wheel tick on deliberate scroll strides (only if sound is ON)
-  useEffect(() => {
-    if (!soundEnabled) return
-    let lastBucket = Math.floor(window.scrollY / 260)
-    let lastY = window.scrollY
-    const onScroll = () => {
-      const y = window.scrollY
-      const delta = Math.abs(y - lastY)
-      lastY = y
-      const bucket = Math.floor(y / 260)
-      if (bucket !== lastBucket && delta > 8) {
-        lastBucket = bucket
-        playScrollTick(Math.min(delta / 80, 1))
-      }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [soundEnabled])
 
   const navigateTo = useCallback((id: SectionId) => {
     if (id === 'hero') {
@@ -173,7 +163,7 @@ function PortfolioShell({
   useEffect(() => {
     console.info(
       '%cTK · FIELD NOTES VOL. I',
-      'background:#C84B31;color:#FFFCF5;padding:4px 10px;border-radius:4px;font-weight:700;font-family:monospace;',
+      'background:#1F4FE0;color:#FCFEFA;padding:4px 10px;border-radius:4px;font-weight:700;font-family:monospace;',
     )
     console.info(
       '%cTry the Konami code (↑↑↓↓←→←→BA), triple-click the Kolkata stamp, or search "order 66" in Ctrl+K.',
@@ -227,12 +217,21 @@ function PortfolioShell({
 
   return (
     <div className="relative min-h-[100dvh] w-full bg-paper text-ink">
+      {/* Shared SVG goo filter for Venom buttons */}
+      <SharedGooFilter />
+
+      {/* Site-wide animated ASCII backdrop (tunes subtly per chapter & scroll) */}
+      <AsciiBackdrop intensity={asciiIntensity} theme={theme} />
+
+      {/* Seamless prominent global topographic elevation map across entire site */}
+      <GlobalTopography />
+
       {/* Static inline SVG paper grain overlay (zero runtime GPU cost) */}
       <div aria-hidden="true" className="paper-grain" />
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-lg focus:border-2 focus:border-ink focus:bg-ochre focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-[#1E1D1B]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-lg focus:border-2 focus:border-ink focus:bg-ochre focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-[#141A24]"
       >
         Skip to content
       </a>
@@ -247,13 +246,14 @@ function PortfolioShell({
         onNavigate={navigateTo}
       />
 
-      <main id="main-content" className="overflow-x-clip">
+      <main id="main-content" className="relative z-10 overflow-x-clip">
         <HeroDesk onNavigate={navigateTo} />
 
         <VelocityRibbon
-          phrases={['BUILD', 'DEBUG', 'MEASURE', 'REPEAT']}
+          phrases={['BUILD', 'MEASURE', 'DESIGN', 'SHIP']}
           tone="vermilion"
-          tiltDeg={-1.1}
+          reverse
+          tiltDeg={-1.0}
         />
 
         <WorkFolioGallery
@@ -262,18 +262,18 @@ function PortfolioShell({
         />
 
         <VelocityRibbon
-          phrases={['MAKAUT', 'ATIVITAA', 'DIGITECH', 'TELEPERFORMANCE']}
+          phrases={['REACT', 'LARAVEL', 'ANDROID', 'GOOGLE ADS']}
           tone="tram"
-          reverse
-          tiltDeg={1.0}
+          tiltDeg={0.9}
         />
 
         <StoryMetroRoute />
 
         <VelocityRibbon
-          phrases={['SLEEPPIN SIM', 'CATCH THE GOOD', 'ADB TV LAB', '5 STAMPS']}
+          phrases={['SLEEPPIN', 'RISO SORT', 'ADB LAB', 'INTERACTIVE']}
           tone="ochre"
-          tiltDeg={-0.9}
+          reverse
+          tiltDeg={-0.8}
         />
 
         <ArcadeSection
@@ -285,7 +285,11 @@ function PortfolioShell({
         <PostcardContact />
       </main>
 
-      <WalnutFooter onBackToTop={() => navigateTo('hero')} />
+      <WalnutFooter
+        onBackToTop={() => navigateTo('hero')}
+        asciiIntensity={asciiIntensity}
+        onCycleAscii={cycleAscii}
+      />
 
       {/* Lazy Modals */}
       {selectedProject && (
@@ -338,6 +342,11 @@ export default function App() {
   const { soundEnabled, toggleSound } = useSoundPreference()
   const [passOpen, setPassOpen] = useState(false)
   const [directorsOpen, setDirectorsOpen] = useState(false)
+  const [asciiIntensity, setAsciiIntensity] = useState<AsciiIntensity>('on')
+
+  const cycleAscii = useCallback(() => {
+    setAsciiIntensity((prev) => (prev === 'on' ? 'off' : 'on'))
+  }, [])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -355,6 +364,8 @@ export default function App() {
               toggleChaiMode={toggleChaiMode}
               soundEnabled={soundEnabled}
               toggleSound={toggleSound}
+              asciiIntensity={asciiIntensity}
+              cycleAscii={cycleAscii}
               passOpen={passOpen}
               setPassOpen={setPassOpen}
               directorsOpen={directorsOpen}

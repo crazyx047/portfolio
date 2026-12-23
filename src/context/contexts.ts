@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react'
+import { createContext, useContext, type Dispatch, type SetStateAction } from 'react'
 import type { StampId } from '@/data/portfolio'
 
 export interface PassportContextValue {
@@ -22,14 +22,46 @@ export function usePassport(): PassportContextValue {
 
 export type CursorMode = 'default' | 'DRAG' | 'PLAY' | 'READ' | 'FLIP' | 'CLICK'
 
+export type CursorBrand =
+  | 'none'
+  | 'github'
+  | 'linkedin'
+  | 'x'
+  | 'mail'
+  | 'copy'
+  | 'send'
+  | 'work'
+  | 'play'
+  | 'top'
+  | 'pass'
+  | 'ascii'
+
+export interface CursorThemeState {
+  color: string
+  ink: string
+  brand: CursorBrand
+  ownerId: string | null
+}
+
 export interface CursorContextValue {
   mode: CursorMode
   setMode: (mode: CursorMode) => void
+  venom: CursorThemeState
+  setVenom: Dispatch<SetStateAction<CursorThemeState>>
+}
+
+export const DEFAULT_VENOM_STATE: CursorThemeState = {
+  color: '',
+  ink: '#FCFEFA',
+  brand: 'none',
+  ownerId: null,
 }
 
 export const CursorContext = createContext<CursorContextValue>({
   mode: 'default',
   setMode: () => {},
+  venom: DEFAULT_VENOM_STATE,
+  setVenom: () => {},
 })
 
 export function useCursorLabel() {
@@ -41,4 +73,8 @@ export function useCursorLabel() {
     }),
     setCursorMode: setMode,
   }
+}
+
+export function useCursorVenom() {
+  return useContext(CursorContext)
 }

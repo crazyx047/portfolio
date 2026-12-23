@@ -152,7 +152,7 @@ export function IndexCatalogModal({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#1E1D1B]/55 backdrop-blur-[2px]" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0E141F]/60 backdrop-blur-[2px]" />
         <Dialog.Content
           data-lenis-prevent
           className="shutter-dialog ink-card-lg fixed left-1/2 top-1/2 z-50 w-[min(94vw,38rem)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl focus:outline-none"

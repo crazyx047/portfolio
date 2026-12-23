@@ -16,36 +16,36 @@ interface FolioVisualProps {
 }
 
 /**
- * Printed-poster & analog blueprint artwork tailored to each portfolio folio.
- * Crisp at every DPR, zero external image 404s, warm paper/vermilion/tram/ochre palette.
+ * Unified Infrared Thermal Editorial Visuals — matches Tuhin's IR portrait
+ * palette (Film Bone, Crimson #E11D64, Ultraviolet #6B21D9, Ember #FF5E1A, Obsidian #140918).
  */
 export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
-  const heightCls = compact ? 'min-h-[205px]' : 'min-h-[210px] sm:min-h-[225px]'
+  const heightCls = compact ? 'min-h-[205px]' : 'min-h-[215px] sm:min-h-[235px]'
 
   if (visual === 'sleeppin') {
     return (
       <div
         aria-hidden="true"
-        className={`blueprint-grid relative flex w-full items-center justify-center overflow-hidden rounded-xl border-[1.5px] border-ink bg-[#EAE3D2] p-5 text-[#1E1D1B] ${heightCls}`}
+        className={`riso-dots relative flex w-full items-center justify-center overflow-hidden rounded-xl border-2 border-ink bg-[#F7E8F0] p-5 text-[#140918] ${heightCls}`}
       >
-        <div className="relative w-full max-w-[260px] rounded-2xl border-[1.5px] border-[#1E1D1B] bg-[#FFFCF5] p-4 shadow-[5px_5px_0_#1E1D1B]">
-          <div className="flex items-center justify-between border-b border-dashed border-[#1E1D1B]/40 pb-2 font-mono text-[9px] font-bold text-[#C84B31]">
+        <div className="relative w-full max-w-[264px] rounded-2xl border-2 border-[#140918] bg-white p-4 shadow-[6px_6px_0_#E11D64]">
+          <div className="flex items-center justify-between border-b border-dashed border-[#140918]/30 pb-2 font-mono text-[9px] font-black text-[#E11D64]">
             <span className="inline-flex items-center gap-1">
               <Plane className="h-3 w-3" />
               FLIGHT MODE FALLBACK
             </span>
-            <WifiOff className="h-3 w-3 text-[#555047]" />
+            <WifiOff className="h-3 w-3 text-[#523B59]" />
           </div>
 
-          <div className="mt-3 rounded-xl border-[1.5px] border-[#1E1D1B] bg-[#F5F1E8] p-3">
-            <p className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#2B5B4C]">
+          <div className="mt-3 rounded-xl border-2 border-[#140918] bg-[#F7F3F6] p-3">
+            <p className="font-mono text-[9px] font-black uppercase tracking-wider text-[#6B21D9]">
               Next Stop Alarm
             </p>
-            <p className="mt-0.5 font-display text-xl font-extrabold tracking-tight text-[#1E1D1B]">
+            <p className="mt-0.5 font-display text-2xl font-black tracking-tight text-[#140918]">
               Howrah Jn.
             </p>
-            <p className="mt-1 inline-flex items-center gap-1.5 text-[10px] font-medium text-[#555047]">
-              <Headphones className="h-3 w-3 text-[#C84B31]" />
+            <p className="mt-1 inline-flex items-center gap-1.5 text-[10px] font-bold text-[#523B59]">
+              <Headphones className="h-3 w-3 text-[#FF5E1A]" />
               Earbud-only · speaker fallback
             </p>
           </div>
@@ -54,9 +54,9 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
             {['Bag & charger', 'Wallet & ID'].map((item) => (
               <div
                 key={item}
-                className="flex items-center gap-1 rounded-md border border-[#1E1D1B] bg-[#D99B26]/25 px-2 py-1 font-bold text-[#1E1D1B]"
+                className="flex items-center gap-1 rounded-md border border-[#140918] bg-[#6B21D9]/12 px-2 py-1 font-black text-[#140918]"
               >
-                <CheckSquare className="h-2.5 w-2.5 shrink-0" />
+                <CheckSquare className="h-2.5 w-2.5 shrink-0 text-[#6B21D9]" />
                 <span className="truncate">{item}</span>
               </div>
             ))}
@@ -70,28 +70,28 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
     return (
       <div
         aria-hidden="true"
-        className={`relative flex w-full flex-col justify-between overflow-hidden rounded-xl border-[1.5px] border-ink bg-[#1E1D1B] p-5 text-[#F5F1E8] ${heightCls}`}
+        className={`crt-screen relative flex w-full flex-col justify-between overflow-hidden rounded-xl border-2 border-ink bg-[#0B050F] p-5 text-white ${heightCls}`}
       >
-        <div className="flex items-center justify-between font-mono text-[10px] text-[#E8B44C]">
+        <div className="relative z-10 flex items-center justify-between font-mono text-[10px] font-bold text-[#FF7A33]">
           <span className="inline-flex items-center gap-1.5">
             <Terminal className="h-3.5 w-3.5" />
             git-bash · adb-suite.sh
           </span>
-          <span className="rounded border border-[#63AA92] px-1.5 py-0.5 text-[9px] text-[#63AA92]">
-            CONNECTED
+          <span className="rounded border border-[#FF2E7E] px-1.5 py-0.5 text-[9px] text-[#FF2E7E]">
+            CRT · IR
           </span>
         </div>
 
-        <div className="my-4 space-y-1.5 rounded-lg border border-[#F5F1E8]/20 bg-[#12100E] p-3.5 font-mono text-[11px] leading-relaxed">
-          <p className="text-[#B8B0A2]">$ adb shell cmd package set-home-activity</p>
-          <p className="font-bold text-[#63AA92]">  com.gathin.tvhome/.Home</p>
-          <p className="text-[#E06346]">→ remote keys remapped ✓</p>
-          <p className="text-[#E8B44C]">→ laggy cache flushed · ready</p>
+        <div className="relative z-10 my-4 space-y-1.5 rounded-lg border border-white/20 bg-black/55 p-3.5 font-mono text-[11px] leading-relaxed">
+          <p className="text-[#C2A9CC]">$ adb shell cmd package set-home-activity</p>
+          <p className="font-black text-[#FF2E7E]">  com.gathin.tvhome/.Home</p>
+          <p className="text-[#9B5CFF]">→ remote keys remapped ✓</p>
+          <p className="text-[#FF7A33]">→ laggy cache flushed · ready</p>
         </div>
 
-        <div className="flex items-center justify-between border-t border-dashed border-[#F5F1E8]/25 pt-2.5 font-mono text-[10px] text-[#B8B0A2]">
-          <span className="inline-flex items-center gap-1.5 text-[#F5F1E8]">
-            <Tv className="h-3.5 w-3.5 text-[#E8B44C]" />
+        <div className="relative z-10 flex items-center justify-between border-t border-dashed border-white/25 pt-2.5 font-mono text-[10px] text-[#C2A9CC]">
+          <span className="inline-flex items-center gap-1.5 font-bold text-white">
+            <Tv className="h-3.5 w-3.5 text-[#FF7A33]" />
             Clean Custom Home
           </span>
           <span>Zero Bloatware</span>
@@ -104,11 +104,11 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
     return (
       <div
         aria-hidden="true"
-        className={`relative flex w-full flex-col justify-between overflow-hidden rounded-xl border-[1.5px] border-ink bg-[#D99B26]/22 p-5 text-[#1E1D1B] ${heightCls}`}
+        className={`riso-dots relative flex w-full flex-col justify-between overflow-hidden rounded-xl border-2 border-ink bg-[#FFF0E8] p-5 text-[#140918] ${heightCls}`}
       >
-        <div className="flex items-center justify-between font-mono text-[10px] font-bold">
-          <span>STORYBOARD · 9:16</span>
-          <span className="rounded border border-[#1E1D1B] bg-[#FFFCF5] px-2 py-0.5 text-[9px]">
+        <div className="flex items-center justify-between font-mono text-[10px] font-black">
+          <span className="text-[#FF5E1A]">STORYBOARD · 9:16</span>
+          <span className="rounded border border-[#140918] bg-white px-2 py-0.5 text-[9px]">
             PROTOTYPE
           </span>
         </div>
@@ -121,21 +121,21 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
           ].map((panel) => (
             <div
               key={panel.num}
-              className="flex flex-col justify-between rounded-lg border-[1.5px] border-[#1E1D1B] bg-[#FFFCF5] p-2.5 shadow-[3px_3px_0_#1E1D1B]"
+              className="flex flex-col justify-between rounded-lg border-2 border-[#140918] bg-white p-2.5 shadow-[4px_4px_0_#FF5E1A]"
             >
-              <span className="font-mono text-[9px] font-bold text-[#C84B31]">{panel.num}</span>
-              <p className="mt-2 font-display text-sm font-extrabold">{panel.title}</p>
-              <p className="font-mono text-[9px] text-[#555047]">{panel.sub}</p>
+              <span className="font-mono text-[9px] font-black text-[#E11D64]">{panel.num}</span>
+              <p className="mt-2 font-display text-sm font-black">{panel.title}</p>
+              <p className="font-mono text-[9px] font-bold text-[#523B59]">{panel.sub}</p>
             </div>
           ))}
         </div>
 
-        <div className="flex items-center justify-between rounded-lg border-[1.5px] border-[#1E1D1B] bg-[#1E1D1B] px-3 py-2 font-mono text-[10px] text-[#F5F1E8]">
+        <div className="flex items-center justify-between rounded-lg border-2 border-[#140918] bg-[#140918] px-3 py-2 font-mono text-[10px] font-bold text-white">
           <span className="inline-flex items-center gap-1.5">
-            <Play className="h-3 w-3 text-[#D99B26]" />
+            <Play className="h-3 w-3 text-[#FF7A33]" />
             MoneyPrinterTurbo concepts
           </span>
-          <span className="text-[#D99B26]">Daily-life AI</span>
+          <span className="text-[#FF7A33]">Daily-life AI</span>
         </div>
       </div>
     )
@@ -144,36 +144,36 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
   return (
     <div
       aria-hidden="true"
-      className={`ruled-paper relative flex w-full flex-col justify-between overflow-hidden rounded-xl border-[1.5px] border-ink bg-[#E4EBE5] p-5 text-[#1E1D1B] ${heightCls}`}
+      className={`riso-dots relative flex w-full flex-col justify-between overflow-hidden rounded-xl border-2 border-ink bg-[#F1E8FA] p-5 text-[#140918] ${heightCls}`}
     >
-      <div className="flex items-center justify-between font-mono text-[10px] font-bold text-[#2B5B4C]">
+      <div className="flex items-center justify-between font-mono text-[10px] font-black text-[#6B21D9]">
         <span className="inline-flex items-center gap-1.5">
           <Database className="h-3.5 w-3.5" />
-          MYSQL · LAB FOLIO
+          MYSQL · LAB ARCHIVE
         </span>
-        <span className="rounded border border-[#1E1D1B] bg-[#FFFCF5] px-2 py-0.5 text-[9px] text-[#1E1D1B]">
+        <span className="rounded border border-[#140918] bg-white px-2 py-0.5 text-[9px] text-[#140918]">
           2023–2027
         </span>
       </div>
 
       <div className="my-4 grid grid-cols-2 gap-3">
-        <div className="rounded-lg border-[1.5px] border-[#1E1D1B] bg-[#FFFCF5] p-3 shadow-[3px_3px_0_#1E1D1B]">
-          <p className="font-mono text-[10px] font-bold text-[#C84B31]">PHP / Laravel</p>
-          <p className="mt-1 text-[11px] leading-snug text-[#555047]">
+        <div className="rounded-lg border-2 border-[#140918] bg-white p-3 shadow-[4px_4px_0_#6B21D9]">
+          <p className="font-mono text-[10px] font-black text-[#E11D64]">PHP / Laravel</p>
+          <p className="mt-1 text-[11px] font-medium leading-snug text-[#523B59]">
             Validated routes, clean MVC templates &amp; CRUD flows.
           </p>
         </div>
-        <div className="rounded-lg border-[1.5px] border-[#1E1D1B] bg-[#FFFCF5] p-3 shadow-[3px_3px_0_#1E1D1B]">
-          <p className="font-mono text-[10px] font-bold text-[#2B5B4C]">MySQL + Java</p>
-          <p className="mt-1 text-[11px] leading-snug text-[#555047]">
+        <div className="rounded-lg border-2 border-[#140918] bg-white p-3 shadow-[4px_4px_0_#9D174D]">
+          <p className="font-mono text-[10px] font-black text-[#6B21D9]">MySQL + Java</p>
+          <p className="mt-1 text-[11px] font-medium leading-snug text-[#523B59]">
             Normalised schemas &amp; encapsulated OOP fundamentals.
           </p>
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-dashed border-[#1E1D1B]/35 pt-2 font-mono text-[10px] font-bold text-[#1E1D1B]">
+      <div className="flex items-center justify-between border-t border-dashed border-[#140918]/30 pt-2 font-mono text-[10px] font-black text-[#140918]">
         <span>SVIMS · MAKAUT</span>
-        <span className="text-[#2B5B4C]">BCA · Ongoing</span>
+        <span className="text-[#9D174D]">BCA · Ongoing</span>
       </div>
     </div>
   )

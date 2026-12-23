@@ -12,8 +12,61 @@ import {
   useTransform,
   useVelocity,
 } from 'motion/react'
+import {
+  ArrowUp,
+  Copy,
+  Gamepad2,
+  Layers,
+  Mail,
+  Send,
+  Stamp,
+  Terminal,
+} from 'lucide-react'
 import { useIsFinePointer, useReducedMotionPref } from '@/hooks/usePreferences'
-import { CursorContext, type CursorMode } from '@/context/contexts'
+import {
+  CursorContext,
+  DEFAULT_VENOM_STATE,
+  type CursorBrand,
+  type CursorMode,
+  type CursorThemeState,
+} from '@/context/contexts'
+
+function CursorLogoGlyph({ brand, color }: { brand: CursorBrand; color: string }) {
+  if (brand === 'github') {
+    return (
+      <svg viewBox="0 0 24 24" fill={color} className="h-4 w-4">
+        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+      </svg>
+    )
+  }
+  if (brand === 'linkedin') {
+    return (
+      <span
+        style={{ color }}
+        className="font-display text-[13px] font-black leading-none tracking-tighter"
+      >
+        in
+      </span>
+    )
+  }
+  if (brand === 'x') {
+    return (
+      <svg viewBox="0 0 24 24" fill={color} className="h-3.5 w-3.5">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      </svg>
+    )
+  }
+  const iconProps = { className: 'h-4 w-4', style: { color } }
+  if (brand === 'mail') return <Mail {...iconProps} />
+  if (brand === 'copy') return <Copy {...iconProps} />
+  if (brand === 'send') return <Send {...iconProps} />
+  if (brand === 'work') return <Layers {...iconProps} />
+  if (brand === 'play') return <Gamepad2 {...iconProps} />
+  if (brand === 'top') return <ArrowUp {...iconProps} />
+  if (brand === 'pass') return <Stamp {...iconProps} />
+  if (brand === 'ascii') return <Terminal {...iconProps} />
+  return null
+}
 
 /* ---------------- Single-rAF Lenis Smooth Scroll ---------------- */
 export function SmoothScroll({ children }: { children: ReactNode }) {
@@ -42,17 +95,16 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   )
 }
 
-/* ---------------- Desktop-Only Context Cursor ---------------- */
+/* ---------------- Desktop-Only Context Cursor (Venom Color + Logo Morph) ---------------- */
 export function CursorProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<CursorMode>('default')
+  const [venom, setVenom] = useState<CursorThemeState>(DEFAULT_VENOM_STATE)
   const fine = useIsFinePointer()
   const reduced = useReducedMotionPref()
   const enabled = fine && !reduced
 
-  const x = useMotionValue(-100)
-  const y = useMotionValue(-100)
-  const sx = useSpring(x, { stiffness: 520, damping: 36, mass: 0.45 })
-  const sy = useSpring(y, { stiffness: 520, damping: 36, mass: 0.45 })
+  // Direct DOM positioning so the cursor ALWAYS locks dead-center on Venom tendon tips (zero spring lag!)
+  const dotRef = useRef<HTMLDivElement | null>(null)
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -62,11 +114,15 @@ export function CursorProvider({ children }: { children: ReactNode }) {
     }
     document.body.classList.add('has-custom-cursor')
     const onMove = (e: PointerEvent) => {
-      x.set(e.clientX)
-      y.set(e.clientY)
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`
+      }
       if (!visible) setVisible(true)
     }
-    const onLeave = () => setVisible(false)
+    const onLeave = () => {
+      setVisible(false)
+      setVenom(DEFAULT_VENOM_STATE)
+    }
     window.addEventListener('pointermove', onMove, { passive: true })
     document.addEventListener('pointerleave', onLeave)
     return () => {
@@ -74,46 +130,63 @@ export function CursorProvider({ children }: { children: ReactNode }) {
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerleave', onLeave)
     }
-  }, [enabled, visible, x, y])
+  }, [enabled, visible, setVenom])
 
-  const showPill = mode !== 'default'
+  const hasBrand = venom.brand !== 'none'
+  const showPill = mode !== 'default' && !hasBrand
+  const activeBg = hasBrand && venom.color ? venom.color : showPill ? 'var(--accent-primary)' : 'var(--border-ink)'
 
   return (
-    <CursorContext.Provider value={{ mode, setMode }}>
+    <CursorContext.Provider value={{ mode, setMode, venom, setVenom }}>
       {children}
-      {enabled && visible && (
-        <motion.div
+      {enabled && (
+        <div
+          ref={dotRef}
           aria-hidden="true"
-          style={{ x: sx, y: sy }}
-          className="pointer-events-none fixed left-0 top-0 z-[95] -translate-x-1/2 -translate-y-1/2 will-change-transform"
+          style={{
+            opacity: visible ? 1 : 0,
+            transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%)',
+          }}
+          className="pointer-events-none fixed left-0 top-0 z-[95] will-change-transform"
         >
           <motion.div
             animate={{
-              width: showPill ? 'auto' : 12,
-              height: showPill ? 28 : 12,
+              width: hasBrand ? 38 : showPill ? 'auto' : 12,
+              height: hasBrand ? 38 : showPill ? 28 : 12,
               paddingLeft: showPill ? 12 : 0,
               paddingRight: showPill ? 12 : 0,
-              backgroundColor: showPill ? 'var(--accent-primary)' : 'var(--border-ink)',
+              backgroundColor: activeBg,
             }}
-            transition={{ type: 'spring', stiffness: 460, damping: 30 }}
-            className="flex items-center justify-center rounded-full border-[1.5px] border-ink shadow-[2px_2px_0_var(--shadow-ink)]"
+            transition={{ duration: 0.14, ease: 'easeOut' }}
+            className="flex items-center justify-center rounded-full border-2 border-ink shadow-[2px_2px_0_var(--shadow-ink)]"
           >
             <AnimatePresence mode="wait">
-              {showPill && (
+              {hasBrand ? (
+                <motion.span
+                  key={venom.brand}
+                  initial={{ opacity: 0, scale: 0.55 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.55 }}
+                  transition={{ duration: 0.12 }}
+                  className="flex items-center justify-center"
+                >
+                  <CursorLogoGlyph brand={venom.brand} color={venom.ink} />
+                </motion.span>
+              ) : showPill ? (
                 <motion.span
                   key={mode}
                   initial={{ opacity: 0, scale: 0.7 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.7 }}
-                  transition={{ duration: 0.14 }}
-                  className="font-mono text-[10px] font-bold tracking-widest text-[#FFFCF5]"
+                  transition={{ duration: 0.12 }}
+                  className="font-mono text-[10px] font-black tracking-widest text-white"
                 >
                   {mode}
                 </motion.span>
-              )}
+              ) : null}
             </AnimatePresence>
           </motion.div>
-        </motion.div>
+        </div>
       )}
     </CursorContext.Provider>
   )
@@ -142,16 +215,14 @@ export function VelocityRibbon({
   const smoothVelocity = useSpring(scrollVelocity, { damping: 50, stiffness: 360 })
   const velocityFactor = useTransform(smoothVelocity, [0, 1200], [0, 4], { clamp: false })
   const skewX = useTransform(smoothVelocity, [-1400, 1400], [-6, 6])
-  const dirRef = useRef(reverse ? 1 : -1)
+  const baseDir = reverse ? 1 : -1
 
   useAnimationFrame((_, delta) => {
     if (reduced) return
     const vFactor = velocityFactor.get()
-    if (vFactor < -0.15) dirRef.current = 1
-    else if (vFactor > 0.15) dirRef.current = -1
-
-    let moveBy = dirRef.current * Math.abs(baseVelocity) * delta
-    moveBy += dirRef.current * moveBy * Math.min(Math.abs(vFactor), 3.5)
+    const activeDir = vFactor < -0.15 ? -baseDir : baseDir
+    const speedBoost = 1 + Math.min(Math.abs(vFactor), 2.5)
+    const moveBy = activeDir * Math.min(Math.abs(baseVelocity), 0.012) * Math.min(delta, 40) * speedBoost
 
     let next = baseX.get() + moveBy
     if (next <= -50) next += 50
@@ -164,8 +235,8 @@ export function VelocityRibbon({
   const toneClasses = {
     vermilion: 'bg-vermilion text-[#FFFCF5]',
     tram: 'bg-tram text-[#FFFCF5]',
-    ochre: 'bg-ochre text-[#1E1D1B]',
-    ink: 'bg-[#1E1D1B] text-[#F5F1E8]',
+    ochre: 'bg-ochre text-white',
+    ink: 'bg-[#141A24] text-[#F4F7F3]',
   }[tone]
 
   const content = [...phrases, ...phrases, ...phrases, ...phrases]

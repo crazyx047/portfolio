@@ -26,7 +26,7 @@ export function DirectorsCutModal({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[60] bg-[#1E1D1B]/65 backdrop-blur-[2px]" />
+        <Dialog.Overlay className="fixed inset-0 z-[60] bg-[#0E141F]/65 backdrop-blur-[2px]" />
         <Dialog.Content
           data-lenis-prevent
           className="shutter-dialog ink-card-lg fixed left-1/2 top-1/2 z-[60] w-[min(94vw,38rem)] max-h-[88dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl focus:outline-none"
@@ -36,7 +36,7 @@ export function DirectorsCutModal({
 
           <div className="p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
-              <div className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-ochre px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#1E1D1B]">
+              <div className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-ochre px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#141A24]">
                 <Stamp className="h-3.5 w-3.5" />
                 5/5 Unlocked · Director’s Cut
               </div>

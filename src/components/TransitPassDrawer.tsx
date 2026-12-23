@@ -22,7 +22,7 @@ export function TransitPassDrawer({ open, onOpenChange }: TransitPassDrawerProps
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#1E1D1B]/55 backdrop-blur-[2px]" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0E141F]/60 backdrop-blur-[2px]" />
         <Dialog.Content
           data-lenis-prevent
           className="shutter-dialog ink-card-lg fixed left-1/2 top-1/2 z-50 w-[min(94vw,36rem)] max-h-[88dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl focus:outline-none"
@@ -118,7 +118,7 @@ export function TransitPassDrawer({ open, onOpenChange }: TransitPassDrawerProps
                     onOpenChange(false)
                     openDirectorsCut()
                   }}
-                  className="ink-btn-sm inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-ochre px-3.5 text-xs font-bold text-[#1E1D1B] cursor-pointer"
+                  className="ink-btn-sm inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-ochre px-3.5 text-xs font-bold text-[#141A24] cursor-pointer"
                 >
                   <MailOpen className="h-3.5 w-3.5" />
                   Open Director’s Cut
