@@ -293,10 +293,6 @@ export function PostcardContact() {
                   </div>
                 </div>
               </div>
-
-              <div className="mt-6 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#523B59]">
-                Reach near any social button below to trigger the 3D venom grip →
-              </div>
             </div>
           </div>
 
