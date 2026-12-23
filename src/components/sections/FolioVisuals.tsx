@@ -16,8 +16,8 @@ interface FolioVisualProps {
 }
 
 /**
- * Unified Infrared Thermal Editorial Visuals — matches Tuhin's IR portrait
- * palette (Film Bone, Crimson #E11D64, Ultraviolet #6B21D9, Ember #FF5E1A, Obsidian #140918).
+ * Unified Infrared Thermal Editorial Visuals — shared tactile emboss/deboss relief
+ * across all four project previews in both Light (pressed bone paper) and Dark (carved obsidian) modes.
  */
 export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
   const heightCls = compact ? 'min-h-[205px]' : 'min-h-[215px] sm:min-h-[235px]'
@@ -26,26 +26,30 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
     return (
       <div
         aria-hidden="true"
-        className={`riso-dots relative flex w-full items-center justify-center overflow-hidden rounded-xl border-2 border-ink bg-[#F7E8F0] p-5 text-[#140918] ${heightCls}`}
+        className={`emboss-plate relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-ink/25 p-5 ${heightCls}`}
+        style={{
+          backgroundColor: 'var(--bg-sand)',
+          color: 'var(--text-primary)',
+        }}
       >
-        <div className="relative w-full max-w-[264px] rounded-2xl border-2 border-[#140918] bg-white p-4 shadow-[6px_6px_0_#E11D64]">
-          <div className="flex items-center justify-between border-b border-dashed border-[#140918]/30 pb-2 font-mono text-[9px] font-black text-[#E11D64]">
+        <div className="emboss-plate relative w-full max-w-[272px] rounded-2xl border border-ink/20 bg-stock p-4">
+          <div className="flex items-center justify-between border-b border-dashed border-ink/25 pb-2 font-mono text-[9px] font-black text-vermilion">
             <span className="inline-flex items-center gap-1">
               <Plane className="h-3 w-3" />
               FLIGHT MODE FALLBACK
             </span>
-            <WifiOff className="h-3 w-3 text-[#523B59]" />
+            <WifiOff className="h-3 w-3 text-ink-muted" />
           </div>
 
-          <div className="mt-3 rounded-xl border-2 border-[#140918] bg-[#F7F3F6] p-3">
-            <p className="font-mono text-[9px] font-black uppercase tracking-wider text-[#6B21D9]">
+          <div className="accordion-recessed emboss-all-text mt-3 rounded-xl p-3">
+            <p className="font-mono text-[9px] font-black uppercase tracking-wider text-tram">
               Next Stop Alarm
             </p>
-            <p className="mt-0.5 font-display text-2xl font-black tracking-tight text-[#140918]">
+            <p className="mt-0.5 font-display text-2xl font-black tracking-tight text-ink">
               Howrah Jn.
             </p>
-            <p className="mt-1 inline-flex items-center gap-1.5 text-[10px] font-bold text-[#523B59]">
-              <Headphones className="h-3 w-3 text-[#FF5E1A]" />
+            <p className="mt-1 inline-flex items-center gap-1.5 text-[10px] font-bold text-ink-muted">
+              <Headphones className="h-3 w-3 text-ochre" />
               Earbud-only · speaker fallback
             </p>
           </div>
@@ -54,9 +58,9 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
             {['Bag & charger', 'Wallet & ID'].map((item) => (
               <div
                 key={item}
-                className="flex items-center gap-1 rounded-md border border-[#140918] bg-[#6B21D9]/12 px-2 py-1 font-black text-[#140918]"
+                className="deboss-chip flex items-center gap-1 rounded-md bg-stock px-2 py-1 font-black text-ink"
               >
-                <CheckSquare className="h-2.5 w-2.5 shrink-0 text-[#6B21D9]" />
+                <CheckSquare className="h-2.5 w-2.5 shrink-0 text-tram" />
                 <span className="truncate">{item}</span>
               </div>
             ))}
@@ -70,7 +74,7 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
     return (
       <div
         aria-hidden="true"
-        className={`emboss-plate relative flex w-full flex-col justify-between overflow-hidden rounded-xl border border-ink/25 bg-[#F2E9F0] p-5 text-[#120716] dark:bg-[#190C22] dark:text-[#FCF7FA] ${heightCls}`}
+        className={`emboss-plate relative flex w-full flex-col justify-between overflow-hidden rounded-xl border border-ink/25 p-5 ${heightCls}`}
         style={{
           backgroundColor: 'var(--bg-sand)',
           color: 'var(--text-primary)',
@@ -80,9 +84,6 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
           <span className="inline-flex items-center gap-1.5">
             <Terminal className="h-3.5 w-3.5" />
             git-bash · adb-suite.sh
-          </span>
-          <span className="deboss-chip rounded-md bg-stock px-2 py-0.5 text-[9px] font-black text-tram">
-            EMBOSS
           </span>
         </div>
 
@@ -108,16 +109,20 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
     return (
       <div
         aria-hidden="true"
-        className={`riso-dots relative flex w-full flex-col justify-between overflow-hidden rounded-xl border-2 border-ink bg-[#FFF0E8] p-5 text-[#140918] ${heightCls}`}
+        className={`emboss-plate relative flex w-full flex-col justify-between overflow-hidden rounded-xl border border-ink/25 p-5 ${heightCls}`}
+        style={{
+          backgroundColor: 'var(--bg-sand)',
+          color: 'var(--text-primary)',
+        }}
       >
         <div className="flex items-center justify-between font-mono text-[10px] font-black">
-          <span className="text-[#FF5E1A]">STORYBOARD · 9:16</span>
-          <span className="rounded border border-[#140918] bg-white px-2 py-0.5 text-[9px]">
+          <span className="text-ochre">STORYBOARD · 9:16</span>
+          <span className="deboss-chip rounded-md bg-stock px-2 py-0.5 text-[9px] font-black text-ink">
             PROTOTYPE
           </span>
         </div>
 
-        <div className="my-4 grid grid-cols-3 gap-2">
+        <div className="my-4 grid grid-cols-3 gap-2.5">
           {[
             { num: '01', title: 'Hook', sub: 'Script beat' },
             { num: '02', title: 'Cuts', sub: 'Visual pace' },
@@ -125,21 +130,21 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
           ].map((panel) => (
             <div
               key={panel.num}
-              className="flex flex-col justify-between rounded-lg border-2 border-[#140918] bg-white p-2.5 shadow-[4px_4px_0_#FF5E1A]"
+              className="accordion-recessed emboss-all-text flex flex-col justify-between rounded-xl p-2.5"
             >
-              <span className="font-mono text-[9px] font-black text-[#E11D64]">{panel.num}</span>
-              <p className="mt-2 font-display text-sm font-black">{panel.title}</p>
-              <p className="font-mono text-[9px] font-bold text-[#523B59]">{panel.sub}</p>
+              <span className="font-mono text-[9px] font-black text-vermilion">{panel.num}</span>
+              <p className="mt-2 font-display text-sm font-black text-ink">{panel.title}</p>
+              <p className="font-mono text-[9px] font-bold text-ink-muted">{panel.sub}</p>
             </div>
           ))}
         </div>
 
-        <div className="flex items-center justify-between rounded-lg border-2 border-[#140918] bg-[#140918] px-3 py-2 font-mono text-[10px] font-bold text-white">
+        <div className="deboss-chip flex items-center justify-between rounded-lg bg-stock px-3 py-2 font-mono text-[10px] font-black text-ink">
           <span className="inline-flex items-center gap-1.5">
-            <Play className="h-3 w-3 text-[#FF7A33]" />
+            <Play className="h-3 w-3 text-ochre" />
             MoneyPrinterTurbo concepts
           </span>
-          <span className="text-[#FF7A33]">Daily-life AI</span>
+          <span className="text-vermilion">Daily-life AI</span>
         </div>
       </div>
     )
@@ -148,36 +153,40 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
   return (
     <div
       aria-hidden="true"
-      className={`riso-dots relative flex w-full flex-col justify-between overflow-hidden rounded-xl border-2 border-ink bg-[#F1E8FA] p-5 text-[#140918] ${heightCls}`}
+      className={`emboss-plate relative flex w-full flex-col justify-between overflow-hidden rounded-xl border border-ink/25 p-5 ${heightCls}`}
+      style={{
+        backgroundColor: 'var(--bg-sand)',
+        color: 'var(--text-primary)',
+      }}
     >
-      <div className="flex items-center justify-between font-mono text-[10px] font-black text-[#6B21D9]">
+      <div className="flex items-center justify-between font-mono text-[10px] font-black text-tram">
         <span className="inline-flex items-center gap-1.5">
           <Database className="h-3.5 w-3.5" />
           MYSQL · LAB ARCHIVE
         </span>
-        <span className="rounded border border-[#140918] bg-white px-2 py-0.5 text-[9px] text-[#140918]">
+        <span className="deboss-chip rounded-md bg-stock px-2 py-0.5 text-[9px] font-black text-ink">
           2023–2027
         </span>
       </div>
 
       <div className="my-4 grid grid-cols-2 gap-3">
-        <div className="rounded-lg border-2 border-[#140918] bg-white p-3 shadow-[4px_4px_0_#6B21D9]">
-          <p className="font-mono text-[10px] font-black text-[#E11D64]">PHP / Laravel</p>
-          <p className="mt-1 text-[11px] font-medium leading-snug text-[#523B59]">
+        <div className="accordion-recessed emboss-all-text rounded-xl p-3">
+          <p className="font-mono text-[10px] font-black text-vermilion">PHP / Laravel</p>
+          <p className="mt-1 text-[11px] font-medium leading-snug text-ink-muted">
             Validated routes, clean MVC templates &amp; CRUD flows.
           </p>
         </div>
-        <div className="rounded-lg border-2 border-[#140918] bg-white p-3 shadow-[4px_4px_0_#9D174D]">
-          <p className="font-mono text-[10px] font-black text-[#6B21D9]">MySQL + Java</p>
-          <p className="mt-1 text-[11px] font-medium leading-snug text-[#523B59]">
+        <div className="accordion-recessed emboss-all-text rounded-xl p-3">
+          <p className="font-mono text-[10px] font-black text-tram">MySQL + Java</p>
+          <p className="mt-1 text-[11px] font-medium leading-snug text-ink-muted">
             Normalised schemas &amp; encapsulated OOP fundamentals.
           </p>
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-dashed border-[#140918]/30 pt-2 font-mono text-[10px] font-black text-[#140918]">
+      <div className="flex items-center justify-between border-t border-dashed border-ink/25 pt-2 font-mono text-[10px] font-black text-ink">
         <span>SVIMS · MAKAUT</span>
-        <span className="text-[#9D174D]">BCA · Ongoing</span>
+        <span className="text-vermilion">BCA · Ongoing</span>
       </div>
     </div>
   )
