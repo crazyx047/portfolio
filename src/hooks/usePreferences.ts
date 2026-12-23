@@ -91,16 +91,23 @@ function applyTheme(theme: EditorialTheme, chai: boolean) {
   const root = document.documentElement
   root.dataset.theme = theme
   root.dataset.chai = chai ? 'on' : 'off'
+  root.style.colorScheme = theme === 'desk' ? 'dark' : 'light'
+
+  const schemeMeta = document.querySelector('meta[name="color-scheme"]')
+  if (schemeMeta) {
+    schemeMeta.setAttribute('content', theme === 'desk' ? 'dark' : 'light')
+  }
+
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta) {
     const color =
       theme === 'desk'
         ? chai
           ? '#140608'
-          : '#0B050F'
+          : '#07020B'
         : chai
           ? '#FFF4EF'
-          : '#F7F3F6'
+          : '#FAF7FA'
     meta.setAttribute('content', color)
   }
 }

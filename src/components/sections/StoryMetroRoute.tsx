@@ -86,8 +86,7 @@ export function StoryMetroRoute() {
     <section
       id="story"
       aria-labelledby="story-heading"
-      className="relative w-full overflow-x-clip border-t border-ink/25 px-4 py-20 sm:px-6 md:py-28 lg:px-8"
-      style={{ backgroundColor: 'color-mix(in srgb, var(--bg-canvas) 66%, transparent)' }}
+      className="section-wash-canvas relative w-full overflow-x-clip border-t border-ink/25 px-4 py-20 sm:px-6 md:py-28 lg:px-8"
     >
       <TopographicLines />
 

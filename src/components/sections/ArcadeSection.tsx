@@ -41,8 +41,7 @@ export function ArcadeSection({
     <section
       id="arcade"
       aria-labelledby="arcade-heading"
-      className="relative w-full px-4 py-20 sm:px-6 md:py-28 lg:px-8"
-      style={{ backgroundColor: 'color-mix(in srgb, var(--bg-sage) 68%, transparent)' }}
+      className="section-wash-sage relative w-full px-4 py-20 sm:px-6 md:py-28 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
         {/* Heading */}

@@ -94,8 +94,7 @@ export function PostcardContact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative w-full overflow-x-clip border-t border-white/15 px-4 py-20 text-white sm:px-6 md:py-28 lg:px-8"
-      style={{ backgroundColor: 'color-mix(in srgb, var(--bg-footer) 84%, transparent)' }}
+      className="section-wash-footer relative w-full overflow-x-clip border-t border-white/15 px-4 py-20 text-white sm:px-6 md:py-28 lg:px-8"
     >
       <TopographicLines className="opacity-[0.18]" />
 

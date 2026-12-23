@@ -73,8 +73,7 @@ export function WorkFolioGallery({
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="riso-dots relative w-full border-t border-ink/25 py-20 md:py-28"
-      style={{ backgroundColor: 'color-mix(in srgb, var(--bg-sand) 70%, transparent)' }}
+      className="riso-dots section-wash-sand relative w-full border-t border-ink/25 py-20 md:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-ink/60 pb-6 md:flex-row md:items-end">

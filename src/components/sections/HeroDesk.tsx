@@ -133,8 +133,7 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
     <section
       id="hero"
       aria-label="Cover portrait and studio overview"
-      className="riso-dots relative w-full overflow-x-clip px-4 pb-20 pt-22 sm:px-6 md:pt-24 lg:px-8"
-      style={{ backgroundColor: 'color-mix(in srgb, var(--bg-canvas) 66%, transparent)' }}
+      className="riso-dots section-wash-canvas relative w-full overflow-x-clip px-4 pb-20 pt-22 sm:px-6 md:pt-24 lg:px-8"
     >
       <div className="mx-auto w-full max-w-7xl">
         {/* Clean Architectural Hairline Metadata Rail (no coordinates!) */}

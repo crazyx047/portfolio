@@ -42,8 +42,7 @@ export function WalnutFooter({
 
   return (
     <footer
-      className="relative z-10 border-t border-white/15 px-4 pb-24 pt-10 text-white sm:px-6 md:pb-10 lg:px-8"
-      style={{ backgroundColor: 'color-mix(in srgb, var(--bg-footer) 88%, transparent)' }}
+      className="section-wash-footer relative z-10 border-t border-white/15 px-4 pb-24 pt-10 text-white sm:px-6 md:pb-10 lg:px-8"
     >
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div>

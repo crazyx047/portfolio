@@ -565,8 +565,8 @@ export function AsciiBackdrop({ intensity, theme }: AsciiBackdropProps) {
     document.addEventListener('pointerleave', onLeave)
 
     const isDark = theme === 'desk'
-    // Stronger, crisper opacity in Light mode so ASCII field pops on bone paper
-    const baseAlpha = isDark ? 0.4 : 0.56
+    // Bold saturated ASCII inks on Light mode across every device
+    const baseAlpha = isDark ? 0.44 : 0.72
     const frameInterval = lowPower ? 72 : 54
     const rippleRadius = lowPower ? 165 : 210
     const rippleRadiusSq = rippleRadius * rippleRadius
@@ -602,27 +602,27 @@ export function AsciiBackdrop({ intensity, theme }: AsciiBackdropProps) {
 
       const inkColor = inFooterZone
         ? isDark
-          ? `rgba(255, 122, 51, ${Math.min(0.65, baseAlpha * 1.2)})`
-          : `rgba(196, 62, 12, ${Math.min(0.72, baseAlpha * 1.15)})`
+          ? `rgba(255, 126, 56, ${Math.min(0.68, baseAlpha * 1.25)})`
+          : `rgba(194, 52, 0, ${Math.min(0.84, baseAlpha * 1.15)})`
         : isDark
           ? progress < 0.33
-            ? `rgba(255, 46, 126, ${baseAlpha})`
+            ? `rgba(255, 50, 132, ${baseAlpha})`
             : progress < 0.66
-              ? `rgba(155, 92, 255, ${baseAlpha})`
-              : `rgba(255, 122, 51, ${baseAlpha})`
+              ? `rgba(167, 108, 255, ${baseAlpha})`
+              : `rgba(255, 126, 56, ${baseAlpha})`
           : progress < 0.33
-            ? `rgba(190, 14, 78, ${baseAlpha})`
+            ? `rgba(176, 8, 68, ${baseAlpha})`
             : progress < 0.66
-              ? `rgba(82, 24, 181, ${baseAlpha})`
-              : `rgba(217, 72, 15, ${baseAlpha})`
+              ? `rgba(68, 12, 168, ${baseAlpha})`
+              : `rgba(194, 52, 0, ${baseAlpha})`
 
       const accentColor = inFooterZone
         ? isDark
-          ? `rgba(255, 46, 126, ${Math.min(0.82, baseAlpha * 1.75)})`
-          : `rgba(190, 14, 78, ${Math.min(0.9, baseAlpha * 1.55)})`
+          ? `rgba(255, 50, 132, ${Math.min(0.85, baseAlpha * 1.75)})`
+          : `rgba(176, 8, 68, ${Math.min(0.95, baseAlpha * 1.32)})`
         : isDark
-          ? `rgba(255, 184, 0, ${Math.min(0.82, baseAlpha * 1.75)})`
-          : `rgba(225, 29, 100, ${Math.min(0.9, baseAlpha * 1.55)})`
+          ? `rgba(255, 194, 26, ${Math.min(0.85, baseAlpha * 1.75)})`
+          : `rgba(225, 29, 100, ${Math.min(0.95, baseAlpha * 1.32)})`
 
       ctx.fillStyle = inkColor
       const ptr = pointerRef.current
@@ -787,8 +787,8 @@ interface AmbientDitherFieldProps {
   className?: string
 }
 
-const DITHER_LIGHT_PAL = ['#E11D64', '#6B21D9', '#FF5E1A', '#140918'] as const
-const DITHER_DARK_PAL = ['#FF2E7E', '#9B5CFF', '#FF7A33', '#FCF7FA'] as const
+const DITHER_LIGHT_PAL = ['#C90C54', '#5412C2', '#E04800', '#120716'] as const
+const DITHER_DARK_PAL = ['#FF3284', '#A76CFF', '#FF7E38', '#FCF7FA'] as const
 
 export function AmbientDitherField({
   word,
@@ -835,7 +835,7 @@ export function AmbientDitherField({
         if (list.length === 0) continue
 
         ctx.fillStyle = pal[c]
-        ctx.globalAlpha = isDark ? 0.92 : 0.86
+        ctx.globalAlpha = isDark ? 0.96 : 0.94
         ctx.beginPath()
 
         let hasStreaks = false
@@ -1027,9 +1027,9 @@ export function AmbientDitherField({
           const dy = y - h / 2
           const dist = Math.hypot(dx, dy)
           const radAngle = Math.atan2(dy, dx)
-          const haloChance = Math.max(0, 1 - dist / (w * 0.44)) * (w < 520 ? 0.22 : 0.17)
+          const haloChance = Math.max(0, 1 - dist / (w * 0.48)) * (w < 520 ? 0.28 : 0.18)
 
-          if (lum > threshold * 0.82 || (dist > 40 && haloChance > threshold * 1.12)) {
+          if (lum > threshold * 0.8 || (dist > 36 && haloChance > threshold * 1.08)) {
             const cIdx = (gx + gy * 2) % 4
             const dot: DitherDot = {
               x,
@@ -1039,7 +1039,7 @@ export function AmbientDitherField({
               vx: 0,
               vy: 0,
               cIdx,
-              sz: lum > 0.5 ? (w < 520 ? 3.2 : 4.2) : (w < 520 ? 2.1 : 2.7),
+              sz: lum > 0.5 ? (w < 520 ? 3.8 : 4.3) : (w < 520 ? 2.6 : 2.8),
               angle: radAngle + ((gx - gy) % 3) * 0.45,
               spin: ((gx * 7 + gy * 13) % 2 === 0 ? 1 : -1) * (0.6 + (gy % 4) * 0.22),
             }
@@ -1127,13 +1127,13 @@ export function AmbientDitherField({
 
   return (
     <div className={cn('relative flex w-full items-center justify-center py-8 sm:py-12', className)}>
-      {/* Soft radial frosted glow without expensive live backdrop-filter over animated canvas */}
+      {/* Soft radial frosted glow without color-mix or live backdrop-filter overhead */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 inset-y-4 rounded-full"
         style={{
           background:
-            'radial-gradient(ellipse at center, color-mix(in srgb, var(--bg-surface) 64%, transparent) 0%, color-mix(in srgb, var(--bg-surface) 24%, transparent) 44%, transparent 74%)',
+            'radial-gradient(ellipse at center, var(--wash-dither-core) 0%, var(--wash-dither-mid) 44%, transparent 74%)',
         }}
       />
       <canvas
@@ -1161,7 +1161,7 @@ export function AmbientDitherField({
           )
         }}
         aria-label={`Interactive fish-eye dither print for ${word}. Hover to warp or click to scatter.`}
-        className="relative z-10 block h-[270px] w-full cursor-pointer touch-pan-y sm:h-[345px] lg:h-[395px]"
+        className="relative z-10 block h-[300px] w-full cursor-pointer touch-pan-y sm:h-[345px] lg:h-[395px]"
       />
     </div>
   )

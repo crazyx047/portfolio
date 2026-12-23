@@ -25,58 +25,74 @@
 :root,
 html[data-theme="paper"] {
   color-scheme: light;
-  /* Unified Infrared Thermal Editorial Palette (Gallery Film Bone + Thermal Magenta/Violet/Ember) */
-  --bg-canvas: #f7f3f6;
+  /* Unified Infrared Thermal Editorial Palette (Crisp Bright Film Paper + Vivid Magenta/Violet/Ember) */
+  --bg-canvas: #faf7fa;
   --bg-surface: #ffffff;
-  --bg-sand: #f0e4ec;
-  --bg-sage: #ebe4f6;
+  --bg-sand: #f1e6ee;
+  --bg-sage: #ece5f7;
   --bg-footer: #110716;
 
-  --text-primary: #140918;
-  --text-muted: #523b59;
-  --text-inverse: #f7f3f6;
+  /* Cross-browser RGBA section washes (zero color-mix fallback bugs on older mobile WebKit/WebView!) */
+  --wash-canvas: rgba(250, 247, 250, 0.72);
+  --wash-sand: rgba(241, 230, 238, 0.74);
+  --wash-sage: rgba(236, 229, 247, 0.74);
+  --wash-footer: rgba(17, 7, 22, 0.88);
+  --wash-dither-core: rgba(255, 255, 255, 0.68);
+  --wash-dither-mid: rgba(255, 255, 255, 0.28);
 
-  --accent-primary: #e11d64;   /* Infrared Crimson-Magenta */
-  --accent-secondary: #6b21d9; /* Ultraviolet Shadow Indigo */
-  --accent-highlight: #ff5e1a; /* Thermal Solar Ember */
-  --accent-rose: #ff2e88;      /* Hot IR Core */
-  --accent-emerald: #9b5cff;   /* Deep UV Violet */
+  --text-primary: #120716;
+  --text-muted: #4b3453;
+  --text-inverse: #faf7fa;
+
+  --accent-primary: #d8165c;   /* Bold Infrared Crimson-Magenta */
+  --accent-secondary: #5e1ac4; /* Deep Ultraviolet Shadow Indigo */
+  --accent-highlight: #e84e0f; /* Vivid Thermal Solar Ember */
+  --accent-rose: #e11d64;      /* Hot IR Core */
+  --accent-emerald: #7c3aed;   /* Deep UV Violet */
   --accent-primary-ink: #ffffff;
   --accent-secondary-ink: #ffffff;
 
-  --border-ink: #140918;
-  --shadow-ink: #140918;
-  --grain-opacity: 0.04;
-  --header-bg: rgba(247, 243, 246, 0.9);
-  --paper-rule: rgba(20, 9, 24, 0.14);
+  --border-ink: #120716;
+  --shadow-ink: #120716;
+  --grain-opacity: 0.032;
+  --header-bg: rgba(250, 247, 250, 0.94);
+  --paper-rule: rgba(18, 7, 22, 0.14);
 }
 
 html[data-theme="desk"] {
   color-scheme: dark;
-  /* Deep Infrared Darkroom Palette */
-  --bg-canvas: #0b050f;
-  --bg-surface: #160a1d;
-  --bg-sand: #1f0d28;
-  --bg-sage: #150a26;
-  --bg-footer: #060208;
+  /* Deep High-Contrast Infrared Darkroom Palette */
+  --bg-canvas: #07020b;
+  --bg-surface: #14081b;
+  --bg-sand: #1c0b25;
+  --bg-sage: #130823;
+  --bg-footer: #040107;
+
+  /* Cross-browser RGBA section washes */
+  --wash-canvas: rgba(7, 2, 11, 0.8);
+  --wash-sand: rgba(28, 11, 37, 0.82);
+  --wash-sage: rgba(19, 8, 35, 0.82);
+  --wash-footer: rgba(4, 1, 7, 0.92);
+  --wash-dither-core: rgba(20, 8, 27, 0.72);
+  --wash-dither-mid: rgba(20, 8, 27, 0.3);
 
   --text-primary: #fcf7fa;
-  --text-muted: #c2a9cc;
-  --text-inverse: #0b050f;
+  --text-muted: #cbb4d6;
+  --text-inverse: #07020b;
 
-  --accent-primary: #ff2e7e;   /* Glowing IR Magenta */
-  --accent-secondary: #9b5cff; /* Electric Ultraviolet */
-  --accent-highlight: #ff7a33; /* Thermal Flare Ember */
-  --accent-rose: #ff529a;
-  --accent-emerald: #ffb800;
+  --accent-primary: #ff3284;   /* Glowing IR Magenta */
+  --accent-secondary: #a76cff; /* Electric Ultraviolet */
+  --accent-highlight: #ff7e38; /* Thermal Flare Ember */
+  --accent-rose: #ff5ca3;
+  --accent-emerald: #ffc21a;
   --accent-primary-ink: #ffffff;
   --accent-secondary-ink: #ffffff;
 
   --border-ink: #f3dfea;
   --shadow-ink: #000000;
-  --grain-opacity: 0.055;
-  --header-bg: rgba(11, 5, 15, 0.9);
-  --paper-rule: rgba(252, 247, 250, 0.13);
+  --grain-opacity: 0.048;
+  --header-bg: rgba(7, 2, 11, 0.94);
+  --paper-rule: rgba(252, 247, 250, 0.14);
 }
 
 /* Secret reward theme unlocked after collecting 5/5 Stamps */
@@ -300,17 +316,43 @@ html[data-chai="on"][data-theme="desk"] {
   font-variation-settings: "SOFT" 100, "WONK" 1;
 }
 
+/* Cross-browser section washes */
+.section-wash-canvas {
+  background-color: var(--wash-canvas);
+}
+.section-wash-sand {
+  background-color: var(--wash-sand);
+}
+.section-wash-sage {
+  background-color: var(--wash-sage);
+}
+.section-wash-footer {
+  background-color: var(--wash-footer);
+}
+
 /* === 1. INFRARED RISOGRAPH OFFSET REGISTRATION === */
 .riso-offset {
   position: relative;
   text-shadow:
-    3px 2px 0 rgba(107, 33, 217, 0.25),
-    -3px -1px 0 rgba(225, 29, 100, 0.22);
+    2.5px 1.5px 0 rgba(107, 33, 217, 0.2),
+    -2px -1px 0 rgba(225, 29, 100, 0.18);
 }
 html[data-theme="desk"] .riso-offset {
   text-shadow:
-    3px 2px 0 rgba(155, 92, 255, 0.42),
-    -3px -1px 0 rgba(255, 46, 126, 0.36);
+    2.5px 1.5px 0 rgba(167, 108, 255, 0.34),
+    -2px -1px 0 rgba(255, 50, 132, 0.28);
+}
+@media (max-width: 639px) {
+  .riso-offset {
+    text-shadow:
+      1.2px 1px 0 rgba(107, 33, 217, 0.16),
+      -1px -0.5px 0 rgba(225, 29, 100, 0.14);
+  }
+  html[data-theme="desk"] .riso-offset {
+    text-shadow:
+      1.2px 1px 0 rgba(167, 108, 255, 0.28),
+      -1px -0.5px 0 rgba(255, 50, 132, 0.24);
+  }
 }
 
 .riso-dots {
@@ -365,58 +407,60 @@ html[data-theme="desk"] .riso-dots {
   transition: filter 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* === 4. EMBOSSING / DEBOSSING LETTERPRESS RELIEF === */
+/* === 4. CLEAN EMBOSSING / DEBOSSING LETTERPRESS RELIEF (NO DOUBLE TEXT OR DOUBLE OUTLINES!) === */
 .emboss-plate {
   box-shadow:
-    inset 2px 2px 0 rgba(255, 255, 255, 0.85),
-    inset -2px -2px 0 rgba(13, 13, 18, 0.22),
-    4px 4px 0 var(--shadow-ink);
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(18, 7, 22, 0.18),
+    3px 3px 0 var(--shadow-ink);
 }
 html[data-theme="desk"] .emboss-plate {
   box-shadow:
-    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.25),
-    inset -2px -2px 0 rgba(0, 0, 0, 0.55),
-    4px 4px 0 #000000;
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    3px 3px 0 #000000;
 }
 
 .deboss-chip {
+  border: 1px solid rgba(18, 7, 22, 0.16);
   box-shadow:
-    inset 2.5px 2.5px 5px rgba(13, 13, 18, 0.19),
-    inset -2px -2px 4px rgba(255, 255, 255, 0.82);
+    inset 0 1.5px 3px rgba(18, 7, 22, 0.13),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.88);
 }
 html[data-theme="desk"] .deboss-chip {
+  border: 1px solid rgba(243, 223, 234, 0.16);
   box-shadow:
-    inset 2.5px 2.5px 6px rgba(0, 0, 0, 0.65),
-    inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.08);
+    inset 0 1.5px 4px rgba(0, 0, 0, 0.65),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* === 4b. UNMISTAKABLE EMBOSSED TEXT + UN-EMBOSSED RECESSED ACCORDION OUTLINES === */
+/* === 4b. RECESSED ACCORDION WELL + FLAT CLEAN DEBOSSED OUTLINES === */
 .accordion-recessed {
-  background-color: #ece4ea;
-  border: 1.5px solid rgba(20, 9, 24, 0.22);
+  background-color: #f0e8ee;
+  border: 1px solid rgba(18, 7, 22, 0.2);
   box-shadow:
-    inset 4px 4px 10px rgba(20, 9, 24, 0.16),
-    inset -4px -4px 10px rgba(255, 255, 255, 0.92);
+    inset 0 2px 8px rgba(18, 7, 22, 0.11),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.92);
 }
 html[data-theme="desk"] .accordion-recessed {
-  background-color: #1c0f24;
-  border: 1.5px solid rgba(243, 223, 234, 0.2);
+  background-color: #190c22;
+  border: 1px solid rgba(243, 223, 234, 0.18);
   box-shadow:
-    inset 4px 4px 12px rgba(0, 0, 0, 0.72),
-    inset -3px -3px 8px rgba(255, 255, 255, 0.08);
+    inset 0 2px 10px rgba(0, 0, 0, 0.68),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
 }
 
-/* Flat un-embossed outline for collapsed accordion spines & inner badges */
+/* Crisp uniform debossed outline for collapsed spines & inner chips */
 .outline-flat {
-  border: 1.5px solid rgba(20, 9, 24, 0.28);
-  box-shadow: none;
+  border: 1px solid rgba(18, 7, 22, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 html[data-theme="desk"] .outline-flat {
-  border: 1.5px solid rgba(243, 223, 234, 0.26);
-  box-shadow: none;
+  border: 1px solid rgba(243, 223, 234, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Unmistakable letterpress embossed text applied to EVERY text node inside expanded accordions */
+/* Subtle single-axis pressed-paper highlight (zero horizontal offset = zero double-text on mobile/HiDPI!) */
 .emboss-text,
 .emboss-all-text h1,
 .emboss-all-text h2,
@@ -427,9 +471,7 @@ html[data-theme="desk"] .outline-flat {
 .emboss-all-text a,
 .emboss-all-text button,
 .emboss-all-text li {
-  text-shadow:
-    1.5px 2px 0 rgba(255, 255, 255, 0.95),
-    -1px -1px 1px rgba(20, 9, 24, 0.34);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.82);
 }
 html[data-theme="desk"] .emboss-text,
 html[data-theme="desk"] .emboss-all-text h1,
@@ -441,17 +483,19 @@ html[data-theme="desk"] .emboss-all-text span,
 html[data-theme="desk"] .emboss-all-text a,
 html[data-theme="desk"] .emboss-all-text button,
 html[data-theme="desk"] .emboss-all-text li {
-  text-shadow:
-    0 2px 3px rgba(0, 0, 0, 0.92),
-    0 -1px 0 rgba(255, 255, 255, 0.28);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.65);
 }
 
-/* Keep solid bright dark-ink/crimson buttons crisp when embossed */
+/* Prevent nested spans from compounding shadows & keep colored buttons razor-sharp */
+.emboss-all-text span span,
+.emboss-all-text p span,
+.emboss-all-text button span,
+.emboss-all-text a span,
 .emboss-all-text .bg-vermilion,
 .emboss-all-text .bg-tram,
 .emboss-all-text .bg-ochre,
 .emboss-all-text .bg-ink {
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.48) !important;
+  text-shadow: none !important;
 }
 
 /* Custom desktop context cursor — hide native OS pointer on fine-pointer desktops */
