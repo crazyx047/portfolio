@@ -160,7 +160,7 @@ export function CaseStudyShutterModal({
                   )}
 
                   {tab === 'decisions' && (
-                    <ul className="ruled-paper space-y-3 rounded-xl border-[1.5px] border-ink bg-sand/45 p-4">
+                    <ul className="space-y-3 rounded-xl border-[1.5px] border-ink bg-sand/45 p-4">
                       {project.decisions.map((decision) => (
                         <li
                           key={decision}

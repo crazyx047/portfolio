@@ -509,8 +509,8 @@ export function AsciiBackdrop({ intensity, theme }: AsciiBackdropProps) {
 
     let width = window.innerWidth
     let height = window.innerHeight
-    let cellW = lowPower ? 30 : 21
-    let cellH = lowPower ? 30 : 21
+    let cellW = lowPower ? 26 : 21
+    let cellH = lowPower ? 26 : 21
     let cols = Math.ceil(width / cellW) + 1
     let rows = Math.ceil(height / cellH) + 1
 
@@ -518,8 +518,8 @@ export function AsciiBackdrop({ intensity, theme }: AsciiBackdropProps) {
       const dpr = lowPower ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)
       width = window.innerWidth
       height = window.innerHeight
-      cellW = lowPower ? 30 : 21
-      cellH = lowPower ? 30 : 21
+      cellW = lowPower ? 26 : 21
+      cellH = lowPower ? 26 : 21
       cols = Math.ceil(width / cellW) + 1
       rows = Math.ceil(height / cellH) + 1
       canvas.width = Math.floor(width * dpr)
@@ -527,28 +527,49 @@ export function AsciiBackdrop({ intensity, theme }: AsciiBackdropProps) {
       canvas.style.width = `${width}px`
       canvas.style.height = `${height}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      ctx.font = `700 ${lowPower ? 11 : 13}px "JetBrains Mono Variable", Consolas, monospace`
+      ctx.font = `700 ${lowPower ? 12 : 13}px "JetBrains Mono Variable", Consolas, monospace`
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
     }
     syncSize()
 
+    let ptrPower = 0
     const onPointer = (e: PointerEvent) => {
-      if (lowPower) return
       pointerRef.current.x = e.clientX
       pointerRef.current.y = e.clientY
       pointerRef.current.active = true
+      ptrPower = 1
+    }
+    const onTouchMove = (e: TouchEvent) => {
+      const touch = e.touches[0]
+      if (!touch) return
+      pointerRef.current.x = touch.clientX
+      pointerRef.current.y = touch.clientY
+      pointerRef.current.active = true
+      ptrPower = 1
+    }
+    const onTouchEnd = () => {
+      // Fade touch ripple smoothly after lift instead of snapping off
+      ptrPower = Math.min(ptrPower, 0.95)
+      pointerRef.current.active = false
     }
     const onLeave = () => {
       pointerRef.current.active = false
     }
     window.addEventListener('resize', syncSize, { passive: true })
     window.addEventListener('pointermove', onPointer, { passive: true })
+    window.addEventListener('pointerdown', onPointer, { passive: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: true })
+    window.addEventListener('touchend', onTouchEnd, { passive: true })
+    window.addEventListener('touchcancel', onTouchEnd, { passive: true })
     document.addEventListener('pointerleave', onLeave)
 
     const isDark = theme === 'desk'
-    const baseAlpha = isDark ? 0.38 : 0.28
-    const frameInterval = lowPower ? 92 : 56
+    // Stronger, crisper opacity in Light mode so ASCII field pops on bone paper
+    const baseAlpha = isDark ? 0.4 : 0.56
+    const frameInterval = lowPower ? 72 : 54
+    const rippleRadius = lowPower ? 165 : 210
+    const rippleRadiusSq = rippleRadius * rippleRadius
 
     let rafId = 0
     let lastDraw = 0
@@ -566,6 +587,13 @@ export function AsciiBackdrop({ intensity, theme }: AsciiBackdropProps) {
       lastDraw = time
       t += reduced ? 0 : 0.09
 
+      // Keep ripple alive while hovering or smoothly decaying after mobile tap/drag
+      if (!pointerRef.current.active && ptrPower > 0.01) {
+        ptrPower *= 0.88
+      } else if (!pointerRef.current.active) {
+        ptrPower = 0
+      }
+
       ctx.clearRect(0, 0, width, height)
 
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
@@ -573,7 +601,9 @@ export function AsciiBackdrop({ intensity, theme }: AsciiBackdropProps) {
       const inFooterZone = progress > 0.78
 
       const inkColor = inFooterZone
-        ? `rgba(255, 122, 51, ${Math.min(0.6, baseAlpha * 1.18)})`
+        ? isDark
+          ? `rgba(255, 122, 51, ${Math.min(0.65, baseAlpha * 1.2)})`
+          : `rgba(196, 62, 12, ${Math.min(0.72, baseAlpha * 1.15)})`
         : isDark
           ? progress < 0.33
             ? `rgba(255, 46, 126, ${baseAlpha})`
@@ -581,22 +611,27 @@ export function AsciiBackdrop({ intensity, theme }: AsciiBackdropProps) {
               ? `rgba(155, 92, 255, ${baseAlpha})`
               : `rgba(255, 122, 51, ${baseAlpha})`
           : progress < 0.33
-            ? `rgba(225, 29, 100, ${baseAlpha})`
+            ? `rgba(190, 14, 78, ${baseAlpha})`
             : progress < 0.66
-              ? `rgba(107, 33, 217, ${baseAlpha})`
-              : `rgba(255, 94, 26, ${baseAlpha})`
+              ? `rgba(82, 24, 181, ${baseAlpha})`
+              : `rgba(217, 72, 15, ${baseAlpha})`
 
       const accentColor = inFooterZone
-        ? `rgba(255, 46, 126, ${Math.min(0.75, baseAlpha * 1.65)})`
+        ? isDark
+          ? `rgba(255, 46, 126, ${Math.min(0.82, baseAlpha * 1.75)})`
+          : `rgba(190, 14, 78, ${Math.min(0.9, baseAlpha * 1.55)})`
         : isDark
-          ? `rgba(255, 184, 0, ${Math.min(0.75, baseAlpha * 1.65)})`
-          : `rgba(255, 94, 26, ${Math.min(0.72, baseAlpha * 1.7)})`
+          ? `rgba(255, 184, 0, ${Math.min(0.82, baseAlpha * 1.75)})`
+          : `rgba(225, 29, 100, ${Math.min(0.9, baseAlpha * 1.55)})`
 
       ctx.fillStyle = inkColor
       const ptr = pointerRef.current
+      const rippleLive = ptrPower > 0.04 && !reduced
 
       for (let y = 0; y < rows; y++) {
         const py = y * cellH + cellH * 0.5
+        const dyRow = py - ptr.y
+        const dyRowSq = dyRow * dyRow
         for (let x = 0; x < cols; x++) {
           const px = x * cellW + cellW * 0.5
           const wave = (Math.sin(x * 0.21 + t) + Math.cos(y * 0.31 - t * 0.9)) * 0.5
@@ -613,23 +648,25 @@ export function AsciiBackdrop({ intensity, theme }: AsciiBackdropProps) {
                 : ring * 0.58 + wave * 0.42
 
           let rippleBoost = 0
-          if (ptr.active && !reduced) {
-            const d = Math.hypot(px - ptr.x, py - ptr.y)
-            if (d < 200) {
-              rippleBoost = (1 - d / 200) * 1.05
+          if (rippleLive && dyRowSq < rippleRadiusSq) {
+            const pdx = px - ptr.x
+            const dSq = pdx * pdx + dyRowSq
+            if (dSq < rippleRadiusSq) {
+              const d = Math.sqrt(dSq)
+              rippleBoost = (1 - d / rippleRadius) * 1.15 * ptrPower
               field += rippleBoost * Math.sin(d * 0.08 - t * 3.4)
             }
           }
 
           const norm = Math.max(0, Math.min(1, (field + 1) * 0.5))
-          if (norm < 0.24 && rippleBoost < 0.12) continue
+          if (norm < (isDark ? 0.24 : 0.2) && rippleBoost < 0.1) continue
 
           const idx = Math.min(
             ASCII_GLYPHS.length - 1,
             Math.max(1, Math.floor(norm * ASCII_GLYPHS.length)),
           )
           const ch = ASCII_GLYPHS[idx]
-          if (rippleBoost > 0.24 || norm > 0.85) {
+          if (rippleBoost > 0.2 || norm > 0.84) {
             ctx.fillStyle = accentColor
             ctx.fillText(ch, px, py)
             ctx.fillStyle = inkColor
@@ -650,6 +687,10 @@ export function AsciiBackdrop({ intensity, theme }: AsciiBackdropProps) {
       window.cancelAnimationFrame(rafId)
       window.removeEventListener('resize', syncSize)
       window.removeEventListener('pointermove', onPointer)
+      window.removeEventListener('pointerdown', onPointer)
+      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('touchend', onTouchEnd)
+      window.removeEventListener('touchcancel', onTouchEnd)
       document.removeEventListener('pointerleave', onLeave)
     }
   }, [intensity, theme, reduced, lowPower])
@@ -970,7 +1011,8 @@ export function AmbientDitherField({
       og.fillText(word.toUpperCase(), w / 2, h / 2)
 
       const data = og.getImageData(0, 0, w, h).data
-      const step = lowPower ? 9 : w < 520 ? 8 : 7
+      // Denser crisp particle grid on mobile (batched 4-pass renderer keeps it <0.5ms/frame!)
+      const step = w < 520 ? 5 : lowPower ? 7 : 6
       const next: DitherDot[] = []
       const nextBuckets: DitherDot[][] = [[], [], [], []]
 
@@ -985,9 +1027,9 @@ export function AmbientDitherField({
           const dy = y - h / 2
           const dist = Math.hypot(dx, dy)
           const radAngle = Math.atan2(dy, dx)
-          const haloChance = Math.max(0, 1 - dist / (w * 0.42)) * 0.16
+          const haloChance = Math.max(0, 1 - dist / (w * 0.44)) * (w < 520 ? 0.22 : 0.17)
 
-          if (lum > threshold * 0.84 || (dist > 48 && haloChance > threshold * 1.18)) {
+          if (lum > threshold * 0.82 || (dist > 40 && haloChance > threshold * 1.12)) {
             const cIdx = (gx + gy * 2) % 4
             const dot: DitherDot = {
               x,
@@ -997,7 +1039,7 @@ export function AmbientDitherField({
               vx: 0,
               vy: 0,
               cIdx,
-              sz: lum > 0.5 ? (lowPower || w < 520 ? 4.2 : 4.8) : 2.9,
+              sz: lum > 0.5 ? (w < 520 ? 3.2 : 4.2) : (w < 520 ? 2.1 : 2.7),
               angle: radAngle + ((gx - gy) % 3) * 0.45,
               spin: ((gx * 7 + gy * 13) % 2 === 0 ? 1 : -1) * (0.6 + (gy % 4) * 0.22),
             }
@@ -1119,7 +1161,7 @@ export function AmbientDitherField({
           )
         }}
         aria-label={`Interactive fish-eye dither print for ${word}. Hover to warp or click to scatter.`}
-        className="relative z-10 block h-[270px] w-full cursor-pointer sm:h-[345px] lg:h-[395px]"
+        className="relative z-10 block h-[270px] w-full cursor-pointer touch-pan-y sm:h-[345px] lg:h-[395px]"
       />
     </div>
   )

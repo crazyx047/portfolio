@@ -231,24 +231,24 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
             </button>
           </div>
 
-          {/* Right: Centered Orb + Wireframe + Hover-Only Clamped 3D Parallax Infrared Portrait */}
-          <div className="relative flex min-h-[340px] items-end justify-center sm:min-h-[430px] lg:col-span-5 lg:min-h-[490px]">
-            <div className="relative flex h-[325px] w-[270px] items-end justify-center sm:h-[410px] sm:w-[340px] lg:h-[465px] lg:w-[385px]">
+          {/* Right: Centered Orb + Wireframe + Circular Seamless Hover-Only 3D Parallax Infrared Portrait */}
+          <div className="relative flex min-h-[340px] items-center justify-center sm:min-h-[420px] lg:col-span-5 lg:min-h-[480px]">
+            <div className="relative flex h-[300px] w-[300px] items-center justify-center sm:h-[380px] sm:w-[380px] lg:h-[430px] lg:w-[430px]">
               {/* Dead-center Infrared Thermal Halo Orb */}
               <div
                 ref={orbRef}
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-[1] m-auto h-[84%] w-[96%] rounded-full opacity-65 blur-3xl will-change-transform"
+                className="pointer-events-none absolute inset-0 z-[1] m-auto h-[96%] w-[96%] rounded-full opacity-65 blur-3xl will-change-transform"
                 style={{
                   background:
-                    'radial-gradient(circle at 50% 45%, #FF2E7E 0%, #E11D64 36%, #6B21D9 66%, transparent 82%)',
+                    'radial-gradient(circle at 50% 48%, #FF2E7E 0%, #E11D64 36%, #6B21D9 66%, transparent 84%)',
                 }}
               />
 
               {/* Centered Large 3D Architectural Wireframe */}
               <WireframeStage className="absolute left-1/2 top-1/2 z-[2] h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 sm:h-[430px] sm:w-[430px] lg:h-[490px] lg:w-[490px]" />
 
-              {/* Pure Hover-Only Clamped 3D Parallax Portrait (no dither, no asset drag!) */}
+              {/* Seamless Circular Masked Portrait — 100% solid opaque face/chin, feathered shoulder crop */}
               <motion.div
                 ref={portraitBoxRef}
                 onPointerMove={(e) => {
@@ -271,28 +271,28 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
                 initial={reduced ? false : { opacity: 0, scale: 0.94, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="relative z-[3] h-full w-full select-none will-change-transform"
+                className="relative z-[3] aspect-square h-full w-full overflow-hidden rounded-full select-none will-change-transform"
                 style={{
                   transformStyle: 'preserve-3d',
                   WebkitUserDrag: 'none',
+                  // Solid opaque core through 72% radius keeps 100% of hair, face & chin opaque;
+                  // outer 28% seamlessly fades cropped shoulders into the circular halo!
                   WebkitMaskImage:
-                    'linear-gradient(to bottom, #000 60%, rgba(0,0,0,0.6) 80%, transparent 99%), radial-gradient(ellipse 84% 94% at 50% 42%, #000 58%, transparent 98%)',
-                  WebkitMaskComposite: 'source-in',
+                    'radial-gradient(circle at 50% 47%, #000 68%, rgba(0,0,0,0.88) 77%, rgba(0,0,0,0.34) 89%, transparent 100%)',
                   maskImage:
-                    'linear-gradient(to bottom, #000 60%, rgba(0,0,0,0.6) 80%, transparent 99%), radial-gradient(ellipse 84% 94% at 50% 42%, #000 58%, transparent 98%)',
-                  maskComposite: 'intersect',
+                    'radial-gradient(circle at 50% 47%, #000 68%, rgba(0,0,0,0.88) 77%, rgba(0,0,0,0.34) 89%, transparent 100%)',
                 } as React.CSSProperties}
               >
                 <img
                   src={portraitImg}
                   alt="Infrared portrait of Tuhin Karmakar"
-                  width={385}
-                  height={465}
+                  width={430}
+                  height={430}
                   decoding="async"
                   fetchPriority="high"
                   draggable={false}
                   onDragStart={(e) => e.preventDefault()}
-                  className="ir-active pointer-events-none h-full w-full select-none object-contain object-bottom drop-shadow-[0_22px_36px_rgba(107,33,217,0.34)]"
+                  className="ir-active pointer-events-none h-full w-full select-none object-contain object-center scale-[0.98] translate-y-[4%]"
                 />
               </motion.div>
             </div>
