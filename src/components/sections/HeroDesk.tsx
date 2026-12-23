@@ -84,6 +84,8 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
   const portraitBoxRef = useRef<HTMLDivElement | null>(null)
   const orbRef = useRef<HTMLDivElement | null>(null)
 
+  const wakeTiltRef = useRef<(() => void) | null>(null)
+
   const physRef = useRef({
     tiltX: 0,
     tiltY: 0,
@@ -95,31 +97,63 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
     orbTargetY: 0,
   })
 
-  // Smooth hover-only clamped 3D parallax (±12deg) & tightly centered orb follow (desktop fine pointer only)
+  // Refresh-rate adaptive hover-only clamped 3D parallax (±12deg) — sleeps at 0% CPU when settled!
   useEffect(() => {
     if (!hover3d) return
     let rafId = 0
-    const tick = () => {
+    let running = false
+    let lastTime = performance.now()
+
+    const tick = (now: number) => {
+      rafId = 0
+      const dt = Math.min(Math.max(now - lastTime, 1), 50)
+      lastTime = now
       const p = physRef.current
+      const kTilt = 1 - Math.pow(1 - 0.14, dt / 16.6667)
+      const kOrb = 1 - Math.pow(1 - 0.11, dt / 16.6667)
       const tX = Math.max(-12, Math.min(12, p.targetTiltX))
       const tY = Math.max(-12, Math.min(12, p.targetTiltY))
-      p.tiltX += (tX - p.tiltX) * 0.12
-      p.tiltY += (tY - p.tiltY) * 0.12
+      p.tiltX += (tX - p.tiltX) * kTilt
+      p.tiltY += (tY - p.tiltY) * kTilt
+      p.orbX += (p.orbTargetX - p.orbX) * kOrb
+      p.orbY += (p.orbTargetY - p.orbY) * kOrb
 
       if (portraitBoxRef.current) {
         portraitBoxRef.current.style.transform = `perspective(950px) rotateX(${p.tiltX.toFixed(2)}deg) rotateY(${p.tiltY.toFixed(2)}deg)`
       }
-
-      p.orbX += (p.orbTargetX - p.orbX) * 0.1
-      p.orbY += (p.orbTargetY - p.orbY) * 0.1
       if (orbRef.current) {
         orbRef.current.style.transform = `translate3d(${p.orbX.toFixed(1)}px, ${p.orbY.toFixed(1)}px, 0)`
       }
 
+      const settled =
+        Math.abs(tX - p.tiltX) < 0.03 &&
+        Math.abs(tY - p.tiltY) < 0.03 &&
+        Math.abs(p.orbTargetX - p.orbX) < 0.08 &&
+        Math.abs(p.orbTargetY - p.orbY) < 0.08
+      if (settled && tX === 0 && tY === 0) {
+        p.tiltX = 0
+        p.tiltY = 0
+        p.orbX = 0
+        p.orbY = 0
+        if (portraitBoxRef.current) portraitBoxRef.current.style.transform = ''
+        if (orbRef.current) orbRef.current.style.transform = ''
+        running = false
+        return
+      }
       rafId = window.requestAnimationFrame(tick)
     }
-    rafId = window.requestAnimationFrame(tick)
-    return () => window.cancelAnimationFrame(rafId)
+
+    wakeTiltRef.current = () => {
+      if (running) return
+      running = true
+      lastTime = performance.now()
+      rafId = window.requestAnimationFrame(tick)
+    }
+
+    return () => {
+      window.cancelAnimationFrame(rafId)
+      wakeTiltRef.current = null
+    }
   }, [hover3d])
 
   const handleSelectNote = (id: string, idx: number) => {
@@ -251,7 +285,7 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
               <motion.div
                 ref={portraitBoxRef}
                 onPointerMove={(e) => {
-                  if (reduced) return
+                  if (!hover3d) return
                   const r = e.currentTarget.getBoundingClientRect()
                   const nx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2)
                   const ny = (e.clientY - (r.top + r.height / 2)) / (r.height / 2)
@@ -259,12 +293,14 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
                   physRef.current.targetTiltY = nx * 12
                   physRef.current.orbTargetX = nx * 20
                   physRef.current.orbTargetY = ny * 18
+                  wakeTiltRef.current?.()
                 }}
                 onPointerLeave={() => {
                   physRef.current.targetTiltX = 0
                   physRef.current.targetTiltY = 0
                   physRef.current.orbTargetX = 0
                   physRef.current.orbTargetY = 0
+                  wakeTiltRef.current?.()
                 }}
                 onDragStart={(e) => e.preventDefault()}
                 initial={reduced ? false : { opacity: 0, scale: 0.94, y: 20 }}

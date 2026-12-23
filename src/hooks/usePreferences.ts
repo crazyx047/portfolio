@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import {
   initSoundAutoUnlock,
   playChaiPour,
@@ -89,26 +90,37 @@ function getInitialChai(): boolean {
 
 function applyTheme(theme: EditorialTheme, chai: boolean) {
   const root = document.documentElement
+  const isDark = theme === 'desk'
+  const bg = isDark
+    ? chai
+      ? '#140608'
+      : '#07020B'
+    : chai
+      ? '#FFF4EF'
+      : '#FAF7FA'
+  const fg = isDark ? '#FCF7FA' : '#120716'
+
   root.dataset.theme = theme
   root.dataset.chai = chai ? 'on' : 'off'
-  root.style.colorScheme = theme === 'desk' ? 'dark' : 'light'
+  root.classList.toggle('dark', isDark)
+  // Official CSS Color Adjustment Level 1 opt-out: prevents Vivo Browser / Android Chrome Force Dark
+  // from auto-inverting Light mode into Dark mode!
+  root.style.colorScheme = isDark ? 'only dark' : 'only light'
+  root.style.backgroundColor = bg
+  root.style.color = fg
+  if (document.body) {
+    document.body.style.backgroundColor = bg
+    document.body.style.color = fg
+  }
 
   const schemeMeta = document.querySelector('meta[name="color-scheme"]')
   if (schemeMeta) {
-    schemeMeta.setAttribute('content', theme === 'desk' ? 'dark' : 'light')
+    schemeMeta.setAttribute('content', isDark ? 'only dark' : 'only light')
   }
 
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta) {
-    const color =
-      theme === 'desk'
-        ? chai
-          ? '#140608'
-          : '#07020B'
-        : chai
-          ? '#FFF4EF'
-          : '#FAF7FA'
-    meta.setAttribute('content', color)
+    meta.setAttribute('content', bg)
   }
 }
 
@@ -158,8 +170,10 @@ export function useEditorialTheme() {
 
       document.documentElement.dataset.vt = 'on'
       const transition = doc.startViewTransition(() => {
-        applyTheme(next, chaiMode)
-        setTheme(next)
+        flushSync(() => {
+          applyTheme(next, chaiMode)
+          setTheme(next)
+        })
       })
 
       transition.ready

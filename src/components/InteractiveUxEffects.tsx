@@ -17,6 +17,17 @@ import { cn } from '@/lib/utils'
 
 export type AsciiIntensity = 'on' | 'off'
 
+// Refresh-rate adaptive timing helpers: identical physical speed on 60/75/90/120/144/165Hz!
+function dtScale60(dtMs: number): number {
+  return Math.min(Math.max(dtMs, 1), 50) / 16.6667
+}
+function expLerp(rateAt60: number, dtMs: number): number {
+  return 1 - Math.pow(1 - rateAt60, dtScale60(dtMs))
+}
+function expDamp(factorAt60: number, dtMs: number): number {
+  return Math.pow(factorAt60, dtScale60(dtMs))
+}
+
 /* =========================================================================
    SHARED SVG FILTER FOR VENOM BUTTONS (Mounted once inside App shell)
    ========================================================================= */
@@ -99,32 +110,27 @@ function useVenomTether(
     let ptrX = -999
     let ptrY = -999
     let isAttached = false
-
-    const onMove = (e: PointerEvent) => {
-      ptrX = e.clientX
-      ptrY = e.clientY
-    }
-    const onLeave = () => {
-      ptrX = -999
-      ptrY = -999
-    }
-    window.addEventListener('pointermove', onMove, { passive: true })
-    document.addEventListener('pointerleave', onLeave)
-
+    let inView = false
+    let running = false
     let rafId = 0
-    const tick = () => {
+    let lastTime = performance.now()
+
+    const tick = (now: number) => {
+      rafId = 0
       const wrap = wrapRef.current
-      if (!wrap) {
-        rafId = window.requestAnimationFrame(tick)
+      if (!wrap || !inView || document.hidden) {
+        running = false
         return
       }
-      const now = performance.now()
+      const dt = Math.min(Math.max(now - lastTime, 1), 50)
+      lastTime = now
+
       const r = wrap.getBoundingClientRect()
       const cx = r.left + r.width / 2
       const cy = r.top + r.height / 2
       const edgeX = Math.max(r.left, Math.min(ptrX, r.right))
       const edgeY = Math.max(r.top, Math.min(ptrY, r.bottom))
-      const dist = Math.hypot(ptrX - edgeX, ptrY - edgeY)
+      const dist = ptrX < 0 ? Infinity : Math.hypot(ptrX - edgeX, ptrY - edgeY)
       const inRange = dist < TETHER_RADIUS && r.bottom > 0 && r.top < window.innerHeight
 
       if (inRange) {
@@ -161,12 +167,16 @@ function useVenomTether(
       const mx = near ? (ptrX - cx) * 0.32 : 0
       const my = near ? (ptrY - cy) * 0.32 : 0
 
+      let maxBlobErr = 0
       blobs.forEach((b, i) => {
         const s = states[i]
         const tx = near ? mx + Math.cos(s.ang + t) * (15 + i * 4.5) : 0
         const ty = near ? my + Math.sin(s.ang + t * 1.15) * (12 + i * 3.5) : 0
-        s.x += (tx - s.x) * (0.2 - i * 0.02)
-        s.y += (ty - s.y) * (0.2 - i * 0.02)
+        const k = expLerp(0.2 - i * 0.02, dt)
+        s.x += (tx - s.x) * k
+        s.y += (ty - s.y) * k
+        const err = Math.abs(s.x - tx) + Math.abs(s.y - ty)
+        if (err > maxBlobErr) maxBlobErr = err
         const sc = near ? 1.0 + (i % 2) * 0.25 : 0.28
         b.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0) scale(${sc})`
       })
@@ -235,13 +245,53 @@ function useVenomTether(
         }
       }
 
+      // Sleep at 0% CPU & zero getBoundingClientRect() calls when detached and settled!
+      if (!near && maxBlobErr < 0.25) {
+        running = false
+        return
+      }
       rafId = window.requestAnimationFrame(tick)
     }
 
-    rafId = window.requestAnimationFrame(tick)
+    const wake = () => {
+      if (!inView || document.hidden || running) return
+      running = true
+      lastTime = performance.now()
+      rafId = window.requestAnimationFrame(tick)
+    }
+
+    const onMove = (e: PointerEvent) => {
+      ptrX = e.clientX
+      ptrY = e.clientY
+      wake()
+    }
+    const onLeave = () => {
+      ptrX = -999
+      ptrY = -999
+      wake()
+    }
+    const onScroll = () => {
+      if (isAttached) wake()
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((e) => e.isIntersecting)
+        if (inView && ptrX >= 0) wake()
+      },
+      { rootMargin: '100px 0px' },
+    )
+    if (wrapRef.current) io.observe(wrapRef.current)
+
+    window.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
+    document.addEventListener('pointerleave', onLeave)
+
     return () => {
       window.cancelAnimationFrame(rafId)
+      io.disconnect()
       window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('scroll', onScroll)
       document.removeEventListener('pointerleave', onLeave)
       if (isAttached) {
         setVenom((prev) => (prev.ownerId === id ? DEFAULT_VENOM_STATE : prev))
@@ -567,29 +617,32 @@ export function AsciiBackdrop({ intensity, theme }: AsciiBackdropProps) {
     const isDark = theme === 'desk'
     // Bold saturated ASCII inks on Light mode across every device
     const baseAlpha = isDark ? 0.44 : 0.72
-    const frameInterval = lowPower ? 72 : 54
+    const frameInterval = lowPower ? 56 : 32
     const rippleRadius = lowPower ? 165 : 210
     const rippleRadiusSq = rippleRadius * rippleRadius
 
     let rafId = 0
-    let lastDraw = 0
+    let lastDraw = performance.now()
     let t = 0
 
     const renderFrame = (time: number) => {
       if (document.hidden || document.documentElement.dataset.vt === 'on') {
+        lastDraw = time
         rafId = window.requestAnimationFrame(renderFrame)
         return
       }
-      if (!reduced && time - lastDraw < frameInterval) {
+      const dt = Math.min(Math.max(time - lastDraw, 1), 50)
+      if (!reduced && dt < frameInterval) {
         rafId = window.requestAnimationFrame(renderFrame)
         return
       }
       lastDraw = time
-      t += reduced ? 0 : 0.09
+      // Refresh-rate adaptive phase progression (identical motion speed on 60/120/144/165Hz)
+      t += reduced ? 0 : 0.0022 * dt
 
       // Keep ripple alive while hovering or smoothly decaying after mobile tap/drag
       if (!pointerRef.current.active && ptrPower > 0.01) {
-        ptrPower *= 0.88
+        ptrPower *= expDamp(0.9, dt)
       } else if (!pointerRef.current.active) {
         ptrPower = 0
       }
@@ -901,6 +954,11 @@ export function AmbientDitherField({
         rafId = window.requestAnimationFrame(stepLoop)
         return
       }
+      const dt = lastDraw > 0 ? Math.min(Math.max(time - lastDraw, 1), 50) : 16.6667
+      const ds = dtScale60(dt)
+      const springK = expLerp(0.14, dt)
+      const restK = expLerp(0.16, dt)
+      const damp = expDamp(0.8, dt)
       lastDraw = time
 
       const energy = scrollEnergyRef.current
@@ -925,9 +983,9 @@ export function AmbientDitherField({
             if (distSq < fishRadiusSq && distSq > 0.25) {
               const dist = Math.sqrt(distSq)
               const norm = dist / fishRadius
-              const bulge = (1 - norm * norm) * 6.4
-              d.vx += (dx / dist) * bulge * 0.72 + (-dy / dist) * bulge * 0.28 * d.spin + ptr.vx * 0.07
-              d.vy += (dy / dist) * bulge * 0.72 + (dx / dist) * bulge * 0.28 * d.spin + ptr.vy * 0.07
+              const bulge = (1 - norm * norm) * 6.4 * ds
+              d.vx += (dx / dist) * bulge * 0.72 + (-dy / dist) * bulge * 0.28 * d.spin + ptr.vx * 0.07 * ds
+              d.vy += (dy / dist) * bulge * 0.72 + (dx / dist) * bulge * 0.28 * d.spin + ptr.vy * 0.07 * ds
             }
           }
 
@@ -936,17 +994,17 @@ export function AmbientDitherField({
             const swayAngle = d.angle + t * 0.32 * d.spin + energy * 0.012
             const tx = d.hx + Math.cos(swayAngle) * disp * (0.42 + Math.abs(Math.sin(d.hx * 0.01)))
             const ty = d.hy + Math.sin(swayAngle) * disp * (0.36 + Math.abs(Math.cos(d.hy * 0.01)))
-            d.vx += (tx - d.x) * 0.14
-            d.vy += (ty - d.y) * 0.14
+            d.vx += (tx - d.x) * springK
+            d.vy += (ty - d.y) * springK
           } else if (d.x !== d.hx || d.y !== d.hy) {
-            d.vx += (d.hx - d.x) * 0.16
-            d.vy += (d.hy - d.y) * 0.16
+            d.vx += (d.hx - d.x) * restK
+            d.vy += (d.hy - d.y) * restK
           }
 
-          d.vx *= 0.8
-          d.vy *= 0.8
-          d.x += d.vx
-          d.y += d.vy
+          d.vx *= damp
+          d.vy *= damp
+          d.x += d.vx * ds
+          d.y += d.vy * ds
 
           const errSq = (d.x - d.hx) * (d.x - d.hx) + (d.y - d.hy) * (d.y - d.hy)
           const velSq = d.vx * d.vx + d.vy * d.vy
@@ -966,9 +1024,10 @@ export function AmbientDitherField({
       paintFrame(isDark, activeLens, fishRadius)
       needsDraw = false
 
-      ptr.vx *= 0.76
-      ptr.vy *= 0.76
-      scrollEnergyRef.current *= 0.86
+      const ptrDamp = expDamp(0.76, dt)
+      ptr.vx *= ptrDamp
+      ptr.vy *= ptrDamp
+      scrollEnergyRef.current *= expDamp(0.86, dt)
       if (absEnergy < 0.15) scrollEnergyRef.current = 0
 
       // Sleep completely at 0% CPU once settled, not hovering, and not scrolling!
@@ -1219,6 +1278,7 @@ export function WireframePolyhedron({ className }: { className?: string }) {
         rafId = window.requestAnimationFrame(draw)
         return
       }
+      const dt = lastDraw > 0 ? time - lastDraw : 16.6667
       lastDraw = time
       const isDark = document.documentElement.dataset.theme === 'desk'
       const w = canvas.width
@@ -1226,8 +1286,9 @@ export function WireframePolyhedron({ className }: { className?: string }) {
       ctx.clearRect(0, 0, w, h)
 
       if (!reduced) {
-        ax += tiltRef.current.vx
-        ay += tiltRef.current.vy
+        const ds = dtScale60(dt)
+        ax += tiltRef.current.vx * ds
+        ay += tiltRef.current.vy * ds
       }
       const cx = Math.cos(ax), sx = Math.sin(ax)
       const cy = Math.cos(ay), sy = Math.sin(ay)
@@ -1347,6 +1408,7 @@ export function WireframeStage({ className }: { className?: string }) {
         rafId = window.requestAnimationFrame(draw)
         return
       }
+      const dt = lastDraw > 0 ? time - lastDraw : 16.6667
       lastDraw = time
       const isDark = document.documentElement.dataset.theme === 'desk'
       const w = canvas.width
@@ -1354,8 +1416,9 @@ export function WireframeStage({ className }: { className?: string }) {
       ctx.clearRect(0, 0, w, h)
 
       if (!reduced) {
-        ax += tiltRef.current.vx
-        ay += tiltRef.current.vy
+        const ds = dtScale60(dt)
+        ax += tiltRef.current.vx * ds
+        ay += tiltRef.current.vy * ds
       }
       const cx = Math.cos(ax), sx = Math.sin(ax)
       const cy = Math.cos(ay), sy = Math.sin(ay)

@@ -105,6 +105,7 @@ export function CursorProvider({ children }: { children: ReactNode }) {
 
   // Direct DOM positioning so the cursor ALWAYS locks dead-center on Venom tendon tips (zero spring lag!)
   const dotRef = useRef<HTMLDivElement | null>(null)
+  const visibleRef = useRef(false)
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -117,9 +118,13 @@ export function CursorProvider({ children }: { children: ReactNode }) {
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`
       }
-      if (!visible) setVisible(true)
+      if (!visibleRef.current) {
+        visibleRef.current = true
+        setVisible(true)
+      }
     }
     const onLeave = () => {
+      visibleRef.current = false
       setVisible(false)
       setVenom(DEFAULT_VENOM_STATE)
     }
@@ -130,7 +135,7 @@ export function CursorProvider({ children }: { children: ReactNode }) {
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerleave', onLeave)
     }
-  }, [enabled, visible, setVenom])
+  }, [enabled, setVenom])
 
   const hasBrand = venom.brand !== 'none'
   const showPill = mode !== 'default' && !hasBrand

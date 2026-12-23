@@ -70,28 +70,32 @@ export function FolioVisual({ visual, compact = false }: FolioVisualProps) {
     return (
       <div
         aria-hidden="true"
-        className={`crt-screen relative flex w-full flex-col justify-between overflow-hidden rounded-xl border-2 border-ink bg-[#0B050F] p-5 text-white ${heightCls}`}
+        className={`emboss-plate relative flex w-full flex-col justify-between overflow-hidden rounded-xl border border-ink/25 bg-[#F2E9F0] p-5 text-[#120716] dark:bg-[#190C22] dark:text-[#FCF7FA] ${heightCls}`}
+        style={{
+          backgroundColor: 'var(--bg-sand)',
+          color: 'var(--text-primary)',
+        }}
       >
-        <div className="relative z-10 flex items-center justify-between font-mono text-[10px] font-bold text-[#FF7A33]">
+        <div className="relative z-10 flex items-center justify-between font-mono text-[10px] font-black text-vermilion">
           <span className="inline-flex items-center gap-1.5">
             <Terminal className="h-3.5 w-3.5" />
             git-bash · adb-suite.sh
           </span>
-          <span className="rounded border border-[#FF2E7E] px-1.5 py-0.5 text-[9px] text-[#FF2E7E]">
-            CRT · IR
+          <span className="deboss-chip rounded-md bg-stock px-2 py-0.5 text-[9px] font-black text-tram">
+            EMBOSS
           </span>
         </div>
 
-        <div className="relative z-10 my-4 space-y-1.5 rounded-lg border border-white/20 bg-black/55 p-3.5 font-mono text-[11px] leading-relaxed">
-          <p className="text-[#C2A9CC]">$ adb shell cmd package set-home-activity</p>
-          <p className="font-black text-[#FF2E7E]">  com.gathin.tvhome/.Home</p>
-          <p className="text-[#9B5CFF]">→ remote keys remapped ✓</p>
-          <p className="text-[#FF7A33]">→ laggy cache flushed · ready</p>
+        <div className="accordion-recessed emboss-all-text relative z-10 my-4 space-y-1.5 rounded-xl p-3.5 font-mono text-[11px] leading-relaxed">
+          <p className="text-ink-muted">$ adb shell cmd package set-home-activity</p>
+          <p className="font-black text-vermilion">  com.gathin.tvhome/.Home</p>
+          <p className="text-tram">→ remote keys remapped ✓</p>
+          <p className="text-ochre">→ laggy cache flushed · ready</p>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between border-t border-dashed border-white/25 pt-2.5 font-mono text-[10px] text-[#C2A9CC]">
-          <span className="inline-flex items-center gap-1.5 font-bold text-white">
-            <Tv className="h-3.5 w-3.5 text-[#FF7A33]" />
+        <div className="relative z-10 flex items-center justify-between border-t border-dashed border-ink/25 pt-2.5 font-mono text-[10px] text-ink-muted">
+          <span className="inline-flex items-center gap-1.5 font-black text-ink">
+            <Tv className="h-3.5 w-3.5 text-vermilion" />
             Clean Custom Home
           </span>
           <span>Zero Bloatware</span>
