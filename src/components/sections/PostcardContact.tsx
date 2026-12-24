@@ -16,6 +16,9 @@ export function PostcardContact() {
   const [message, setMessage] = useState('')
   const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({})
   const [copied, setCopied] = useState(false)
+  const [isAndroid] = useState(
+    () => typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent),
+  )
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mailto'>('idle')
 
   const handleCopyEmail = async () => {
@@ -293,6 +296,12 @@ export function PostcardContact() {
                   </div>
                 </div>
               </div>
+
+              {isAndroid && (
+                <div className="mt-6 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#523B59]">
+                  Reach near any social button below to trigger the 3D venom grip →
+                </div>
+              )}
             </div>
           </div>
 

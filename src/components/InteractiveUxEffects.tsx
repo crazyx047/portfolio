@@ -265,6 +265,13 @@ function useVenomTether(
       ptrY = e.clientY
       wake()
     }
+    const onTouchMove = (e: TouchEvent) => {
+      const touch = e.touches[0]
+      if (!touch) return
+      ptrX = touch.clientX
+      ptrY = touch.clientY
+      wake()
+    }
     const onLeave = () => {
       ptrX = -999
       ptrY = -999
@@ -284,6 +291,10 @@ function useVenomTether(
     if (wrapRef.current) io.observe(wrapRef.current)
 
     window.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('pointerdown', onMove, { passive: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: true })
+    window.addEventListener('touchend', onLeave, { passive: true })
+    window.addEventListener('touchcancel', onLeave, { passive: true })
     window.addEventListener('scroll', onScroll, { passive: true })
     document.addEventListener('pointerleave', onLeave)
 
@@ -291,6 +302,10 @@ function useVenomTether(
       window.cancelAnimationFrame(rafId)
       io.disconnect()
       window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerdown', onMove)
+      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('touchend', onLeave)
+      window.removeEventListener('touchcancel', onLeave)
       window.removeEventListener('scroll', onScroll)
       document.removeEventListener('pointerleave', onLeave)
       if (isAttached) {
@@ -425,9 +440,8 @@ export function VenomButton({
   children,
   ...props
 }: VenomButtonProps) {
-  const fine = useIsFinePointer()
   const reduced = useReducedMotionPref()
-  const gooActive = fine && !reduced
+  const gooActive = !reduced
   const palette = VENOM_TONE_CLS[tone]
   const resolvedBlob = blobColor ?? palette.blob
   const {
@@ -488,9 +502,8 @@ export function VenomLink({
   children,
   ...props
 }: VenomLinkProps) {
-  const fine = useIsFinePointer()
   const reduced = useReducedMotionPref()
-  const gooActive = fine && !reduced
+  const gooActive = !reduced
   const palette = VENOM_TONE_CLS[tone]
   const resolvedBlob = blobColor ?? palette.blob
   const {
