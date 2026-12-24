@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { Calendar, MapPin } from 'lucide-react'
 import { ROUTE_STATIONS, SKILL_SHELVES } from '@/data/portfolio'
-import { useIsLowPowerDevice, useReducedMotionPref } from '@/hooks/usePreferences'
+import { useIsFinePointer, useIsLowPowerDevice, useReducedMotionPref } from '@/hooks/usePreferences'
 import { usePassport } from '@/context/contexts'
 import {
   ParallaxStage,
@@ -63,6 +63,7 @@ export function StoryMetroRoute() {
   const triggerRef = useRef<HTMLDivElement | null>(null)
   const reduced = useReducedMotionPref()
   const lowPower = useIsLowPowerDevice()
+  const fine = useIsFinePointer()
   const { collectStamp, hasStamp } = usePassport()
   const [activeShelf, setActiveShelf] = useState(SKILL_SHELVES[0].id)
 
@@ -197,7 +198,7 @@ export function StoryMetroRoute() {
               </h3>
             </div>
             <span className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-ink-muted">
-              Hover or tap to expand
+              {fine ? 'Hover to unfurl' : 'Tap to unfurl'}
             </span>
           </div>
 

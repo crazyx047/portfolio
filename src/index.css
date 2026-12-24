@@ -32,11 +32,11 @@ html[data-theme="paper"] {
   --bg-sage: #ece5f7;
   --bg-footer: #110716;
 
-  /* Cross-browser RGBA section washes (zero color-mix fallback bugs on older mobile WebKit/WebView!) */
-  --wash-canvas: rgba(250, 247, 250, 0.72);
-  --wash-sand: rgba(241, 230, 238, 0.74);
-  --wash-sage: rgba(236, 229, 247, 0.74);
-  --wash-footer: rgba(17, 7, 22, 0.88);
+  /* Cross-browser RGBA section washes — translucent enough for ASCII & topography to shine cleanly */
+  --wash-canvas: rgba(250, 247, 250, 0.48);
+  --wash-sand: rgba(241, 230, 238, 0.5);
+  --wash-sage: rgba(236, 229, 247, 0.5);
+  --wash-footer: rgba(17, 7, 22, 0.84);
   --wash-dither-core: rgba(255, 255, 255, 0.68);
   --wash-dither-mid: rgba(255, 255, 255, 0.28);
 
@@ -68,11 +68,11 @@ html[data-theme="desk"] {
   --bg-sage: #130823;
   --bg-footer: #040107;
 
-  /* Cross-browser RGBA section washes */
-  --wash-canvas: rgba(7, 2, 11, 0.8);
-  --wash-sand: rgba(28, 11, 37, 0.82);
-  --wash-sage: rgba(19, 8, 35, 0.82);
-  --wash-footer: rgba(4, 1, 7, 0.92);
+  /* Cross-browser RGBA section washes — translucent enough for Dark ASCII & topography to glow */
+  --wash-canvas: rgba(7, 2, 11, 0.54);
+  --wash-sand: rgba(28, 11, 37, 0.56);
+  --wash-sage: rgba(19, 8, 35, 0.56);
+  --wash-footer: rgba(4, 1, 7, 0.88);
   --wash-dither-core: rgba(20, 8, 27, 0.72);
   --wash-dither-mid: rgba(20, 8, 27, 0.3);
 

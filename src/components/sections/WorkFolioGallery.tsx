@@ -93,7 +93,7 @@ export function WorkFolioGallery({
           </div>
 
           <span className="deboss-chip rounded-full bg-stock px-3.5 py-1.5 font-mono text-[11px] font-black uppercase tracking-wider text-ink-muted">
-            {PROJECTS.length} Case Studies · Infrared Edition
+            {PROJECTS.length} Case Studies
           </span>
         </div>
 

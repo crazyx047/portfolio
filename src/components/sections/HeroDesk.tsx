@@ -204,8 +204,8 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
               style={{ fontSize: 'clamp(3.3rem, 9.2vw, 7.6rem)' }}
             >
               <span className="block">TUHIN</span>
-              <span className="serif-accent block font-normal lowercase tracking-[-0.03em] text-vermilion">
-                karmakar
+              <span className="serif-accent block font-normal normal-case tracking-[-0.03em] text-vermilion">
+                Karmakar
               </span>
             </motion.h1>
 
@@ -341,7 +341,7 @@ export function HeroDesk({ onNavigate }: HeroDeskProps) {
               00 / Studio Notes &amp; Live Dispatch
             </span>
             <span className="deboss-chip rounded-full bg-sand px-3 py-1 font-mono text-[10px] font-black text-tram">
-              Hover or tap to unfurl
+              {fine ? 'Hover to unfurl' : 'Tap to unfurl'}
             </span>
           </div>
 

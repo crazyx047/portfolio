@@ -31,7 +31,7 @@ import {
   type CursorThemeState,
 } from '@/context/contexts'
 
-function CursorLogoGlyph({ brand, color }: { brand: CursorBrand; color: string }) {
+export function CursorLogoGlyph({ brand, color }: { brand: CursorBrand; color: string }) {
   if (brand === 'github') {
     return (
       <svg viewBox="0 0 24 24" fill={color} className="h-4 w-4">

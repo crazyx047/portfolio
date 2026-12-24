@@ -14,6 +14,7 @@ import {
   type CursorBrand,
 } from '@/context/contexts'
 import { cn } from '@/lib/utils'
+import { CursorLogoGlyph } from '@/components/TactilePrimitives'
 
 export type AsciiIntensity = 'on' | 'off'
 
@@ -440,6 +441,7 @@ export function VenomButton({
   children,
   ...props
 }: VenomButtonProps) {
+  const fine = useIsFinePointer()
   const reduced = useReducedMotionPref()
   const gooActive = !reduced
   const palette = VENOM_TONE_CLS[tone]
@@ -469,6 +471,15 @@ export function VenomButton({
         beadSheenRef={beadSheenRef}
         attached={attached}
       />
+      {!fine && attached && cursorLogo !== 'none' && (
+        <span
+          aria-hidden="true"
+          style={{ backgroundColor: resolvedBlob, color: palette.cursorInk }}
+          className="pointer-events-none absolute -right-2.5 -top-2.5 z-30 flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink shadow-md animate-in zoom-in-75 duration-150"
+        >
+          <CursorLogoGlyph brand={cursorLogo} color={palette.cursorInk} />
+        </span>
+      )}
       <button
         {...props}
         className={cn(
@@ -502,6 +513,7 @@ export function VenomLink({
   children,
   ...props
 }: VenomLinkProps) {
+  const fine = useIsFinePointer()
   const reduced = useReducedMotionPref()
   const gooActive = !reduced
   const palette = VENOM_TONE_CLS[tone]
@@ -531,6 +543,15 @@ export function VenomLink({
         beadSheenRef={beadSheenRef}
         attached={attached}
       />
+      {!fine && attached && cursorLogo !== 'none' && (
+        <span
+          aria-hidden="true"
+          style={{ backgroundColor: resolvedBlob, color: palette.cursorInk }}
+          className="pointer-events-none absolute -right-2.5 -top-2.5 z-30 flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink shadow-md animate-in zoom-in-75 duration-150"
+        >
+          <CursorLogoGlyph brand={cursorLogo} color={palette.cursorInk} />
+        </span>
+      )}
       <a
         {...props}
         className={cn(
@@ -628,14 +649,14 @@ export function AsciiBackdrop({ intensity, theme }: AsciiBackdropProps) {
     document.addEventListener('pointerleave', onLeave)
 
     const isDark = theme === 'desk'
-    // Bold saturated ASCII inks on Light mode across every device
-    const baseAlpha = isDark ? 0.44 : 0.72
-    const frameInterval = lowPower ? 56 : 32
-    const rippleRadius = lowPower ? 165 : 210
+    // Bold saturated ASCII inks across both Light and Dark modes
+    const baseAlpha = isDark ? 0.56 : 0.74
+    const frameInterval = lowPower ? 48 : 28
+    const rippleRadius = lowPower ? 185 : 230
     const rippleRadiusSq = rippleRadius * rippleRadius
 
     let rafId = 0
-    let lastDraw = performance.now()
+    let lastDraw = 0
     let t = 0
 
     const renderFrame = (time: number) => {
@@ -644,8 +665,8 @@ export function AsciiBackdrop({ intensity, theme }: AsciiBackdropProps) {
         rafId = window.requestAnimationFrame(renderFrame)
         return
       }
-      const dt = Math.min(Math.max(time - lastDraw, 1), 50)
-      if (!reduced && dt < frameInterval) {
+      const dt = lastDraw > 0 ? Math.min(Math.max(time - lastDraw, 1), 50) : 16.6667
+      if (!reduced && lastDraw > 0 && dt < frameInterval) {
         rafId = window.requestAnimationFrame(renderFrame)
         return
       }
